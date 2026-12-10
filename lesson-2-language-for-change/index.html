@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2 - language for change</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clear homework sheet for IELTS learners
+   IDEA: a marked worksheet: typed answers, the teacher's red-pen ticks, crosses and margin notes
+   PICTURE: the tasks themselves, starting with task 1 under the title
+   COLOUR and TYPE: white paper, ink #14171c, red pen #d7263d; Archivo titles, Atkinson Hyperlegible body, Caveat pen marks
+   LAYOUT: dark title band, sticky score line, one 760px column, stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#14171c,#eceef1);--mute:light-dark(#5b636e,#9ba4af);--line:light-dark(#d6dae0,#2e333b);--soft:light-dark(#f3f5f7,#1a1e24);--red:light-dark(#d7263d,#ff5d70);--band:light-dark(#14171c,#08090b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+.pen{font-family:Caveat,cursive;color:var(--red);font-weight:700}
+.mute{color:var(--mute)}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:700;white-space:nowrap}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+.link{background:none;border:0;padding:0;min-height:44px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+<style>.top{background:var(--band);color:#f4f5f7;padding:clamp(26px,5vw,52px) 0 clamp(22px,4vw,36px)}.top h1{font-size:clamp(30px,5.6vw,46px);font-weight:800}.top p{margin:10px 0 0;color:#b6bdc6;font-size:16px}</style>
+<div class="wrap">
+<h1>Lesson 2 - language for change</h1>
+<p>Change charts · verbs, adverbs, nouns and adjectives · 5 tasks · about 20 minutes</p>
+</div>
+</header>
+
+<div class="bar">
+<style>.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;font-size:15px}.bar b{font-family:Archivo,sans-serif;font-size:18px}.meter{flex:1;max-width:240px;height:6px;background:var(--soft);border-radius:3px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}</style>
+<div class="wrap"><span>Score <b id="sc">0</b> / <span id="tot"></span></span><span class="meter" aria-hidden="true"><i id="mt"></i></span><a href="#results" style="color:inherit">Results</a></div>
+</div>
+
+<main class="wrap">
+
+<section class="rules">
+<style>
+.rules{padding:22px 0 0}
+details{border:1.5px solid var(--line);border-radius:10px;padding:0 16px}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700}
+.rl{margin:0 0 14px;padding-left:1.2em}.rl li{margin-bottom:6px}
+.f{font-family:Archivo,sans-serif;font-weight:700}
+</style>
+<details>
+<summary>Rules from the lesson (open if you get stuck)</summary>
+<ul class="rl">
+<li><span class="f">X + verb + adverb:</span> The number of cars rose noticeably.</li>
+<li><span class="f">A)</span> X + saw / witnessed / underwent / experienced + a/an + adjective + noun: The number of cars saw a noticeable rise.</li>
+<li><span class="f">B)</span> There was + a/an + adjective + noun + in X: There was a noticeable rise in the number of cars.</li>
+<li><span class="f">C)</span> A/An + adjective + noun + was seen / observed + in X: A noticeable rise was observed in the number of cars.</li>
+<li>Big changes: dramatically, significantly, considerably, noticeably, markedly. Small: slightly, minimally, negligibly, marginally. Same rate: gradually, steadily, consistently. With fluctuate: mildly (small), wildly (big).</li>
+<li>No adverbs with <i>double</i> or <i>halve</i>. <i>Recover</i> = improve after dropping.</li>
+<li>Not used as nouns: remain stable (say <i>a period of stability</i>), level off, go up, go down. Never say <i>a significantly increase</i>.</li>
+</ul>
+</details>
+<p class="mute" style="font-size:15px;margin:10px 0 0">Exact answers are marked straight away. Anything else is checked by AI against the lesson rules, so other correct wordings count too.</p>
+</section>
+
+<div id="tasks">
+<style>
+.task{padding:34px 0 6px}
+.task h2{font-size:clamp(22px,3.6vw,28px);font-weight:800}
+.task>p{margin:6px 0 16px;color:var(--mute)}
+.it{padding:16px 0;border-top:1px solid var(--line)}
+.q{margin:0 0 8px}.q .n{font-family:Archivo,sans-serif;font-weight:700;margin-right:8px}
+.g{margin:0 0 10px;padding:8px 12px;background:var(--soft);border-radius:8px;font-style:italic}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row input{flex:1 1 220px;height:48px;padding:0 14px;font-size:17px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
+.it.ok input{border-color:var(--ink);background:var(--soft)}
+.it.shown input{text-decoration:line-through;text-decoration-color:var(--red)}
+.fb{margin:8px 0 0;min-height:0}.fb:empty{display:none}
+.fb .pen{font-size:24px;margin-right:6px}
+.fb .mute{display:block;font-size:15px}
+</style>
+</div>
+
+<section class="task" id="write">
+<style>
+table{border-collapse:collapse;width:100%;max-width:520px;margin:4px 0 16px;font-size:16px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{border-bottom:1.5px solid var(--ink);font-family:Archivo,sans-serif}
+textarea{width:100%;min-height:170px;padding:12px 14px;font-size:17px;line-height:1.5;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);resize:vertical}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.flags{margin:6px 0 0;padding-left:1.2em}.flags li{margin-bottom:6px}
+.models{margin:8px 0 0;padding-left:1.2em}.models li{margin-bottom:6px}
+.wc{font-size:14px;color:var(--mute);margin:6px 0 0}
+</style>
+<h2>Task 5 · Write your own</h2>
+<p>The table shows how many cars two companies sold. Write three sentences: one with <b>X + verb + adverb</b>, one with structure <b>A or B</b>, and one with structure <b>C</b>.</p>
+<table>
+<thead><tr><th>Cars sold</th><th>2000</th><th>2001</th><th>2002</th></tr></thead>
+<tbody><tr><td>Company A</td><td>100,000</td><td>120,000</td><td>150,000</td></tr><tr><td>Company B</td><td>90,000</td><td>70,000</td><td>40,000</td></tr></tbody>
+</table>
+<label for="wt" class="mute" style="font-size:15px">Your sentences (saved on this device)</label>
+<textarea id="wt" autocomplete="off" autocapitalize="sentences" spellcheck="false"></textarea>
+<p class="wc" id="wc"></p>
+<div class="acts"><button class="btn" id="wchk" type="button">Check with AI</button><button class="btn ghost" id="wmod" type="button">Show model answers</button><button class="btn ghost" id="wcopy" type="button">Copy my sentences</button></div>
+<div id="wfb" aria-live="polite"></div>
+<div id="wmods" hidden>
+<p class="pen" style="font-size:24px;margin:12px 0 0">Model answers</p>
+<ul class="models">
+<li>Company A's sales rose steadily from 100,000 in 2000 to 150,000 in 2002.</li>
+<li>Company B saw a dramatic fall in sales, from 90,000 to 40,000.</li>
+<li>There was a significant decline in the number of cars sold by Company B.</li>
+<li>A steady rise was observed in the number of cars sold by Company A.</li>
+</ul>
+<p class="mute" style="font-size:15px">Yours can be different. Check that each one follows its structure and that big and small changes get the right word.</p>
+</div>
+</section>
+
+<section class="task" id="results">
+<style>
+.score{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px}
+.big{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(56px,12vw,84px);line-height:1}
+.score .pen{font-size:34px;display:inline-block;transform:rotate(-5deg)}
+#nm{width:100%;max-width:340px;height:48px;padding:0 14px;font-size:17px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);margin-top:6px}
+</style>
+<h2>Results</h2>
+<div class="score" style="margin-top:14px"><span class="big" id="rs"></span><span class="pen" id="rm"></span></div>
+<p id="rmsg"></p>
+<label for="nm" style="display:block;font-weight:700;margin-top:10px">Your name <span class="mute" style="font-weight:400">(optional, added to your result)</span></label>
+<input id="nm" type="text" autocomplete="name" maxlength="40">
+<div class="acts"><button class="btn" id="copy" type="button">Copy my result</button><button class="btn ghost" id="reset" type="button">Start again</button></div>
+<p id="res" class="mute" style="font-size:15px;margin:0"></p>
+<p class="mute" style="font-size:14px;margin:36px 0">Based on Video 2: Change charts, using verbs and nouns to describe changes. · <a href="/" style="color:inherit">All lessons</a></p>
+</section>
+
+</main>
+
+<script>
+{
+const ADVS={dramatically:"dramatic",significantly:"significant",considerably:"considerable",noticeably:"noticeable",markedly:"marked",slightly:"slight",minimally:"minimal",negligibly:"negligible",marginally:"marginal",gradually:"gradual",steadily:"steady",consistently:"consistent",wildly:"wild",mildly:"mild"};
+const ADV=Object.keys(ADVS).join("|"),ADJ=Object.values(ADVS).join("|");
+const BIGV="dramatically|significantly|considerably|noticeably|markedly|notably",SMALLV="slightly|minimally|negligibly|marginally",RATEV="gradually|steadily|consistently";
+const BIGA="dramatic|significant|considerable|noticeable|marked",SMALLA="slight|minimal|negligible|marginal";
+const NOUN="increase|rise|growth|improvement|decrease|fall|drop|decline|reduction|fluctuation|recovery";
+const SEE="(?:saw|witnessed|underwent|experienced|sees|witnesses|undergoes|experiences|has seen|has witnessed|has undergone|has experienced)";
+const A=(s,a,n,t="")=>`^${s} ${SEE} an? ${a} (?:${n})${t}$`;
+const B=(s,a,n,t="")=>`^there (?:was|is|has been) an? ${a} (?:${n}) in ${s}${t}$`;
+const C=(s,a,n,t="")=>`^an? ${a} (?:${n}) (?:was|is|has been) (?:seen|observed) in ${s}${t}$`;
+const past=(v,p)=>[`^${v}s?$`,`Use the past tense: ${p}.`];
+
+const T=[
+{h:"Task 1 · Word forms",d:"Type the form asked for. Nouns need their article (a or an).",items:[
+{q:"Adjective form of **dramatically**",acc:["^dramatic$"],ans:"dramatic",near:[["ly$","That's still the adverb. Drop the -ly ending."]]},
+{q:"Adjective form of **noticeably**",acc:["^noticeable$"],ans:"noticeable",near:[["ly$","That's still the adverb. Drop the -ly ending."],["^noticable$","Check the spelling: noticeable keeps the e."]]},
+{q:"Adjective form of **slightly**",acc:["^slight$"],ans:"slight",near:[["ly$","That's still the adverb. Drop the -ly ending."]]},
+{q:"Adjective form of **steadily**",acc:["^steady$"],ans:"steady",near:[["ly$","That's still the adverb. Drop the -ly ending and change i back to y."],["^steadi$","Change the i back to y."]]},
+{q:"Adjective form of **wildly**",acc:["^wild$"],ans:"wild",near:[["ly$","That's still the adverb. Drop the -ly ending."]]},
+{q:"Noun form of **to increase**, with its article",acc:["^an increase$"],ans:"an increase",near:[["^increase$","Add the article: an increase."],["^a increase$","Use an before a vowel sound."]]},
+{q:"Noun form of **to improve**, with its article",acc:["^an improvement$"],ans:"an improvement",near:[["^improvement$","Add the article."],["^a improvement$","Use an before a vowel sound."]]},
+{q:"Noun form of **to fluctuate**, with its article",acc:["^a fluctuation$"],ans:"a fluctuation",near:[["^fluctuation$","Add the article."],["^an fluctuation$","Use a before a consonant sound."]]},
+{q:"Noun form of **to recover**, with its article",acc:["^a recovery$"],ans:"a recovery",near:[["^recovery$","Add the article."],["^an recovery$","Use a before a consonant sound."]]},
+{q:"Noun form of **to reduce**, with its article",acc:["^a reduction$"],ans:"a reduction",near:[["^reduction$","Add the article."],["^an reduction$","Use a before a consonant sound."]]},
+{q:"**Remain stable** has no noun form. What phrase do you use instead? (with its article)",acc:["^a period of stability$"],ans:"a period of stability",near:[["^period of stability$","Add the article: a period of stability."],["stab","Close. The exact phrase is a period of stability."]]}
+]},
+{h:"Task 2 · Fill the gap",d:"Type one word.",items:[
+{q:"The number of international students at the university went from 4,000 in 2005 to 8,000 in 2015. The number of international students ____.",acc:["^doubled$"],ans:"doubled",x:"Double means a two-fold increase. It's never used with an adverb.",near:[past("double","doubled"),["^(?:increased|rose|grew|went up|climbed)$","True, but one exact verb means a two-fold rise."]]},
+{q:"Household coal consumption went from 60 million tonnes in 1990 to 30 million tonnes in 2010. Household coal consumption ____.",acc:["^halved$"],ans:"halved",x:"Halve is the opposite of double. No adverb with it either.",near:[past("halve","halved"),["^(?:decreased|fell|dropped|declined|went down|reduced)$","True, but one exact verb means falling by half."]]},
+{q:"Car exports were 25,000 in 2008, 20,000 in 2009 and 40,000 in 2012. Car exports fell to 20,000 in 2009 but then ____ to 40,000 by 2012.",acc:["^recovered$"],ans:"recovered",x:"Recover means improve after dropping, so there must be a fall first.",near:[past("recover","recovered"),["^(?:rose|increased|grew|went up|climbed|improved)$","That works, but which verb means improve after dropping?"]]},
+{q:"Prices went up and down all year. Prices ____ throughout the year.",acc:["^fluctuated$"],ans:"fluctuated",near:[past("fluctuate","fluctuated")]},
+{q:"From 2010 to 2015 the figure stayed at 30%. The figure levelled ____ at 30%.",acc:["^off$"],ans:"off",x:"Level off means remain stable."},
+{q:"Sales jumped from 2,000 to 9,000. Sales rose ____. (a big change)",acc:[`^(?:${BIGV})$`],ans:"dramatically",x:"Also correct: significantly, considerably, noticeably, markedly.",near:[[`^(?:${BIGA})$`,"After a verb, use the adverb: add -ly."],[`^(?:${SMALLV})$`,"That adverb is for small changes. This one is big."],[`^(?:${RATEV})$`,"That adverb is for changes at the same rate. This one is simply big."]]},
+{q:"Sales went up by about 5% every single year. Sales rose ____. (a change at the same rate)",acc:[`^(?:${RATEV})$`],ans:"steadily",x:"Also correct: gradually, consistently.",near:[["^(?:gradual|steady|consistent)$","After a verb, use the adverb: add -ly."],[`^(?:${BIGV}|${SMALLV})$`,"That adverb describes size. Here the point is the same rate every year."]]},
+{q:"Prices moved up and down, but only a little. Prices fluctuated ____.",acc:["^mildly$"],ans:"mildly",near:[["^wildly$","Wildly is for big fluctuations."],["^mild$","After a verb, use the adverb: add -ly."],[`^(?:${SMALLV})$`,"The lesson pairs fluctuate with mildly or wildly."]]},
+{q:"Car numbers rose from 1 million to 6 million. There was a ____ rise in the number of cars.",acc:[`^(?:${BIGA})$`],ans:"dramatic",x:"Also correct: significant, considerable, noticeable, marked.",near:[[`^(?:${BIGV})$`,"Before a noun, use the adjective: drop the -ly."],[`^(?:${SMALLA})$`,"That adjective is for small changes. This one is big."]]},
+{q:"Men in sports went from 40% to 39%. The proportion of men in sports witnessed a ____ decline.",acc:[`^(?:${SMALLA})$`],ans:"slight",x:"Also correct: minimal, negligible, marginal.",near:[[`^(?:${SMALLV})$`,"Before a noun, use the adjective: drop the -ly."],[`^(?:${BIGA})$`,"That's for big changes. 40% to 39% is tiny."]]}
+]},
+{h:"Task 3 · Fix the mistake",d:"Each sentence has one mistake. Type the whole sentence correctly.",items:[
+{g:"There was a significantly increase in the number of cars.",acc:[B("(?:the )?number of cars","significant","increase|rise")],ans:"There was a significant increase in the number of cars."},
+{g:"The income of the company experienced fluctuation wild.",acc:[A("(?:the )?income of the company","wild","fluctuation")],ans:"The income of the company experienced a wild fluctuation."},
+{g:"The number of visitors doubled dramatically.",acc:["^(?:the )?number of visitors doubled$"],ans:"The number of visitors doubled.",x:"Double and halve are never used with adverbs."},
+{g:"There was a remain stable in the price.",acc:["^there was a period of stability in (?:the )?price$","^(?:the )?price remained stable$","^(?:the )?price level(?:l)?ed off$"],ans:"There was a period of stability in the price."},
+{g:"The number of cars saw noticeable rise.",acc:[A("(?:the )?number of cars","noticeable","rise")],ans:"The number of cars saw a noticeable rise."},
+{g:"There was a level off in sales.",acc:["^(?:the )?sales level(?:l)?ed off$","^there was a period of stability in (?:the )?sales$","^(?:the )?sales remained stable$"],ans:"Sales levelled off.",x:"Also correct: There was a period of stability in sales."},
+{q:"Tourist arrivals went from 25,000 in 2010 to 50,000 in 2015. Nothing fell before the rise.",g:"The number of tourist arrivals recovered from 25,000 to 50,000.",acc:["^(?:the number of )?tourist arrivals (?:rose|increased|doubled|grew|went up|climbed)(?: from 25000 to 50000)?(?: between 2010 and 2015)?$"],ans:"The number of tourist arrivals doubled from 25,000 to 50,000.",x:"Recover needs a fall first. Also correct: rose or increased from 25,000 to 50,000."},
+{q:"The ups and downs were big.",g:"The income fluctuated slightly.",acc:["^(?:the )?income fluctuated wildly$"],ans:"The income fluctuated wildly.",x:"The lesson pairs fluctuate with mildly (small) or wildly (big)."}
+]},
+{h:"Task 4 · Rewrite the sentence",d:"Keep the meaning. Use the structure asked for.",items:[
+{q:"Use structure **A**: X + saw / witnessed / underwent / experienced + a/an + adjective + noun.",g:"The number of students increased significantly.",acc:[A("(?:the )?number of students","significant","increase|rise|growth")],ans:"The number of students saw a significant increase."},
+{q:"Use structure **B**: There was + a/an + adjective + noun + in X.",g:"The price of petrol fell slightly.",acc:[B("(?:the )?price of petrol","slight","fall|drop|decline|decrease")],ans:"There was a slight fall in the price of petrol."},
+{q:"Use structure **C**: A/An + adjective + noun + was seen / observed + in X.",g:"The population of the city grew steadily.",acc:[C("(?:the )?population of the city","steady","growth|rise|increase"),"^steady growth (?:was|is|has been) (?:seen|observed) in (?:the )?population of the city$"],ans:"A steady rise was observed in the population of the city."},
+{q:"Use structure **A**.",g:"Unemployment fluctuated wildly between 2000 and 2010.",acc:[A("unemployment","wild","fluctuation","(?: between 2000 and 2010)?")],ans:"Unemployment experienced a wild fluctuation between 2000 and 2010."},
+{q:"Use structure **B**.",g:"The sales of the company declined dramatically.",acc:[B("(?:the )?(?:company'?s sales|sales of the company)","dramatic","decline|fall|drop|decrease")],ans:"There was a dramatic decline in the sales of the company."},
+{q:"Use structure **C**.",g:"The number of tourists dropped considerably.",acc:[C("(?:the )?number of tourists","considerable","drop|fall|decline|decrease")],ans:"A considerable drop was seen in the number of tourists."},
+{q:"Use structure **B**.",g:"The proportion of women in sports rose noticeably.",acc:[B("(?:the )?proportion of women in sports","noticeable","rise|increase|growth")],ans:"There was a noticeable rise in the proportion of women in sports."},
+{q:"Use structure **C**.",g:"Car sales recovered steadily.",acc:[C("(?:the )?car sales","steady","recovery")],ans:"A steady recovery was seen in car sales."},
+{q:"Rewrite as **X + verb + adverb**.",g:"There was a marginal improvement in exam results.",acc:["^(?:the )?exam results (?:improved|rose|increased|went up) marginally$","^(?:the )?exam results marginally (?:improved|rose|increased|went up)$"],ans:"Exam results improved marginally.",near:[["\\bmarginal$","After a verb, use the adverb: marginally."]]},
+{q:"Rewrite as **X + verb + adverb**.",g:"A gradual decline was observed in the birth rate.",acc:["^(?:the )?birth rate (?:declined|fell|decreased|dropped|went down) gradually$","^(?:the )?birth rate gradually (?:declined|fell|decreased|dropped|went down)$"],ans:"The birth rate declined gradually.",near:[["\\bgradual$","After a verb, use the adverb: gradually."]]}
+]}
+];
+
+const norm=s=>s.toLowerCase().replace(/[‘’`´]/g,"'").replace(/[“”]/g,'"').replace(/\$/g,"").replace(/\bdollars?\b/g,"").replace(/,/g,"").replace(/[.!?;:]+\s*$/,"").replace(/\s+/g," ").trim();
+const DET=[
+[new RegExp(`\\b(${ADV}) (${NOUN})\\b`),m=>`Before a noun, use the adjective: "${ADVS[m[1]]}", not "${m[1]}".`],
+[new RegExp(`\\b(?:saw|witnessed|underwent|experienced|sees|witnesses|undergoes|experiences|there was|there is) (?:${ADJ}) (?:${NOUN})\\b`),()=>"Add the article: a/an + adjective + noun."],
+[new RegExp(`(?:^|[.!?] )(?:${ADJ}) (?:${NOUN}) (?:was|is) (?:seen|observed)`),()=>"Start with the article: A/An + adjective + noun."],
+[new RegExp(`\\b(${NOUN}) (${ADJ})\\b`),m=>`Put the adjective before the noun: "a ${m[2]} ${m[1]}".`],
+[/\b(?:doubled|halved|doubles|halves|double|halve) (?:\w+ly)\b/,()=>"Don't use adverbs with double or halve."],
+[/\b(?:a|an) (remain stable|level off|levelling off|leveling off|go up|go down|going up|going down)\b/,m=>`"${m[1]}" isn't used as a noun. Say "a period of stability", or use it as a verb.`],
+[/\ba (increase|improvement)\b/,m=>`Use "an" before a vowel sound: "an ${m[1]}".`],
+[new RegExp(`\\ban (?:${ADJ}|rise|fall|drop|decline|growth|fluctuation|recovery|reduction|decrease|period)\\b`),()=>`Use "a" before a consonant sound.`]
+];
+const detect=(n,all)=>{const out=[];for(const [re,f] of DET){const g=new RegExp(re.source,"g");let m;while((m=g.exec(n))){const s=f(m);if(!out.includes(s))out.push(s);if(!all)return out}}return out};
+
+const items=[];T.forEach((t,ti)=>t.items.forEach((it,ii)=>{it.id=`${ti+1}.${ii+1}`;it.re=it.acc.map(r=>new RegExp(r));it.nr=(it.near||[]).map(([r,m])=>[new RegExp(r),m]);items.push(it)}));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+$("tot").textContent=items.length;
+$("tasks").insertAdjacentHTML("beforeend",T.map(t=>`<section class="task"><h2>${esc(t.h)}</h2><p>${esc(t.d)}</p>${t.items.map(it=>`<div class="it" data-id="${it.id}">${it.q?`<p class="q"><span class="n">${it.id}</span>${md(it.q)}</p>`:`<p class="q"><span class="n">${it.id}</span></p>`}${it.g?`<p class="g">${esc(it.g)}</p>`:""}<div class="row"><input type="text" aria-label="Answer ${it.id}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><button class="btn chk" type="button">Check</button></div><p class="fb" aria-live="polite"></p></div>`).join("")}</section>`).join(""));
+
+const KEY="mks-l2-language-for-change-v1";
+let st={v:{},s:{},f:{},w:"",n:""};
+try{const raw=localStorage.getItem(KEY);if(raw)st=Object.assign(st,JSON.parse(raw))}catch(e){}
+st.f=st.f||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const byId=id=>items.find(x=>x.id===id);
+const el=id=>document.querySelector(`.it[data-id="${id}"]`);
+
+function paint(id){
+  const it=byId(id),d=el(id),inp=d.querySelector("input"),b=d.querySelector(".chk"),fb=d.querySelector(".fb"),s=st.s[id];
+  d.classList.toggle("ok",s==="ok");d.classList.toggle("shown",s==="shown");
+  inp.readOnly=s==="ok"||s==="shown";b.hidden=inp.readOnly;
+  if(s==="ok"){const f=st.f[id],same=!it.g||norm(st.v[id]||"")===norm(it.ans);fb.innerHTML=`<span class="pen">✓</span>Correct.${f&&f[0]?" "+esc(f[0]):""}${f&&f[1]?`<span class="mute">More natural: ${esc(f[1])}</span>`:same?"":`<span class="mute">Model answer: ${esc(it.ans)}</span>`}${it.x?`<span class="mute">${esc(it.x)}</span>`:""}`}
+  else if(s==="shown"){fb.innerHTML=`<span class="pen">✗</span>Answer: <b>${esc(it.ans)}</b>${it.x?`<span class="mute">${esc(it.x)}</span>`:""}`}
+}
+const API="https://sbrxhhtroqyzbyvmfkvo.supabase.co/functions/v1/check-answer",LESSON="l2";
+async function ai(body){
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),25000);
+  try{const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body),signal:ctl.signal});
+    const j=await r.json().catch(()=>null);return r.ok&&j?j:{error:(j&&j.error)||"http"}}
+  catch(e){return {error:"network"}}finally{clearTimeout(t)}
+}
+const offNote=e=>e==="limit"?"Today's AI checks are used up, so this was checked offline.":"The AI checker isn't available right now, so this was checked offline.";
+async function check(id){
+  const it=byId(id),d=el(id),inp=d.querySelector("input"),b=d.querySelector(".chk"),fb=d.querySelector(".fb"),raw=inp.value,n=norm(raw);
+  if(st.s[id]||d.dataset.busy)return;
+  st.v[id]=raw;
+  if(!n){fb.innerHTML=`<span class="mute">Type your answer first.</span>`;return}
+  if(it.re.some(r=>r.test(n))){st.s[id]="ok";delete st.f[id];paint(id);score();save();return}
+  d.dataset.busy="1";b.disabled=true;b.textContent="Checking…";fb.innerHTML=`<span class="mute">Checking your answer…</span>`;
+  const r=await ai({lesson:LESSON,id,answer:raw});
+  delete d.dataset.busy;b.disabled=false;b.textContent="Check";
+  if(r&&r.verdict){
+    if(r.verdict==="correct"){st.s[id]="ok";st.f[id]=[r.feedback||"",r.better||""];paint(id);score();save();return}
+    fb.innerHTML=`<span class="pen">${r.verdict==="almost"?"Almost":"✗"}</span>${esc(r.feedback||"Not quite. Try again.")} <button class="link show" type="button">Show the answer</button>`;
+    save();return}
+  let msg="";for(const [rr,m] of it.nr)if(rr.test(n)){msg=m;break}
+  if(!msg&&(it.g||it.s))msg=detect(n,false)[0]||"";
+  fb.innerHTML=`<span class="pen">${msg?"Almost":"✗"}</span>${msg?esc(msg):"Not quite. Try again, or show the answer."} <button class="link show" type="button">Show the answer</button><span class="mute">${esc(offNote(r&&r.error))}</span>`;
+  save();
+}
+function score(){
+  const ok=items.filter(it=>st.s[it.id]==="ok").length,done=items.filter(it=>st.s[it.id]).length;
+  $("sc").textContent=ok;$("mt").style.width=`${Math.round(ok/items.length*100)}%`;
+  $("rs").textContent=`${ok}/${items.length}`;
+  $("rm").textContent=done<items.length?"In progress":ok===items.length?"Full marks!":ok>=items.length*.8?"Well done":ok>=items.length*.5?"Good start":"Keep going";
+  $("rmsg").textContent=done<items.length?`${items.length-done} question${items.length-done===1?"":"s"} still to answer. Answers you reveal don't count.`:ok>=items.length*.8?"Strong result. Look again at the answers you revealed, then do Task 5.":"Open the rules at the top, then press Start again and try once more.";
+  setRes();
+}
+function setRes(){const n=($("nm").value||"").trim();$("res").textContent=`${n?n+": ":""}${$("sc").textContent}/${items.length} on Lesson 2 - language for change`}
+
+$("tasks").addEventListener("click",e=>{const d=e.target.closest(".it");if(!d)return;const id=d.dataset.id;
+  if(e.target.closest(".chk"))check(id);
+  else if(e.target.closest(".show")){st.v[id]=d.querySelector("input").value;st.s[id]="shown";paint(id);score();save()}});
+$("tasks").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"){e.preventDefault();check(e.target.closest(".it").dataset.id)}});
+$("tasks").addEventListener("input",e=>{if(e.target.tagName==="INPUT"){const id=e.target.closest(".it").dataset.id;if(!st.s[id]){st.v[id]=e.target.value;save()}}});
+
+const wt=$("wt");
+const wc=()=>{const w=(wt.value.trim().match(/\S+/g)||[]).length;$("wc").textContent=`${w} word${w===1?"":"s"}`};
+wt.addEventListener("input",()=>{st.w=wt.value;save();wc()});
+$("wchk").addEventListener("click",async()=>{const raw=wt.value.trim(),n=norm(raw.replace(/\n/g," ")),btn=$("wchk");
+  if(!n){$("wfb").innerHTML=`<p class="mute">Write your sentences first.</p>`;return}
+  if(btn.disabled)return;btn.disabled=true;btn.textContent="Checking…";$("wfb").innerHTML=`<p class="mute">Checking your sentences…</p>`;
+  const r=await ai({lesson:LESSON,kind:"writing",text:raw});
+  btn.disabled=false;btn.textContent="Check with AI";
+  if(r&&Array.isArray(r.sentences)){
+    $("wfb").innerHTML=`<ul class="flags" style="list-style:none;padding:0">${r.sentences.map(x=>`<li style="margin-bottom:12px"><span class="pen" style="font-size:24px;margin-right:6px">${x.verdict==="good"?"✓":"✗"}</span><i>${esc(x.text||"")}</i><br>${esc(x.comment||"")}</li>`).join("")}</ul>${r.task?`<p style="margin:6px 0">${esc(r.task)}</p>`:""}${r.overall?`<p class="pen" style="font-size:24px;margin:6px 0">${esc(r.overall)}</p>`:""}`;return}
+  const f=detect(n,true);
+  $("wfb").innerHTML=(f.length?`<p class="pen" style="font-size:24px;margin:8px 0 0">Check these</p><ul class="flags">${f.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<p><span class="pen" style="font-size:24px">✓</span>No common mistakes found. Now compare with the model answers.</p>`)+`<p class="mute" style="font-size:15px">${esc(offNote(r&&r.error))}</p>`});
+$("wmod").addEventListener("click",()=>{$("wmods").hidden=!$("wmods").hidden;$("wmod").textContent=$("wmods").hidden?"Show model answers":"Hide model answers"});
+async function copyText(t,b,label){try{await navigator.clipboard.writeText(t);b.textContent="Copied"}catch(e){b.textContent="Copy blocked: select it by hand"}setTimeout(()=>{b.textContent=label},2200)}
+$("wcopy").addEventListener("click",()=>{const n=($("nm").value||"").trim();copyText(`${n?n+", ":""}Lesson 2 - Task 5:\n${wt.value.trim()}`,$("wcopy"),"Copy my sentences")});
+$("copy").addEventListener("click",()=>copyText($("res").textContent,$("copy"),"Copy my result"));
+$("nm").addEventListener("input",()=>{st.n=$("nm").value;save();setRes()});
+$("reset").addEventListener("click",()=>{st={v:{},s:{},f:{},w:st.w,n:st.n};save();load();scrollTo(0,0)});
+
+function load(){
+  for(const it of items){const d=el(it.id);d.querySelector("input").value=st.v[it.id]||"";d.querySelector(".fb").innerHTML="";paint(it.id)}
+  wt.value=st.w||"";$("nm").value=st.n||"";wc();score();
+}
+load();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1 - types</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clear exam practice for IELTS learners
+   IDEA: a marked answer sheet: bubble letters, a numbered answer strip, the teacher's red-pen ticks and crosses
+   PICTURE: the quiz itself, opening on question 1
+   COLOUR and TYPE: white paper, ink #14171c, red pen #d7263d; Archivo titles, Atkinson Hyperlegible body, Caveat pen marks
+   LAYOUT: dark title band, one 720px column, everything stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#14171c,#eceef1);--mute:light-dark(#5b636e,#9ba4af);--line:light-dark(#d6dae0,#2e333b);--soft:light-dark(#f3f5f7,#1a1e24);--red:light-dark(#d7263d,#ff5d70);--band:light-dark(#14171c,#08090b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(4vw,16px)}
+.pen{font-family:Caveat,cursive;color:var(--red);font-weight:700}
+.mute{color:var(--mute)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+[hidden]{display:none!important}
+.btn{min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:700}
+.btn:disabled{opacity:.3;cursor:not-allowed}.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+<style>.top{background:var(--band);color:#f4f5f7;padding:clamp(26px,5vw,52px) 0 clamp(22px,4vw,38px)}.top h1{font-size:clamp(32px,6vw,46px);font-weight:800}.top p{margin:10px 0 0;color:#b6bdc6;font-size:16px}</style>
+<div class="wrap">
+<h1>Lesson 1 - types</h1>
+<p>Writing Task 1 types · 19 questions · about 8 minutes</p>
+</div>
+</header>
+
+<main class="wrap">
+
+<section id="quiz" class="sec">
+<style>
+.sec{padding:clamp(22px,4vw,40px) 0 8px;scroll-margin-top:8px}
+.strip{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.strip li{position:relative;width:32px;height:36px;border:1.5px solid var(--line);border-radius:4px;display:grid;place-items:center;font-size:13px;color:var(--mute)}
+.strip li.cur{border-color:var(--ink);color:var(--ink);font-weight:700}
+.strip li b{position:absolute;inset:0;display:grid;place-items:center;font-size:27px;line-height:1;background:var(--bg);border-radius:4px}
+.count{font-size:14px;color:var(--mute);margin:0 0 6px}
+.prompt{font-size:clamp(21px,3.4vw,27px);font-weight:700;line-height:1.28;margin:0 0 20px}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;text-align:left;width:100%;min-height:56px;padding:12px 14px;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default;color:var(--ink)}.opt:disabled:not(.ok):not(.no){opacity:.55}
+.let{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-weight:700;font-size:14px}
+.tag{grid-column:2;font-size:22px;line-height:1.1}.tag:empty{display:none}
+.opt.ok{border:2px solid var(--ink);background:var(--soft)}.opt.ok .let{background:var(--ink);color:var(--bg)}
+.opt.no .t{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}.opt.no .let{background:var(--red);border-color:var(--red);color:#fff}
+.link{background:none;border:0;padding:0;min-height:44px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+.hint{margin:0;font-style:italic;color:var(--mute)}
+.fb{margin-top:18px;padding:16px 18px;background:var(--soft);border-radius:10px}.fb p{margin:0}.mark{font-size:29px;line-height:1.1;margin-bottom:4px!important}
+.nav{margin-top:20px;display:flex;justify-content:flex-end}
+</style>
+<ol id="strip" class="strip" aria-label="Answer sheet"></ol>
+<p id="count" class="count"></p>
+<h2 id="prompt" class="prompt" tabindex="-1"></h2>
+<div id="opts" class="opts" role="group" aria-label="Answer options"></div>
+<button id="hintb" class="link" type="button">Show a hint</button>
+<p id="hint" class="hint" hidden></p>
+<div id="fb" class="fb" hidden aria-live="polite"><p id="mark" class="pen mark"></p><p id="expl"></p></div>
+<div class="nav"><button id="next" class="btn" type="button" disabled>Next question</button></div>
+</section>
+
+<section id="end" class="sec" hidden>
+<style>
+.score{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px}
+.big{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(60px,13vw,92px);line-height:1}
+.score .pen{font-size:38px;display:inline-block;transform:rotate(-5deg)}
+.msg{margin:8px 0 22px;max-width:60ch}
+label{display:block;font-weight:700;margin-bottom:6px}
+#nm{width:100%;max-width:340px;height:48px;padding:0 14px;font-size:17px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+.res{font-size:15px;margin:6px 0 0}
+.end h3{font-size:22px;margin:34px 0 12px}
+.miss{margin:0;padding-left:1.3em}.miss li{margin-bottom:18px}.miss p{margin:2px 0}.mq{font-weight:700}
+.miss .pen{font-size:22px;margin-right:4px}
+.sheet{margin:0;border-top:1.5px solid var(--ink)}
+.sheet div{display:grid;grid-template-columns:10em 1fr;gap:4px 18px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sheet dt{font-family:Archivo,sans-serif;font-weight:700}.sheet dd{margin:0}
+@media(max-width:600px){.sheet div{grid-template-columns:1fr}}
+</style>
+<div class="end">
+<div class="score"><span id="sc" class="big"></span><span id="scmark" class="pen"></span></div>
+<p id="msg" class="msg"></p>
+<label for="nm">Your name <span class="mute">(optional, added to your result)</span></label>
+<input id="nm" type="text" autocomplete="name" maxlength="40">
+<div class="row"><button id="copy" class="btn" type="button">Copy my result</button><button id="again" class="btn ghost" type="button">Try again</button></div>
+<p id="res" class="res mute"></p>
+<div id="missed"></div>
+<h3>The five types, one line each</h3>
+<dl class="sheet">
+<div><dt>Change chart</dt><dd>Data across several different years (or another time sequence, such as months). Bar, pie, line or table: the format doesn't matter.</dd></div>
+<div><dt>Comparative</dt><dd>One year or no year at all. Nothing changes, so no 'increase' or 'decrease'.</dd></div>
+<div><dt>Map</dt><dd>Usually two maps, such as now and a proposed plan. One or three only in rare cases.</dd></div>
+<div><dt>Process</dt><dd>A series of pictures showing how something is made, produced or how it works. Natural processes like life cycles are rarer.</dd></div>
+<div><dt>Mixed</dt><dd>Two different graphs showing different information: change + change, change + comparative, or comparative + comparative.</dd></div>
+</dl>
+</div>
+</section>
+
+<p class="mute" style="font-size:14px;margin:28px 0 36px">Based on Day 1: Introduction to Task 1 · <a href="/" style="color:inherit">All lessons</a></p>
+</main>
+
+<script>
+{
+const Q=[
+{p:"According to the lesson, how many types of Writing Task 1 are there?",o:["5","7–8","4","10"],a:0,e:"Change charts, comparatives, maps, processes and mixed. Students often say 7–8 because they count bar charts, pie charts, line graphs and tables as types.",ok:"Exactly, five.",no:"Not quite."},
+{p:"Why does the lesson say a bar chart is NOT a Task 1 type?",o:["Bar charts rarely appear in the exam","It's only how the information is presented; no language is used only for bar charts","Bar charts always count as mixed tasks","Bar charts are always comparatives"],a:1,e:"Bar, pie, line and table are just pictures. A bar chart can be a change chart or a comparative, and that is what decides how you write it.",ok:"Right.",no:"Not this one."},
+{p:"What is the quickest way to identify a change chart (change-over-time graph)?",o:["It is a line graph","It shows data across several different years","It has more than three categories","It uses percentages"],a:1,e:"Several different years means change over time, whether it's a bar chart, pie chart, line graph or table.",ok:"Spot on.",no:"Not quite."},
+{p:"A comparative (non-change) graph usually includes…",o:["Two or more years","One year or no year at all","A series of numbered steps","A 'present' and a 'future' version"],a:1,e:"One year or no year means there's no change to describe, only differences between categories.",ok:"Correct.",no:"Not quite."},
+{p:"In a comparative graph, why can't you use words like 'increase' or 'decrease'?",o:["Examiners penalise those words in Task 1","To say something changed, you need at least two points in time","Comparatives only use percentages","Those words are only for line graphs"],a:1,e:"With one year (or none), nothing changes, so you need comparison language instead, which comes in later lessons.",ok:"That's the logic.",no:"Think about what 'change' needs."},
+{p:"The overweight men/women bar chart (1980–2010) and the international conferences line graph look different. What does the lesson say about writing them?",o:["The bar chart needs a longer overview","Use the same words, sentence structures and overview approach, because they're the same type","The line graph needs more numbers","They need different paragraph plans"],a:1,e:"Both are change charts, so the language and the structure are the same. That's the whole point of grouping by type rather than by picture.",ok:"Yes, that's the key point.",no:"Not quite."},
+{p:"'The table below shows the number of cars made in three countries in 2003, 2006 and 2009.' Which type is it?",o:["Comparative","Change chart","Mixed","Table (its own type)"],a:1,h:"Ignore the format. Count the years.",e:"It's a table, but it has three different years, so it's a change-over-time table. Argentina rises, Australia falls, Thailand rises then falls.",ok:"Nice.",no:"Not quite."},
+{p:"'The pie charts show the percentage of five kinds of books sold by a bookseller in 1972, 1992 and 2012.' Which type?",o:["Comparative","Mixed","Change chart","Process"],a:2,e:"Three different years means a change chart, even though it's drawn as pie charts.",ok:"Correct.",no:"Check the years."},
+{p:"The bookseller task has three pie charts in one picture. Why isn't it a mixed task?",o:["Mixed tasks need exactly four charts","All three pies show the same information at different years, so it's one change chart drawn three times","Pie charts can never be part of a mixed task","It is actually a mixed task"],a:1,e:"Mixed means two different graphs showing different information (like appliance ownership and hours of housework). Several pies splitting the same data by year or by place are still one change chart or one comparative.",ok:"Good, that's the trap.",no:"That's the trap here."},
+{p:"'The charts show the percentage of people aged 23–65 in different occupations in Ashby and in the UK as a whole in 2008.' (two pie charts) Which type?",o:["Mixed, because there are two charts","Change chart","Comparative","Map"],a:2,e:"There's only one year (2008), so it's a comparative pie chart. The two pies show the same kind of data for two places.",ok:"Right.",no:"Not quite."},
+{p:"'The table shows the proportion of household income five European countries spend on food and drink, housing, clothing and entertainment.' Which type?",o:["Change chart","Comparative","Mixed","Process"],a:1,e:"No year at all, just categories against categories. That's a comparative table.",ok:"Correct.",no:"Look for a year."},
+{p:"How many maps do you USUALLY get in a map task?",o:["One","Two","Three","Four"],a:1,e:"Usually two, for example 'now' and 'proposed plan'. One or three maps happen only in extreme cases.",ok:"Yes.",no:"Not quite."},
+{p:"'The maps show the village of Chorleywood in 1995 and today.' Which type?",o:["Change chart, because there are two dates","Map","Mixed","Comparative"],a:1,e:"Maps are identified by the picture itself. The year rule only applies to charts, graphs and tables.",ok:"Didn't fall for it.",no:"That's the trap."},
+{p:"Which kind of process does the lesson call even rarer than other processes?",o:["How ceramic pots are made","How bricks are manufactured","A natural process, such as the life cycle of an animal","How a machine works"],a:2,e:"Processes are already quite rare, and natural ones like life cycles are rarer still. Most processes show how something is made, produced or how it works.",ok:"Correct.",no:"Not quite."},
+{p:"'Percentage of households with electrical appliances (1920–2019)' + 'Number of hours of housework per week (1920–2019)'. Which type?",o:["Mixed: change + change","Mixed: change + comparative","Mixed: comparative + comparative","A single change chart"],a:0,e:"There are two different graphs and both cover several years, so it's two change charts.",ok:"Correct.",no:"Check each graph separately."},
+{p:"'The charts show information about Internet use in five European countries in 2000': a bar chart (population using the Internet) + a pie chart (average online spending per person). Which type?",o:["Mixed: change + change","Mixed: change + comparative","Mixed: comparative + comparative","Comparative"],a:2,e:"These are two different graphs showing different information, and both are for one year (2000), so both are comparatives.",ok:"Right.",no:"Not quite."},
+{p:"A line graph of average monthly temperatures (Jan–Dec) in three cities + a table of annual sunshine hours. No year is given anywhere. Which type?",o:["Mixed: comparative + comparative, because there's no year","Mixed: change + comparative","Mixed: change + change","Change chart"],a:1,h:"Months are a period of time too.",e:"The line graph moves through months, so the figures change over time. The table has no time period, so it's comparative. The lesson says this combination is quite rare.",ok:"Sharp.",no:"Months count as time."},
+{p:"'The bar chart compares the average time men and women spend on five leisure activities.' Which type?",o:["Change chart","Comparative","Mixed","Process"],a:1,e:"There's no year and no time period, just categories (men/women × activities). It's a comparative.",ok:"Correct.",no:"Look for any time period."},
+{p:"'The diagram shows how instant coffee is produced.' Which type?",o:["Map","Process","Comparative","Mixed"],a:1,e:"A series of pictures showing how something is made or produced is a process.",ok:"Easy one.",no:"Not quite."}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let i=0,ord=[],ans=[],score=0,res="";
+const shuf=n=>{const a=[...Array(n).keys()];for(let k=n-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+
+function strip(){
+  $("strip").innerHTML=Q.map((q,k)=>{const a=ans[k],done=a!==null,ok=a===q.a;
+    return `<li class="${k===i&&!$("quiz").hidden?"cur":""}" aria-label="Question ${k+1}${done?(ok?", correct":", wrong"):""}"><span>${k+1}</span>${done?`<b class="pen" aria-hidden="true">${ok?"✓":"✗"}</b>`:""}</li>`}).join("");
+}
+function show(){
+  const q=Q[i];strip();
+  $("count").textContent=`Question ${i+1} of ${Q.length}`;
+  $("prompt").textContent=q.p;
+  $("opts").innerHTML=ord[i].map((oi,pos)=>`<button class="opt" type="button" data-o="${oi}"><span class="let">${"ABCD"[pos]}</span><span class="t"></span><span class="tag pen"></span></button>`).join("");
+  for(const b of $("opts").children)b.querySelector(".t").textContent=q.o[+b.dataset.o];
+  $("hint").textContent=q.h?"Hint: "+q.h:"";$("hint").hidden=true;$("hintb").hidden=!q.h;
+  $("fb").hidden=true;$("next").disabled=true;
+  $("next").textContent=i===Q.length-1?"See my score":"Next question";
+}
+function pick(oi){
+  if(ans[i]!==null)return;
+  const q=Q[i],ok=oi===q.a;ans[i]=oi;if(ok)score++;
+  for(const b of $("opts").children){const o=+b.dataset.o;b.disabled=true;
+    if(o===q.a){b.classList.add("ok");b.querySelector(".tag").textContent="✓ correct answer"}
+    else if(o===oi){b.classList.add("no");b.querySelector(".tag").textContent="✗ your answer"}}
+  $("mark").textContent=ok?q.ok:q.no;$("expl").textContent=q.e;
+  $("fb").hidden=false;$("hintb").hidden=true;$("hint").hidden=true;$("next").disabled=false;
+  strip();$("next").focus({preventScroll:true});$("fb").scrollIntoView({block:"nearest"});
+}
+function setRes(){const n=$("nm").value.trim();res=`${n?n+": ":""}${score}/${Q.length} on the Lesson 1 - types quiz`;$("res").textContent=res}
+function end(){
+  $("quiz").hidden=true;$("end").hidden=false;
+  $("sc").textContent=`${score}/${Q.length}`;
+  $("scmark").textContent=score===Q.length?"Full marks!":score>=15?"Well done":score>=10?"Good start":"Keep going";
+  $("msg").textContent=score===Q.length?"You can name every Task 1 type at a glance.":score>=15?"Strong result. Go through the mistakes below, then try once more.":score>=10?"You have the basics. Read the five-line summary at the bottom, then try again.":"Re-watch the lesson, read the summary below, then try again.";
+  setRes();
+  const m=Q.map((q,k)=>({q,k})).filter(x=>ans[x.k]!==x.q.a);
+  $("missed").innerHTML=m.length?`<h3>Review your mistakes (${m.length})</h3><ol class="miss">`+m.map(({q,k})=>`<li><p class="mq">${esc(q.p)}</p><p><span class="pen">✗</span>${esc(q.o[ans[k]])}</p><p><span class="pen">✓</span><b>${esc(q.o[q.a])}</b></p><p class="mute">${esc(q.e)}</p></li>`).join("")+"</ol>":"";
+  $("end").scrollIntoView({block:"start"});
+}
+function start(){
+  i=0;score=0;ans=Q.map(()=>null);ord=Q.map(q=>shuf(q.o.length));
+  $("end").hidden=true;$("quiz").hidden=false;show();
+}
+function next(){
+  if(ans[i]===null)return;
+  if(i<Q.length-1){i++;show();$("quiz").scrollIntoView({block:"start"});$("prompt").focus({preventScroll:true})}else end();
+}
+$("opts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(b)pick(+b.dataset.o)});
+$("hintb").addEventListener("click",()=>{$("hint").hidden=false;$("hintb").hidden=true});
+$("next").addEventListener("click",next);
+$("again").addEventListener("click",()=>{start();$("quiz").scrollIntoView({block:"start"})});
+$("nm").addEventListener("input",setRes);
+$("copy").addEventListener("click",async()=>{const b=$("copy");
+  try{await navigator.clipboard.writeText(res);b.textContent="Copied"}catch(err){b.textContent="Copy blocked: select the line below"}
+  setTimeout(()=>{b.textContent="Copy my result"},2200)});
+document.addEventListener("keydown",e=>{
+  if($("quiz").hidden||e.target.tagName==="INPUT"||e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.key.toLowerCase(),n="1234".indexOf(k)>-1?"1234".indexOf(k):"abcd".indexOf(k);
+  if(n>-1&&k.length===1&&n<ord[i].length&&ans[i]===null){pick(ord[i][n]);return}
+  if((k==="enter"||k==="arrowright")&&ans[i]!==null&&e.target.tagName!=="BUTTON"){e.preventDefault();next()}
+});
+start();
+}
+</script>
+</body>
+</html>

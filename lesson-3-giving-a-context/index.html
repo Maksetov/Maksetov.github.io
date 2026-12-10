@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 3 - giving a context</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clear homework sheet for IELTS learners
+   IDEA: a marked worksheet: typed answers, the teacher's red-pen ticks, crosses and margin notes
+   PICTURE: the tasks themselves, starting with task 1 under the title
+   COLOUR and TYPE: white paper, ink #14171c, red pen #d7263d; Archivo titles, Atkinson Hyperlegible body, Caveat pen marks
+   LAYOUT: dark title band, sticky score line, one 760px column, stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#14171c,#eceef1);--mute:light-dark(#5b636e,#9ba4af);--line:light-dark(#d6dae0,#2e333b);--soft:light-dark(#f3f5f7,#1a1e24);--red:light-dark(#d7263d,#ff5d70);--band:light-dark(#14171c,#08090b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+.pen{font-family:Caveat,cursive;color:var(--red);font-weight:700}
+.mute{color:var(--mute)}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:700;white-space:nowrap}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+.link{background:none;border:0;padding:0;min-height:44px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+<style>.top{background:var(--band);color:#f4f5f7;padding:clamp(26px,5vw,52px) 0 clamp(22px,4vw,36px)}.top h1{font-size:clamp(30px,5.6vw,46px);font-weight:800}.top p{margin:10px 0 0;color:#b6bdc6;font-size:16px}</style>
+<div class="wrap">
+<h1>Lesson 3 - giving a context</h1>
+<p>Task 1 · the number of, the amount of, the figure for · 5 tasks · about 20 minutes</p>
+</div>
+</header>
+
+<div class="bar">
+<style>.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;font-size:15px}.bar b{font-family:Archivo,sans-serif;font-size:18px}.meter{flex:1;max-width:240px;height:6px;background:var(--soft);border-radius:3px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}</style>
+<div class="wrap"><span>Score <b id="sc">0</b> / <span id="tot"></span></span><span class="meter" aria-hidden="true"><i id="mt"></i></span><a href="#results" style="color:inherit">Results</a></div>
+</div>
+
+<main class="wrap">
+
+<section class="rules">
+<style>
+.rules{padding:22px 0 0}
+details{border:1.5px solid var(--line);border-radius:10px;padding:0 16px}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700}
+.rl{margin:0 0 14px;padding-left:1.2em}.rl li{margin-bottom:6px}
+.f{font-family:Archivo,sans-serif;font-weight:700}
+</style>
+<details>
+<summary>Rules from the lesson (open if you get stuck)</summary>
+<ul class="rl">
+<li>Don't make the category the subject. ✗ Argentina increased noticeably. ✓ The number of cars made in Argentina increased noticeably.</li>
+<li><span class="f">The number of</span> + countable plural nouns (cars, people). <span class="f">The amount of</span> + uncountable nouns (water, oil, sugar, coffee). <span class="f">The proportion of / the percentage of</span> + percentages. <span class="f">The figure for</span> + anything: it replaces all of them.</li>
+<li>Then answer "which ones?": cars <i>which were manufactured</i> in Argentina, people <i>who visited</i> a museum. Who for people, which for things.</li>
+<li>Short forms. Passive: drop which/who + was/were (cars manufactured in Argentina, rice consumed by households). Active: use -ing (people visiting a museum).</li>
+<li>Context works in every structure: There was a noticeable decrease in the number of people who visited a museum.</li>
+<li>Non-universal ways: In 1995, City C hosted around 28 international conferences. Argentina produced more and more cars over the years. Use both kinds.</li>
+<li>After each sentence ask: does the reader have enough context?</li>
+</ul>
+</details>
+<p class="mute" style="font-size:15px;margin:10px 0 0">Exact answers are marked straight away. Anything else is checked by AI against the lesson rules, so other correct wordings count too.</p>
+</section>
+
+<div id="tasks">
+<style>
+.task{padding:34px 0 6px}
+.task h2{font-size:clamp(22px,3.6vw,28px);font-weight:800}
+.task>p{margin:6px 0 16px;color:var(--mute)}
+.it{padding:16px 0;border-top:1px solid var(--line)}
+.q{margin:0 0 8px}.q .n{font-family:Archivo,sans-serif;font-weight:700;margin-right:8px}
+.g{margin:0 0 10px;padding:8px 12px;background:var(--soft);border-radius:8px;font-style:italic}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row input{flex:1 1 220px;height:48px;padding:0 14px;font-size:17px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
+.it.ok input{border-color:var(--ink);background:var(--soft)}
+.it.shown input{text-decoration:line-through;text-decoration-color:var(--red)}
+.fb{margin:8px 0 0;min-height:0}.fb:empty{display:none}
+.fb .pen{font-size:24px;margin-right:6px}
+.fb .mute{display:block;font-size:15px}
+</style>
+</div>
+
+<section class="task" id="write">
+<style>
+table{border-collapse:collapse;width:100%;max-width:520px;margin:4px 0 16px;font-size:16px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{border-bottom:1.5px solid var(--ink);font-family:Archivo,sans-serif}
+textarea{width:100%;min-height:170px;padding:12px 14px;font-size:17px;line-height:1.5;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);resize:vertical}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.flags{margin:6px 0 0;padding-left:1.2em}.flags li{margin-bottom:6px}
+.models{margin:8px 0 0;padding-left:1.2em}.models li{margin-bottom:6px}
+.wc{font-size:14px;color:var(--mute);margin:6px 0 0}
+</style>
+<h2>Task 5 · Write your own</h2>
+<p>The table shows the number of cars made in three countries. Write three sentences: one with a full universal context (<b>the number of / the figure for … which …</b>), one with a <b>short form</b> (cars manufactured in …), and one <b>non-universal</b> sentence (Argentina produced …).</p>
+<table>
+<thead><tr><th>Cars made</th><th>2003</th><th>2006</th><th>2009</th></tr></thead>
+<tbody><tr><td>Argentina</td><td>235,088</td><td>352,759</td><td>466,089</td></tr><tr><td>Australia</td><td>452,163</td><td>341,268</td><td>245,264</td></tr><tr><td>Thailand</td><td>735,825</td><td>1,162,356</td><td>999,963</td></tr></tbody>
+</table>
+<label for="wt" class="mute" style="font-size:15px">Your sentences (saved on this device)</label>
+<textarea id="wt" autocomplete="off" autocapitalize="sentences" spellcheck="false"></textarea>
+<p class="wc" id="wc"></p>
+<div class="acts"><button class="btn" id="wchk" type="button">Check with AI</button><button class="btn ghost" id="wmod" type="button">Show model answers</button><button class="btn ghost" id="wcopy" type="button">Copy my sentences</button></div>
+<div id="wfb" aria-live="polite"></div>
+<div id="wmods" hidden>
+<p class="pen" style="font-size:24px;margin:12px 0 0">Model answers</p>
+<ul class="models">
+<li>The number of cars which were manufactured in Argentina increased noticeably from 235,088 to 466,089 between 2003 and 2009.</li>
+<li>The figure for cars produced in Australia fell steadily from 452,163 to 245,264 over the period.</li>
+<li>There was a significant rise in the number of cars made in Thailand between 2003 and 2006, from 735,825 to 1,162,356.</li>
+<li>Argentina produced more and more cars over the years.</li>
+</ul>
+<p class="mute" style="font-size:15px">Yours can be different. Check that every sentence says exactly what changed, and which ones.</p>
+</div>
+</section>
+
+<section class="task" id="results">
+<style>
+.score{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px}
+.big{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(56px,12vw,84px);line-height:1}
+.score .pen{font-size:34px;display:inline-block;transform:rotate(-5deg)}
+#nm{width:100%;max-width:340px;height:48px;padding:0 14px;font-size:17px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);margin-top:6px}
+</style>
+<h2>Results</h2>
+<div class="score" style="margin-top:14px"><span class="big" id="rs"></span><span class="pen" id="rm"></span></div>
+<p id="rmsg"></p>
+<label for="nm" style="display:block;font-weight:700;margin-top:10px">Your name <span class="mute" style="font-weight:400">(optional, added to your result)</span></label>
+<input id="nm" type="text" autocomplete="name" maxlength="40">
+<div class="acts"><button class="btn" id="copy" type="button">Copy my result</button><button class="btn ghost" id="reset" type="button">Start again</button></div>
+<p id="res" class="mute" style="font-size:15px;margin:0"></p>
+<p class="mute" style="font-size:14px;margin:36px 0">Based on Video 3: Giving context in Task 1. · <a href="/" style="color:inherit">All lessons</a></p>
+</section>
+
+</main>
+
+<script>
+{
+const ADVS={dramatically:"dramatic",significantly:"significant",considerably:"considerable",noticeably:"noticeable",markedly:"marked",slightly:"slight",minimally:"minimal",negligibly:"negligible",marginally:"marginal",gradually:"gradual",steadily:"steady",consistently:"consistent",wildly:"wild",mildly:"mild"};
+const ADV=Object.keys(ADVS).join("|"),ADJ=Object.values(ADVS).join("|");
+const BIGV="dramatically|significantly|considerably|noticeably|markedly|notably|sharply|substantially",SMALLV="slightly|minimally|negligibly|marginally",RATEV="gradually|steadily|consistently";
+const BIGA="dramatic|significant|considerable|noticeable|marked|sharp|substantial",SMALLA="slight|minimal|negligible|marginal";
+const NOUN="increase|rise|growth|improvement|decrease|fall|drop|decline|reduction|fluctuation|recovery";
+const SEE="(?:saw|witnessed|underwent|experienced|sees|witnesses|undergoes|experiences|has seen|has witnessed|has undergone|has experienced)";
+const A=(s,a,n,t="")=>`^${s} ${SEE} an? ${a} (?:${n})${t}$`;
+const B=(s,a,n,t="")=>`^there (?:was|is|has been) an? ${a} (?:${n}) in ${s}${t}$`;
+const C=(s,a,n,t="")=>`^an? ${a} (?:${n}) (?:was|is|has been) (?:seen|observed) in ${s}${t}$`;
+const CNT=n=>["^the amount of$",`${n} are countable and plural.`];
+const UNC=n=>["^the number of$",`${n} is uncountable.`];
+const PCT=["^the (?:number|amount) of$","The chart shows percentages, not amounts or numbers of things."];
+const FIG=["^the figure for$","The figure for always works, but here pick the specific opener."];
+const ART=["^(?:number|amount|proportion|percentage) of$","Add the: the number of, the amount of…"];
+const MADE="(?:(?:which|that) were )?(?:manufactured|produced|made)";
+const UP="(?:increased|rose|grew|went up|climbed)",DOWN="(?:decreased|fell|dropped|declined|went down)";
+const PEOPLE="(?:the number of|the figure for) people (?:(?:who|that) visited|visiting) (?:a|the) museum";
+const MT="(?: from 5000 to 3000)?(?: between (?:the years )?2000 and 2001| from 2000 to 2001)?";
+
+const T=[
+{h:"Task 1 · Choose the opener",d:"Type the opener that fits: the number of, the amount of, or the proportion of / the percentage of. Don't use the figure for here: it always works, so it doesn't test anything.",items:[
+{q:"____ cars",acc:["^the number of$"],ans:"the number of",near:[CNT("Cars"),FIG,ART]},
+{q:"____ water",acc:["^the amount of$"],ans:"the amount of",near:[UNC("Water"),FIG,ART]},
+{q:"____ people who visited a museum",acc:["^the number of$"],ans:"the number of",near:[CNT("People"),FIG,ART]},
+{q:"____ sugar",acc:["^the amount of$"],ans:"the amount of",near:[UNC("Sugar"),FIG,ART]},
+{q:"____ international conferences",acc:["^the number of$"],ans:"the number of",near:[CNT("Conferences"),FIG,ART]},
+{q:"____ students who passed the exam (the chart shows percentages)",acc:["^the (?:proportion|percentage) of$"],ans:"the proportion of",x:"Also correct: the percentage of.",near:[PCT,FIG,ART]},
+{q:"____ coffee",acc:["^the amount of$"],ans:"the amount of",near:[UNC("Coffee"),FIG,ART]},
+{q:"____ tourists",acc:["^the number of$"],ans:"the number of",near:[CNT("Tourists"),FIG,ART]},
+{q:"____ electricity used in homes (the chart shows kilowatt-hours)",acc:["^the amount of$"],ans:"the amount of",near:[UNC("Electricity"),FIG,ART]},
+{q:"____ women in sports (the chart shows percentages)",acc:["^the (?:proportion|percentage) of$"],ans:"the proportion of",x:"Also correct: the percentage of.",near:[PCT,FIG,ART]}
+]},
+{h:"Task 2 · Fill the gap",d:"Type one word.",items:[
+{q:"The number of people ____ visited a museum decreased.",acc:["^(?:who|that)$"],ans:"who",x:"Use who for people and which for things.",near:[["^which$","Which is for things. What do we use for people?"]]},
+{q:"The number of cars ____ were manufactured in Argentina rose.",acc:["^(?:which|that)$"],ans:"which",near:[["^who$","Who is for people. Cars are things: which."]]},
+{q:"The amount of water which ____ allocated for industrial use increased.",acc:["^was$"],ans:"was",x:"Water is uncountable, so it takes was. Cars would take were.",near:[["^were$","Water is uncountable."],["^is$","The data is in the past: was."]]},
+{q:"Make it shorter. The number of cars which were manufactured in Argentina → The number of cars ____ in Argentina",acc:["^manufactured$"],ans:"manufactured",x:"Passive: drop which were and keep the past participle.",near:[["^manufacturing$","Cars don't manufacture themselves. It's passive: use the past participle."]]},
+{q:"Make it shorter. The amount of rice which was consumed by households → The amount of rice ____ by households",acc:["^consumed$"],ans:"consumed",near:[["^consuming$","Rice doesn't do the consuming. It's passive: use the past participle."],["^consume$","Use the past participle."]]},
+{q:"Make it shorter. The number of people who visited a museum → The number of people ____ a museum",acc:["^visiting$"],ans:"visiting",x:"Active: drop who and use the -ing form.",near:[["^visited$","People did the visiting (active), so the short form uses -ing."]]},
+{q:"Make it shorter. The number of students who study abroad → The number of students ____ abroad",acc:["^studying$"],ans:"studying",near:[["^studied$","Students do the studying (active), so use -ing."]]},
+{q:"Make it shorter. The number of conferences which were held in City C → The number of conferences ____ in City C",acc:["^held$"],ans:"held",near:[["^holding$","Conferences don't hold themselves. It's passive: use the past participle."]]},
+{q:"The task says made. Use a synonym: The number of cars which were ____ in Thailand fell slightly.",acc:["^(?:manufactured|produced)$"],ans:"manufactured",x:"Also correct: produced.",near:[["^made$","Made is correct, but the task asks for a synonym."]]},
+{q:"The figure ____ coffee rose steadily.",acc:["^for$"],ans:"for",near:[["^of$","It's the figure for, not the figure of."]]}
+]},
+{h:"Task 3 · Fix the context",d:"Each sentence has a context mistake. Type the whole sentence correctly.",items:[
+{s:1,q:"The table shows the number of cars made in three countries.",g:"Argentina increased noticeably from 235,088 to 466,089 between 2003 and 2009.",acc:[`^(?:the number of|the figure for) cars ${MADE} in argentina ${UP} noticeably(?: from 235088 to 466089)?(?: between 2003 and 2009)?$`,`^argentina'?s car (?:production|manufacture|manufacturing|output) ${UP} noticeably(?: from 235088 to 466089)?(?: between 2003 and 2009)?$`],ans:"The number of cars manufactured in Argentina increased noticeably from 235,088 to 466,089 between 2003 and 2009.",x:"Argentina didn't increase. The number of cars made there did.",near:[["^(?:the number of |the figure for )cars (?:increased|rose|grew)","Which cars? Add: made / manufactured in Argentina."]]},
+{s:1,g:"The number of oil fell slightly.",acc:["^(?:the amount of|the figure for) oil (?:fell|dropped|declined|decreased|went down) slightly$"],ans:"The amount of oil fell slightly."},
+{s:1,g:"The amount of tourists rose dramatically.",acc:[`^(?:the number of|the figure for) tourists ${UP} dramatically$`],ans:"The number of tourists rose dramatically."},
+{s:1,g:"The number of people which visited the museum decreased.",acc:[`^${PEOPLE} ${DOWN}$`],ans:"The number of people who visited the museum decreased."},
+{s:1,q:"The short form is wrong here.",g:"The number of people visited the museum decreased.",acc:[`^${PEOPLE} ${DOWN}$`],ans:"The number of people visiting the museum decreased.",x:"Visited is active: either people who visited or people visiting."},
+{s:1,g:"The amount of water which allocated for industrial use increased.",acc:[`^(?:the amount of|the figure for) water (?:(?:which|that) was )?allocated (?:for|to) industrial use ${UP}$`],ans:"The amount of water which was allocated for industrial use increased.",x:"Also correct: the amount of water allocated for industrial use."},
+{s:1,g:"The number of cars which manufactured in Thailand fell.",acc:[`^(?:the number of|the figure for) cars ${MADE} in thailand ${DOWN}$`],ans:"The number of cars which were manufactured in Thailand fell.",x:"Also correct: the number of cars manufactured in Thailand."},
+{s:1,q:"The chart shows percentages.",g:"The number of women in sports rose from 20% to 35%.",acc:[`^(?:the proportion of|the percentage of|the figure for) women in sports ${UP}(?: from 20% to 35%)?$`],ans:"The proportion of women in sports rose from 20% to 35%.",near:[["^the number of","With percentages use the proportion of or the percentage of."]]}
+]},
+{h:"Task 4 · Build the sentence",d:"Write the full sentence the task asks for.",items:[
+{s:1,q:"Data: 5,000 people visited a museum in 2000 and 3,000 in 2001. Write it as **X + verb + adverb** with full context (the number of … who …).",acc:[`^${PEOPLE} ${DOWN} (?:${BIGV})${MT}$`],ans:"The number of people who visited the museum decreased noticeably from 5,000 to 3,000 between 2000 and 2001.",near:[[`^${PEOPLE} ${DOWN}(?: from| between|$)`,"Add an adverb to show how big the change was, for example noticeably."],[`\\b(?:${SMALLV})\\b`,"5,000 to 3,000 is a big change: use a big-change adverb."],["^(?:the number of |the figure for )?people (?:decreased|fell|dropped|declined)","Which people? Add: who visited the museum."]]},
+{s:1,q:"Same data. Use structure **B**: There was + a/an + adjective + noun + in X.",acc:[`^there (?:was|is) an? (?:${BIGA}) (?:decrease|fall|drop|decline) in ${PEOPLE}${MT}$`],ans:"There was a noticeable decrease in the number of people who visited the museum from 5,000 to 3,000 between 2000 and 2001.",near:[["\\bin (?:the )?people","Give full context: in the number of people who visited the museum."]]},
+{s:1,q:"Same data. Use structure **C** and the short -ing form (no who).",acc:[`^an? (?:${BIGA}) (?:decrease|fall|drop|decline) (?:was|is) (?:seen|observed) in (?:the number of|the figure for) people visiting (?:a|the) museum${MT}$`],ans:"A noticeable decrease was observed in the number of people visiting the museum.",near:[["people (?:who|that) visited","Correct context, but this task asks for the short form: people visiting the museum."]]},
+{s:1,q:"Data: households consumed 1 million tonnes of rice in 2000 and 4 million tonnes in 2010. Use structure **A** and the short passive form (no which).",acc:[`^(?:the amount of|the figure for) rice consumed by households ${SEE} an? (?:${BIGA}) (?:rise|increase|growth)(?: from 1 to 4 million tonnes| from 1 million to 4 million tonnes| from 1 million tonnes to 4 million tonnes)?(?: between 2000 and 2010| from 2000 to 2010)?(?: from 1 to 4 million tonnes| from 1 million to 4 million tonnes| from 1 million tonnes to 4 million tonnes)?$`],ans:"The amount of rice consumed by households saw a dramatic rise between 2000 and 2010.",near:[["(?:which|that) was consumed","Correct context, but this task asks for the short form: rice consumed by households."],["^households","Households didn't rise. Start with what changed: the amount of rice consumed by households."],["^(?:the amount of|the figure for) rice consumed (?!by)","Consumed by whom? Add: by households. And check the structure: this task asks for A (… saw a dramatic rise)."],[`^(?:the amount of|the figure for) rice consumed by households ${UP}`,"Good context. Now use structure A, as the task asks: … saw a dramatic rise."],["^the number of rice","Rice is uncountable: the amount of."]]},
+{s:1,q:"Rewrite in a non-universal way with the verb **host**. Start with In 1995.",g:"The number of international conferences held in City C was around 28 in 1995.",acc:["^in 1995 (?:the )?city c hosted (?:around |about |approximately |roughly |nearly |almost )?28 (?:international )?conferences$","^(?:the )?city c hosted (?:around |about |approximately |roughly |nearly |almost )?28 (?:international )?conferences in 1995$"],ans:"In 1995, City C hosted around 28 international conferences.",x:"Both versions are fine. Try to use both kinds in your reports."},
+{s:1,q:"Rewrite in a non-universal way. Start with Argentina.",g:"The number of cars which were produced in Argentina rose over the years.",acc:["^argentina (?:produced|manufactured|made) (?:more and more|an increasing number of) cars over the years$","^argentina increased its car (?:manufacture|manufacturing|production|output) over the years$",`^argentina'?s car (?:production|manufacture|manufacturing|output) ${UP}(?: \\w+ly)? over the years$`],ans:"Argentina produced more and more cars over the years.",x:"Also correct: Argentina increased its car manufacture over the years."},
+{s:1,q:"Use the short passive form (drop which was).",g:"The amount of coffee which was exported by Brazil fell slightly.",acc:[`^(?:the amount of|the figure for) coffee exported by brazil ${DOWN} slightly$`],ans:"The amount of coffee exported by Brazil fell slightly."},
+{s:1,q:"Use the short active form (-ing).",g:"The number of students who study abroad rose steadily.",acc:[`^(?:the number of|the figure for) students studying abroad ${UP} steadily$`],ans:"The number of students studying abroad rose steadily."}
+]}
+];
+
+const norm=s=>s.toLowerCase().replace(/[‘’`´]/g,"'").replace(/[“”]/g,'"').replace(/\$/g,"").replace(/\bdollars?\b/g,"").replace(/,/g,"").replace(/[.!?;:]+\s*$/,"").replace(/\s+/g," ").trim();
+const DET=[
+[new RegExp(`\\b(${ADV}) (${NOUN})\\b`),m=>`Before a noun, use the adjective: "${ADVS[m[1]]}", not "${m[1]}".`],
+[new RegExp(`\\b(?:saw|witnessed|underwent|experienced|sees|witnesses|undergoes|experiences|there was|there is) (?:${ADJ}) (?:${NOUN})\\b`),()=>"Add the article: a/an + adjective + noun."],
+[new RegExp(`(?:^|[.!?] )(?:${ADJ}) (?:${NOUN}) (?:was|is) (?:seen|observed)`),()=>"Start with the article: A/An + adjective + noun."],
+[new RegExp(`\\b(${NOUN}) (${ADJ})\\b`),m=>`Put the adjective before the noun: "a ${m[2]} ${m[1]}".`],
+[/\b(?:doubled|halved|doubles|halves|double|halve) (?:\w+ly)\b/,()=>"Don't use adverbs with double or halve."],
+[/\b(?:a|an) (remain stable|level off|levelling off|leveling off|go up|go down|going up|going down)\b/,m=>`"${m[1]}" isn't used as a noun. Say "a period of stability", or use it as a verb.`],
+[/\ba (increase|improvement)\b/,m=>`Use "an" before a vowel sound: "an ${m[1]}".`],
+[new RegExp(`\\ban (?:${ADJ}|rise|fall|drop|decline|growth|fluctuation|recovery|reduction|decrease|period)\\b`),()=>`Use "a" before a consonant sound.`]
+];
+const ING={visited:"visiting",studied:"studying",travelled:"travelling",traveled:"traveling",worked:"working",used:"using",lived:"living"};
+const cap=w=>w.replace(/\b\w/g,c=>c.toUpperCase());
+DET.unshift(
+[/(?<!\b(?:in|by|from|of|for|than|and) )\b(argentina|australia|thailand|city [abc])(?:'s)? (?:increased|rose|decreased|fell|declined|dropped|grew|went up|went down|doubled|halved|fluctuated)\b(?! (?:its|their|car|more|fewer))/,m=>`${cap(m[1])} didn't change by itself. Say what changed, for example: the number of cars made in ${cap(m[1])}.`],
+[/\bthe number of (water|oil|sugar|coffee|electricity|money|rice|food|meat|energy|gas)\b/,m=>`${cap(m[1])} is uncountable: the amount of ${m[1]}.`],
+[/\bthe amount of (cars|people|tourists|students|conferences|visitors|books|houses|workers|men|women)\b/,m=>`${cap(m[1])} are countable: the number of ${m[1]}.`],
+[/\b(people|students|tourists|visitors|workers|men|women|children) which\b/,m=>`Use who for people: ${m[1]} who.`],
+[/\b(?:which|that) (manufactured|produced|held|eaten|allocated|exported|imported|sold|built)\b/,m=>`This is passive, so it needs was/were: which were ${m[1]}.`],
+[/\bcars (?:which|that) was\b/,()=>"Cars are plural: which were."],
+[/\b(?:visited|visiting|in|at|to) museum\b/,()=>"Add an article: the museum (or a museum)."],
+[/\bbetween years\b/,()=>"Say between 2000 and 2001, or between the years 2000 and 2001."],
+[/\bwater (?:which|that) were\b/,()=>"Water is uncountable: which was."],
+[/\bthe number of (people|students|tourists|visitors|workers) (visited|studied|travelled|traveled|worked|used|lived)\b/,m=>`People do this action, so the short form uses -ing: ${m[1]} ${ING[m[2]]}.`],
+[/\bthe (?:number|amount) of (?:\w+ )?(?:women|men|students|people)? ?(?:\w+ )?(?:rose|fell|increased|decreased) from \d+% /,()=>"With percentages use the proportion of or the percentage of."]
+);
+const detect=(n,all)=>{const out=[];for(const [re,f] of DET){const g=new RegExp(re.source,"g");let m;while((m=g.exec(n))){const s=f(m);if(!out.includes(s))out.push(s);if(!all)return out}}return out};
+
+const items=[];T.forEach((t,ti)=>t.items.forEach((it,ii)=>{it.id=`${ti+1}.${ii+1}`;it.re=it.acc.map(r=>new RegExp(r));it.nr=(it.near||[]).map(([r,m])=>[new RegExp(r),m]);items.push(it)}));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+$("tot").textContent=items.length;
+$("tasks").insertAdjacentHTML("beforeend",T.map(t=>`<section class="task"><h2>${esc(t.h)}</h2><p>${esc(t.d)}</p>${t.items.map(it=>`<div class="it" data-id="${it.id}">${it.q?`<p class="q"><span class="n">${it.id}</span>${md(it.q)}</p>`:`<p class="q"><span class="n">${it.id}</span></p>`}${it.g?`<p class="g">${esc(it.g)}</p>`:""}<div class="row"><input type="text" aria-label="Answer ${it.id}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><button class="btn chk" type="button">Check</button></div><p class="fb" aria-live="polite"></p></div>`).join("")}</section>`).join(""));
+
+const KEY="mks-l3-giving-a-context-v1";
+let st={v:{},s:{},f:{},w:"",n:""};
+try{const raw=localStorage.getItem(KEY);if(raw)st=Object.assign(st,JSON.parse(raw))}catch(e){}
+st.f=st.f||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const byId=id=>items.find(x=>x.id===id);
+const el=id=>document.querySelector(`.it[data-id="${id}"]`);
+
+function paint(id){
+  const it=byId(id),d=el(id),inp=d.querySelector("input"),b=d.querySelector(".chk"),fb=d.querySelector(".fb"),s=st.s[id];
+  d.classList.toggle("ok",s==="ok");d.classList.toggle("shown",s==="shown");
+  inp.readOnly=s==="ok"||s==="shown";b.hidden=inp.readOnly;
+  if(s==="ok"){const f=st.f[id],same=!it.g||norm(st.v[id]||"")===norm(it.ans);fb.innerHTML=`<span class="pen">✓</span>Correct.${f&&f[0]?" "+esc(f[0]):""}${f&&f[1]?`<span class="mute">More natural: ${esc(f[1])}</span>`:same?"":`<span class="mute">Model answer: ${esc(it.ans)}</span>`}${it.x?`<span class="mute">${esc(it.x)}</span>`:""}`}
+  else if(s==="shown"){fb.innerHTML=`<span class="pen">✗</span>Answer: <b>${esc(it.ans)}</b>${it.x?`<span class="mute">${esc(it.x)}</span>`:""}`}
+}
+const API="https://sbrxhhtroqyzbyvmfkvo.supabase.co/functions/v1/check-answer",LESSON="l3";
+async function ai(body){
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),25000);
+  try{const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body),signal:ctl.signal});
+    const j=await r.json().catch(()=>null);return r.ok&&j?j:{error:(j&&j.error)||"http"}}
+  catch(e){return {error:"network"}}finally{clearTimeout(t)}
+}
+const offNote=e=>e==="limit"?"Today's AI checks are used up, so this was checked offline.":"The AI checker isn't available right now, so this was checked offline.";
+async function check(id){
+  const it=byId(id),d=el(id),inp=d.querySelector("input"),b=d.querySelector(".chk"),fb=d.querySelector(".fb"),raw=inp.value,n=norm(raw);
+  if(st.s[id]||d.dataset.busy)return;
+  st.v[id]=raw;
+  if(!n){fb.innerHTML=`<span class="mute">Type your answer first.</span>`;return}
+  if(it.re.some(r=>r.test(n))){st.s[id]="ok";delete st.f[id];paint(id);score();save();return}
+  d.dataset.busy="1";b.disabled=true;b.textContent="Checking…";fb.innerHTML=`<span class="mute">Checking your answer…</span>`;
+  const r=await ai({lesson:LESSON,id,answer:raw});
+  delete d.dataset.busy;b.disabled=false;b.textContent="Check";
+  if(r&&r.verdict){
+    if(r.verdict==="correct"){st.s[id]="ok";st.f[id]=[r.feedback||"",r.better||""];paint(id);score();save();return}
+    fb.innerHTML=`<span class="pen">${r.verdict==="almost"?"Almost":"✗"}</span>${esc(r.feedback||"Not quite. Try again.")} <button class="link show" type="button">Show the answer</button>`;
+    save();return}
+  let msg="";for(const [rr,m] of it.nr)if(rr.test(n)){msg=m;break}
+  if(!msg&&(it.g||it.s))msg=detect(n,false)[0]||"";
+  fb.innerHTML=`<span class="pen">${msg?"Almost":"✗"}</span>${msg?esc(msg):"Not quite. Try again, or show the answer."} <button class="link show" type="button">Show the answer</button><span class="mute">${esc(offNote(r&&r.error))}</span>`;
+  save();
+}
+function score(){
+  const ok=items.filter(it=>st.s[it.id]==="ok").length,done=items.filter(it=>st.s[it.id]).length;
+  $("sc").textContent=ok;$("mt").style.width=`${Math.round(ok/items.length*100)}%`;
+  $("rs").textContent=`${ok}/${items.length}`;
+  $("rm").textContent=done<items.length?"In progress":ok===items.length?"Full marks!":ok>=items.length*.8?"Well done":ok>=items.length*.5?"Good start":"Keep going";
+  $("rmsg").textContent=done<items.length?`${items.length-done} question${items.length-done===1?"":"s"} still to answer. Answers you reveal don't count.`:ok>=items.length*.8?"Strong result. Look again at the answers you revealed, then do Task 5.":"Open the rules at the top, then press Start again and try once more.";
+  setRes();
+}
+function setRes(){const n=($("nm").value||"").trim();$("res").textContent=`${n?n+": ":""}${$("sc").textContent}/${items.length} on Lesson 3 - giving a context`}
+
+$("tasks").addEventListener("click",e=>{const d=e.target.closest(".it");if(!d)return;const id=d.dataset.id;
+  if(e.target.closest(".chk"))check(id);
+  else if(e.target.closest(".show")){st.v[id]=d.querySelector("input").value;st.s[id]="shown";paint(id);score();save()}});
+$("tasks").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"){e.preventDefault();check(e.target.closest(".it").dataset.id)}});
+$("tasks").addEventListener("input",e=>{if(e.target.tagName==="INPUT"){const id=e.target.closest(".it").dataset.id;if(!st.s[id]){st.v[id]=e.target.value;save()}}});
+
+const wt=$("wt");
+const wc=()=>{const w=(wt.value.trim().match(/\S+/g)||[]).length;$("wc").textContent=`${w} word${w===1?"":"s"}`};
+wt.addEventListener("input",()=>{st.w=wt.value;save();wc()});
+$("wchk").addEventListener("click",async()=>{const raw=wt.value.trim(),n=norm(raw.replace(/\n/g," ")),btn=$("wchk");
+  if(!n){$("wfb").innerHTML=`<p class="mute">Write your sentences first.</p>`;return}
+  if(btn.disabled)return;btn.disabled=true;btn.textContent="Checking…";$("wfb").innerHTML=`<p class="mute">Checking your sentences…</p>`;
+  const r=await ai({lesson:LESSON,kind:"writing",text:raw});
+  btn.disabled=false;btn.textContent="Check with AI";
+  if(r&&Array.isArray(r.sentences)){
+    $("wfb").innerHTML=`<ul class="flags" style="list-style:none;padding:0">${r.sentences.map(x=>`<li style="margin-bottom:12px"><span class="pen" style="font-size:24px;margin-right:6px">${x.verdict==="good"?"✓":"✗"}</span><i>${esc(x.text||"")}</i><br>${esc(x.comment||"")}</li>`).join("")}</ul>${r.task?`<p style="margin:6px 0">${esc(r.task)}</p>`:""}${r.overall?`<p class="pen" style="font-size:24px;margin:6px 0">${esc(r.overall)}</p>`:""}`;return}
+  const f=detect(n,true);
+  $("wfb").innerHTML=(f.length?`<p class="pen" style="font-size:24px;margin:8px 0 0">Check these</p><ul class="flags">${f.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<p><span class="pen" style="font-size:24px">✓</span>No common mistakes found. Now compare with the model answers.</p>`)+`<p class="mute" style="font-size:15px">${esc(offNote(r&&r.error))}</p>`});
+$("wmod").addEventListener("click",()=>{$("wmods").hidden=!$("wmods").hidden;$("wmod").textContent=$("wmods").hidden?"Show model answers":"Hide model answers"});
+async function copyText(t,b,label){try{await navigator.clipboard.writeText(t);b.textContent="Copied"}catch(e){b.textContent="Copy blocked: select it by hand"}setTimeout(()=>{b.textContent=label},2200)}
+$("wcopy").addEventListener("click",()=>{const n=($("nm").value||"").trim();copyText(`${n?n+", ":""}Lesson 3 - Task 5:\n${wt.value.trim()}`,$("wcopy"),"Copy my sentences")});
+$("copy").addEventListener("click",()=>copyText($("res").textContent,$("copy"),"Copy my result"));
+$("nm").addEventListener("input",()=>{st.n=$("nm").value;save();setRes()});
+$("reset").addEventListener("click",()=>{st={v:{},s:{},f:{},w:st.w,n:st.n};save();load();scrollTo(0,0)});
+
+function load(){
+  for(const it of items){const d=el(it.id);d.querySelector("input").value=st.v[it.id]||"";d.querySelector(".fb").innerHTML="";paint(it.id)}
+  wt.value=st.w||"";$("nm").value=st.n||"";wc();score();
+}
+load();
+}
+</script>
+</body>
+</html>
