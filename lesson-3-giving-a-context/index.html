@@ -79,9 +79,11 @@ summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weig
 .q{margin:0 0 8px}.q .n{font-family:Archivo,sans-serif;font-weight:700;margin-right:8px}
 .g{margin:0 0 10px;padding:8px 12px;background:var(--soft);border-radius:8px;font-style:italic}
 .row{display:flex;gap:8px;flex-wrap:wrap}
-.row input{flex:1 1 220px;height:48px;padding:0 14px;font-size:17px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
-.it.ok input{border-color:var(--ink);background:var(--soft)}
-.it.shown input{text-decoration:line-through;text-decoration-color:var(--red)}
+.row{align-items:flex-start}
+.row .ans{flex:1 1 220px;display:block;min-height:48px;height:48px;padding:11px 14px;font-size:17px;line-height:1.45;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);resize:none;overflow:hidden;min-width:0}
+@media (max-width:520px){.row .ans{flex-basis:100%}}
+.it.ok .ans{border-color:var(--ink);background:var(--soft)}
+.it.shown .ans{text-decoration:line-through;text-decoration-color:var(--red)}
 .fb{margin:8px 0 0;min-height:0}.fb:empty{display:none}
 .fb .pen{font-size:24px;margin-right:6px}
 .fb .mute{display:block;font-size:15px}
@@ -95,7 +97,7 @@ th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;whit
 @media (max-width:480px){th,td{padding:7px 5px;font-size:14.5px}}
 th:first-child,td:first-child{text-align:left}
 thead th{border-bottom:1.5px solid var(--ink);font-family:Archivo,sans-serif}
-textarea{width:100%;min-height:170px;padding:12px 14px;font-size:17px;line-height:1.5;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);resize:vertical}
+textarea{width:100%;min-height:170px;padding:12px 14px;font-size:17px;line-height:1.5;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);resize:none;overflow:hidden}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .flags{margin:6px 0 0;padding-left:1.2em}.flags li{margin-bottom:6px}
 .models{margin:8px 0 0;padding-left:1.2em}.models li{margin-bottom:6px}
@@ -243,7 +245,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/\\"/g,'"').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
 $("tot").textContent=items.length;
-$("tasks").insertAdjacentHTML("beforeend",T.map(t=>`<section class="task"><h2>${esc(t.h)}</h2><p>${esc(t.d)}</p>${t.items.map(it=>`<div class="it" data-id="${it.id}">${it.q?`<p class="q"><span class="n">${it.id}</span>${md(it.q)}</p>`:`<p class="q"><span class="n">${it.id}</span></p>`}${it.g?`<p class="g">${esc(it.g)}</p>`:""}<div class="row"><input type="text" aria-label="Answer ${it.id}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><button class="btn chk" type="button">Check</button></div><p class="fb" aria-live="polite"></p></div>`).join("")}</section>`).join(""));
+$("tasks").insertAdjacentHTML("beforeend",T.map(t=>`<section class="task"><h2>${esc(t.h)}</h2><p>${esc(t.d)}</p>${t.items.map(it=>`<div class="it" data-id="${it.id}">${it.q?`<p class="q"><span class="n">${it.id}</span>${md(it.q)}</p>`:`<p class="q"><span class="n">${it.id}</span></p>`}${it.g?`<p class="g">${esc(it.g)}</p>`:""}<div class="row"><textarea class="ans" rows="1" aria-label="Answer ${it.id}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></textarea><button class="btn chk" type="button">Check</button></div><p class="fb" aria-live="polite"></p></div>`).join("")}</section>`).join(""));
 
 const KEY="mks-l3-giving-a-context-v1";
 let st={v:{},s:{},f:{},w:"",n:""};
@@ -254,7 +256,7 @@ const byId=id=>items.find(x=>x.id===id);
 const el=id=>document.querySelector(`.it[data-id="${id}"]`);
 
 function paint(id){
-  const it=byId(id),d=el(id),inp=d.querySelector("input"),b=d.querySelector(".chk"),fb=d.querySelector(".fb"),s=st.s[id];
+  const it=byId(id),d=el(id),inp=d.querySelector(".ans"),b=d.querySelector(".chk"),fb=d.querySelector(".fb"),s=st.s[id];
   d.classList.toggle("ok",s==="ok");d.classList.toggle("shown",s==="shown");
   inp.readOnly=s==="ok"||s==="shown";b.hidden=inp.readOnly;
   if(s==="ok"){const f=st.f[id],same=!it.g||norm(st.v[id]||"")===norm(it.ans);fb.innerHTML=`<span class="pen">✓</span>${f&&f[0]&&/^\W*(?:\w+\W+){0,4}?(?:correct|well done|right|good|great|yes|exactly)\b/i.test(f[0])?esc(f[0]):"Correct."+(f&&f[0]?" "+esc(f[0]):"")}${f&&f[1]?`<span class="mute">More natural: ${esc(f[1])}</span>`:same?"":`<span class="mute">Model answer: ${esc(it.ans)}</span>`}${it.x?`<span class="mute">${esc(it.x)}</span>`:""}`}
@@ -269,7 +271,7 @@ async function ai(body){
 }
 const offNote=e=>e==="code"?"Enter the access code to use AI checking.":e==="limit"?"Today's AI checks are used up, so this was checked offline.":"The AI checker isn't available right now, so this was checked offline.";
 async function check(id){
-  const it=byId(id),d=el(id),inp=d.querySelector("input"),b=d.querySelector(".chk"),fb=d.querySelector(".fb"),raw=inp.value,n=norm(raw);
+  const it=byId(id),d=el(id),inp=d.querySelector(".ans"),b=d.querySelector(".chk"),fb=d.querySelector(".fb"),raw=inp.value,n=norm(raw);
   if(st.s[id]||d.dataset.busy)return;
   st.v[id]=raw;
   if(!n){fb.innerHTML=`<span class="mute">Type your answer first.</span>`;return}
@@ -298,13 +300,18 @@ function setRes(){const n=($("nm").value||"").trim();$("res").textContent=`${n?n
 
 $("tasks").addEventListener("click",e=>{const d=e.target.closest(".it");if(!d)return;const id=d.dataset.id;
   if(e.target.closest(".chk"))check(id);
-  else if(e.target.closest(".show")){st.v[id]=d.querySelector("input").value;st.s[id]="shown";paint(id);score();save()}});
-$("tasks").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"){e.preventDefault();check(e.target.closest(".it").dataset.id)}});
-$("tasks").addEventListener("input",e=>{if(e.target.tagName==="INPUT"){const id=e.target.closest(".it").dataset.id;if(!st.s[id]){st.v[id]=e.target.value;save()}}});
+  else if(e.target.closest(".show")){st.v[id]=d.querySelector(".ans").value;st.s[id]="shown";paint(id);score();save()}});
+$("tasks").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList.contains("ans")){e.preventDefault();check(e.target.closest(".it").dataset.id)}});
+$("tasks").addEventListener("input",e=>{if(e.target.classList.contains("ans")){const t=e.target;if(/\n/.test(t.value))t.value=t.value.replace(/\s*\n\s*/g," ");fit(t);const id=t.closest(".it").dataset.id;if(!st.s[id]){st.v[id]=e.target.value;save()}}});
 
 const wt=$("wt");
+// answer boxes grow with the text instead of scrolling sideways
+const fit=t=>{if(!t)return;t.style.height="auto";t.style.height=(t.scrollHeight+3)+"px"};
+const fitAll=()=>{document.querySelectorAll(".ans").forEach(fit);fit(wt)};
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fitAll,120)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
 const wc=()=>{const w=(wt.value.trim().match(/\S+/g)||[]).length;$("wc").textContent=`${w} word${w===1?"":"s"}`};
-wt.addEventListener("input",()=>{st.w=wt.value;save();wc()});
+wt.addEventListener("input",()=>{st.w=wt.value;save();wc();fit(wt)});
 $("wchk").addEventListener("click",async()=>{const raw=wt.value.trim(),n=norm(raw.replace(/\n/g," ")),btn=$("wchk");
   if(!n){$("wfb").innerHTML=`<p class="mute">Write your sentences first.</p>`;return}
   if(btn.disabled)return;btn.disabled=true;btn.textContent="Checking…";$("wfb").innerHTML=`<p class="mute">Checking your sentences…</p>`;
@@ -322,8 +329,8 @@ $("nm").addEventListener("input",()=>{st.n=$("nm").value;save();setRes()});
 $("reset").addEventListener("click",()=>{st={v:{},s:{},f:{},w:st.w,n:st.n};save();load();scrollTo(0,0)});
 
 function load(){
-  for(const it of items){const d=el(it.id);d.querySelector("input").value=st.v[it.id]||"";d.querySelector(".fb").innerHTML="";paint(it.id)}
-  wt.value=st.w||"";$("nm").value=st.n||"";wc();score();
+  for(const it of items){const d=el(it.id);d.querySelector(".ans").value=st.v[it.id]||"";d.querySelector(".fb").innerHTML="";paint(it.id)}
+  wt.value=st.w||"";fitAll();$("nm").value=st.n||"";wc();score();
 }
 load();
 }

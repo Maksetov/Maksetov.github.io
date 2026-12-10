@@ -79,9 +79,11 @@ summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weig
 .q{margin:0 0 8px}.q .n{font-family:Archivo,sans-serif;font-weight:700;margin-right:8px}
 .g{margin:0 0 10px;padding:8px 12px;background:var(--soft);border-radius:8px;font-style:italic}
 .row{display:flex;gap:8px;flex-wrap:wrap}
-.row input{flex:1 1 220px;height:48px;padding:0 14px;font-size:17px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
-.it.ok input{border-color:var(--ink);background:var(--soft)}
-.it.shown input{text-decoration:line-through;text-decoration-color:var(--red)}
+.row{align-items:flex-start}
+.row .ans{flex:1 1 220px;display:block;min-height:48px;height:48px;padding:11px 14px;font-size:17px;line-height:1.45;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);resize:none;overflow:hidden;min-width:0}
+@media (max-width:520px){.row .ans{flex-basis:100%}}
+.it.ok .ans{border-color:var(--ink);background:var(--soft)}
+.it.shown .ans{text-decoration:line-through;text-decoration-color:var(--red)}
 .fb{margin:8px 0 0;min-height:0}.fb:empty{display:none}
 .fb .pen{font-size:24px;margin-right:6px}
 .fb .mute{display:block;font-size:15px}
@@ -95,18 +97,20 @@ th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;whit
 @media (max-width:480px){th,td{padding:7px 5px;font-size:14.5px}}
 th:first-child,td:first-child{text-align:left}
 thead th{border-bottom:1.5px solid var(--ink);font-family:Archivo,sans-serif}
-textarea{width:100%;min-height:170px;padding:12px 14px;font-size:17px;line-height:1.5;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);resize:vertical}
+textarea{width:100%;min-height:170px;padding:12px 14px;font-size:17px;line-height:1.5;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);resize:none;overflow:hidden}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .flags{margin:6px 0 0;padding-left:1.2em}.flags li{margin-bottom:6px}
 .models{margin:8px 0 0;padding-left:1.2em}.models li{margin-bottom:6px}
 .wc{font-size:14px;color:var(--mute);margin:6px 0 0}
 </style>
 <h2>Task 5 · Write your own</h2>
-<p>The table shows how many cars two companies sold. Write three sentences: one with <b>X + verb + adverb</b>, one with structure <b>A or B</b>, and one with structure <b>C</b>.</p>
+<p>The bar chart shows how many cars two companies sold. Write three sentences: one with <b>X + verb + adverb</b>, one with structure <b>A or B</b>, and one with structure <b>C</b>.</p>
+<svg viewBox="0 0 560 350" role="img" aria-label="Bar chart: cars sold by Company A and Company B, 2000 to 2002" style="width:100%;max-width:560px;display:block;margin:4px 0 8px;font-family:inherit"><rect x="0.5" y="0.5" width="559" height="349" rx="10" fill="#ffffff" stroke="#e3e6ea"/><text x="20" y="32" font-size="17" font-weight="700" fill="#14171c">Number of cars sold by two companies</text><rect x="20" y="49" width="13" height="13" rx="2" fill="#14171c"/><text x="39" y="60" font-size="15" fill="#14171c">Company A</text><rect x="136.60000000000002" y="49" width="13" height="13" rx="2" fill="#5a6b82"/><text x="155.60000000000002" y="60" font-size="15" fill="#14171c">Company B</text><line x1="70" y1="300.0" x2="545" y2="300.0" stroke="#e6e9ed"/><text x="62" y="305.0" font-size="14" fill="#5b636e" text-anchor="end">0k</text><line x1="70" y1="231.2" x2="545" y2="231.2" stroke="#e6e9ed"/><text x="62" y="236.2" font-size="14" fill="#5b636e" text-anchor="end">50k</text><line x1="70" y1="162.5" x2="545" y2="162.5" stroke="#e6e9ed"/><text x="62" y="167.5" font-size="14" fill="#5b636e" text-anchor="end">100k</text><line x1="70" y1="93.8" x2="545" y2="93.8" stroke="#e6e9ed"/><text x="62" y="98.8" font-size="14" fill="#5b636e" text-anchor="end">150k</text><rect x="83.2" y="162.5" width="62" height="137.5" fill="#14171c"/><text x="114.2" y="155.5" font-size="15" font-weight="700" fill="#14171c" text-anchor="middle">100,000</text><rect x="153.2" y="176.2" width="62" height="123.8" fill="#5a6b82"/><text x="184.2" y="169.2" font-size="15" font-weight="700" fill="#5a6b82" text-anchor="middle">90,000</text><text x="149.2" y="324" font-size="16" fill="#14171c" text-anchor="middle">2000</text><rect x="241.5" y="135.0" width="62" height="165.0" fill="#14171c"/><text x="272.5" y="128.0" font-size="15" font-weight="700" fill="#14171c" text-anchor="middle">120,000</text><rect x="311.5" y="203.8" width="62" height="96.2" fill="#5a6b82"/><text x="342.5" y="196.8" font-size="15" font-weight="700" fill="#5a6b82" text-anchor="middle">70,000</text><text x="307.5" y="324" font-size="16" fill="#14171c" text-anchor="middle">2001</text><rect x="399.8" y="93.8" width="62" height="206.2" fill="#14171c"/><text x="430.8" y="86.8" font-size="15" font-weight="700" fill="#14171c" text-anchor="middle">150,000</text><rect x="469.8" y="245.0" width="62" height="55.0" fill="#5a6b82"/><text x="500.8" y="238.0" font-size="15" font-weight="700" fill="#5a6b82" text-anchor="middle">40,000</text><text x="465.8" y="324" font-size="16" fill="#14171c" text-anchor="middle">2002</text><line x1="70" y1="300" x2="545" y2="300" stroke="#a9b3c1"/></svg>
+<details style="margin:0 0 16px"><summary>Exact figures</summary>
 <table>
 <thead><tr><th>Cars sold</th><th>2000</th><th>2001</th><th>2002</th></tr></thead>
 <tbody><tr><td>Company A</td><td>100,000</td><td>120,000</td><td>150,000</td></tr><tr><td>Company B</td><td>90,000</td><td>70,000</td><td>40,000</td></tr></tbody>
-</table>
+</table></details>
 <label for="wt" class="mute" style="font-size:15px">Your sentences (saved on this device)</label>
 <textarea id="wt" autocomplete="off" autocapitalize="sentences" spellcheck="false"></textarea>
 <p class="wc" id="wc"></p>
@@ -223,7 +227,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/\\"/g,'"').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
 $("tot").textContent=items.length;
-$("tasks").insertAdjacentHTML("beforeend",T.map(t=>`<section class="task"><h2>${esc(t.h)}</h2><p>${esc(t.d)}</p>${t.items.map(it=>`<div class="it" data-id="${it.id}">${it.q?`<p class="q"><span class="n">${it.id}</span>${md(it.q)}</p>`:`<p class="q"><span class="n">${it.id}</span></p>`}${it.g?`<p class="g">${esc(it.g)}</p>`:""}<div class="row"><input type="text" aria-label="Answer ${it.id}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><button class="btn chk" type="button">Check</button></div><p class="fb" aria-live="polite"></p></div>`).join("")}</section>`).join(""));
+$("tasks").insertAdjacentHTML("beforeend",T.map(t=>`<section class="task"><h2>${esc(t.h)}</h2><p>${esc(t.d)}</p>${t.items.map(it=>`<div class="it" data-id="${it.id}">${it.q?`<p class="q"><span class="n">${it.id}</span>${md(it.q)}</p>`:`<p class="q"><span class="n">${it.id}</span></p>`}${it.g?`<p class="g">${esc(it.g)}</p>`:""}<div class="row"><textarea class="ans" rows="1" aria-label="Answer ${it.id}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></textarea><button class="btn chk" type="button">Check</button></div><p class="fb" aria-live="polite"></p></div>`).join("")}</section>`).join(""));
 
 const KEY="mks-l2-language-for-change-v1";
 let st={v:{},s:{},f:{},w:"",n:""};
@@ -234,7 +238,7 @@ const byId=id=>items.find(x=>x.id===id);
 const el=id=>document.querySelector(`.it[data-id="${id}"]`);
 
 function paint(id){
-  const it=byId(id),d=el(id),inp=d.querySelector("input"),b=d.querySelector(".chk"),fb=d.querySelector(".fb"),s=st.s[id];
+  const it=byId(id),d=el(id),inp=d.querySelector(".ans"),b=d.querySelector(".chk"),fb=d.querySelector(".fb"),s=st.s[id];
   d.classList.toggle("ok",s==="ok");d.classList.toggle("shown",s==="shown");
   inp.readOnly=s==="ok"||s==="shown";b.hidden=inp.readOnly;
   if(s==="ok"){const f=st.f[id],same=!it.g||norm(st.v[id]||"")===norm(it.ans);fb.innerHTML=`<span class="pen">✓</span>${f&&f[0]&&/^\W*(?:\w+\W+){0,4}?(?:correct|well done|right|good|great|yes|exactly)\b/i.test(f[0])?esc(f[0]):"Correct."+(f&&f[0]?" "+esc(f[0]):"")}${f&&f[1]?`<span class="mute">More natural: ${esc(f[1])}</span>`:same?"":`<span class="mute">Model answer: ${esc(it.ans)}</span>`}${it.x?`<span class="mute">${esc(it.x)}</span>`:""}`}
@@ -249,7 +253,7 @@ async function ai(body){
 }
 const offNote=e=>e==="code"?"Enter the access code to use AI checking.":e==="limit"?"Today's AI checks are used up, so this was checked offline.":"The AI checker isn't available right now, so this was checked offline.";
 async function check(id){
-  const it=byId(id),d=el(id),inp=d.querySelector("input"),b=d.querySelector(".chk"),fb=d.querySelector(".fb"),raw=inp.value,n=norm(raw);
+  const it=byId(id),d=el(id),inp=d.querySelector(".ans"),b=d.querySelector(".chk"),fb=d.querySelector(".fb"),raw=inp.value,n=norm(raw);
   if(st.s[id]||d.dataset.busy)return;
   st.v[id]=raw;
   if(!n){fb.innerHTML=`<span class="mute">Type your answer first.</span>`;return}
@@ -278,13 +282,18 @@ function setRes(){const n=($("nm").value||"").trim();$("res").textContent=`${n?n
 
 $("tasks").addEventListener("click",e=>{const d=e.target.closest(".it");if(!d)return;const id=d.dataset.id;
   if(e.target.closest(".chk"))check(id);
-  else if(e.target.closest(".show")){st.v[id]=d.querySelector("input").value;st.s[id]="shown";paint(id);score();save()}});
-$("tasks").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"){e.preventDefault();check(e.target.closest(".it").dataset.id)}});
-$("tasks").addEventListener("input",e=>{if(e.target.tagName==="INPUT"){const id=e.target.closest(".it").dataset.id;if(!st.s[id]){st.v[id]=e.target.value;save()}}});
+  else if(e.target.closest(".show")){st.v[id]=d.querySelector(".ans").value;st.s[id]="shown";paint(id);score();save()}});
+$("tasks").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList.contains("ans")){e.preventDefault();check(e.target.closest(".it").dataset.id)}});
+$("tasks").addEventListener("input",e=>{if(e.target.classList.contains("ans")){const t=e.target;if(/\n/.test(t.value))t.value=t.value.replace(/\s*\n\s*/g," ");fit(t);const id=t.closest(".it").dataset.id;if(!st.s[id]){st.v[id]=e.target.value;save()}}});
 
 const wt=$("wt");
+// answer boxes grow with the text instead of scrolling sideways
+const fit=t=>{if(!t)return;t.style.height="auto";t.style.height=(t.scrollHeight+3)+"px"};
+const fitAll=()=>{document.querySelectorAll(".ans").forEach(fit);fit(wt)};
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fitAll,120)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
 const wc=()=>{const w=(wt.value.trim().match(/\S+/g)||[]).length;$("wc").textContent=`${w} word${w===1?"":"s"}`};
-wt.addEventListener("input",()=>{st.w=wt.value;save();wc()});
+wt.addEventListener("input",()=>{st.w=wt.value;save();wc();fit(wt)});
 $("wchk").addEventListener("click",async()=>{const raw=wt.value.trim(),n=norm(raw.replace(/\n/g," ")),btn=$("wchk");
   if(!n){$("wfb").innerHTML=`<p class="mute">Write your sentences first.</p>`;return}
   if(btn.disabled)return;btn.disabled=true;btn.textContent="Checking…";$("wfb").innerHTML=`<p class="mute">Checking your sentences…</p>`;
@@ -302,8 +311,8 @@ $("nm").addEventListener("input",()=>{st.n=$("nm").value;save();setRes()});
 $("reset").addEventListener("click",()=>{st={v:{},s:{},f:{},w:st.w,n:st.n};save();load();scrollTo(0,0)});
 
 function load(){
-  for(const it of items){const d=el(it.id);d.querySelector("input").value=st.v[it.id]||"";d.querySelector(".fb").innerHTML="";paint(it.id)}
-  wt.value=st.w||"";$("nm").value=st.n||"";wc();score();
+  for(const it of items){const d=el(it.id);d.querySelector(".ans").value=st.v[it.id]||"";d.querySelector(".fb").innerHTML="";paint(it.id)}
+  wt.value=st.w||"";fitAll();$("nm").value=st.n||"";wc();score();
 }
 load();
 }
