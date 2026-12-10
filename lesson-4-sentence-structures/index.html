@@ -248,7 +248,7 @@ function paint(id){
   const it=byId(id),d=el(id),inp=d.querySelector("input"),b=d.querySelector(".chk"),fb=d.querySelector(".fb"),s=st.s[id];
   d.classList.toggle("ok",s==="ok");d.classList.toggle("shown",s==="shown");
   inp.readOnly=s==="ok"||s==="shown";b.hidden=inp.readOnly;
-  if(s==="ok"){const f=st.f[id],same=!it.g||norm(st.v[id]||"")===norm(it.ans);fb.innerHTML=`<span class="pen">✓</span>${f&&f[0]&&/^(?:correct|well done|right|good|great|yes|exactly)\b/i.test(f[0])?esc(f[0]):"Correct."+(f&&f[0]?" "+esc(f[0]):"")}${f&&f[1]?`<span class="mute">More natural: ${esc(f[1])}</span>`:same?"":`<span class="mute">Model answer: ${esc(it.ans)}</span>`}${it.x?`<span class="mute">${esc(it.x)}</span>`:""}`}
+  if(s==="ok"){const f=st.f[id],same=!it.g||norm(st.v[id]||"")===norm(it.ans);fb.innerHTML=`<span class="pen">✓</span>${f&&f[0]&&/^\W*(?:\w+\W+){0,4}?(?:correct|well done|right|good|great|yes|exactly)\b/i.test(f[0])?esc(f[0]):"Correct."+(f&&f[0]?" "+esc(f[0]):"")}${f&&f[1]?`<span class="mute">More natural: ${esc(f[1])}</span>`:same?"":`<span class="mute">Model answer: ${esc(it.ans)}</span>`}${it.x?`<span class="mute">${esc(it.x)}</span>`:""}`}
   else if(s==="shown"){fb.innerHTML=`<span class="pen">✗</span>Answer: <b>${esc(it.ans)}</b>${it.x?`<span class="mute">${esc(it.x)}</span>`:""}`}
 }
 const API="https://sbrxhhtroqyzbyvmfkvo.supabase.co/functions/v1/check-answer",LESSON="l4";
