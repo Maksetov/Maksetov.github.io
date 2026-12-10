@@ -1,6 +1,6 @@
 // Access-code screen shared by every page. The code is checked by the check-answer function, never stored in this file.
 (function () {
-  var KEY = "mks-access", API = "https://sbrxhhtroqyzbyvmfkvo.supabase.co/functions/v1/check-answer", DAY = 864e5;
+  var KEY = "mks-access-v2", API = "https://sbrxhhtroqyzbyvmfkvo.supabase.co/functions/v1/check-answer", DAY = 864e5;
   function read() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } }
   function write(v) { try { v ? localStorage.setItem(KEY, JSON.stringify(v)) : localStorage.removeItem(KEY); } catch (e) {} }
   var saved = read();
