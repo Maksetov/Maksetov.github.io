@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Focus 1 - Task 1 accuracy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clear homework sheet for IELTS learners
+   IDEA: a marked worksheet: typed answers, the teacher's red-pen ticks, crosses and margin notes
+   PICTURE: the tasks themselves, starting with task 1 under the title
+   COLOUR and TYPE: white paper, ink #14171c, red pen #d7263d; Archivo titles, Atkinson Hyperlegible body, Caveat pen marks
+   LAYOUT: dark title band, sticky score line, one 760px column, stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#14171c,#eceef1);--mute:light-dark(#5b636e,#9ba4af);--line:light-dark(#d6dae0,#2e333b);--soft:light-dark(#f3f5f7,#1a1e24);--red:light-dark(#d7263d,#ff5d70);--band:light-dark(#14171c,#08090b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+.pen{font-family:Caveat,cursive;color:var(--red);font-weight:700}
+.mute{color:var(--mute)}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:700;white-space:nowrap}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+.link{background:none;border:0;padding:0;min-height:44px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script src="/gate.js"></script>
+
+<header class="top">
+<style>.top{background:var(--band);color:#f4f5f7;padding:clamp(26px,5vw,52px) 0 clamp(22px,4vw,36px)}.top h1{font-size:clamp(30px,5.6vw,46px);font-weight:800}.top p{margin:10px 0 0;color:#b6bdc6;font-size:16px}.brand{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;margin:0 0 clamp(18px,3vw,26px)}.brand a{color:inherit;text-decoration:none}.wm{font:800 15px/1 Archivo,sans-serif;letter-spacing:.09em;text-transform:uppercase}.wm b{color:#ff5d70;font-weight:800}.brand .site{color:#b6bdc6;font-size:14px;border-bottom:1px solid #4a515b;padding-bottom:1px}.brand a:hover .site,.brand .site:hover{color:#f4f5f7;border-color:#f4f5f7}</style>
+<div class="wrap">
+<div class="brand"><a class="wm" href="https://www.multilevelmks.uz" target="_blank" rel="noopener">Multi Level <b>MKS</b></a><a class="site" href="https://www.multilevelmks.uz" target="_blank" rel="noopener">www.multilevelmks.uz ↗</a></div>
+<h1>Focus 1 - Task 1 accuracy</h1>
+<p>Task 1 Academic · overview, accurate data and precise words · 5 tasks · about 45 minutes</p>
+</div>
+</header>
+
+<div class="bar">
+<style>.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;font-size:15px}.bar b{font-family:Archivo,sans-serif;font-size:18px}.meter{flex:1;max-width:240px;height:6px;background:var(--soft);border-radius:3px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}</style>
+<div class="wrap"><span>Score <b id="sc">0</b> / <span id="tot"></span></span><span class="meter" aria-hidden="true"><i id="mt"></i></span><a href="#results" style="color:inherit">Results</a></div>
+</div>
+
+<main class="wrap">
+
+<section class="rules">
+<style>
+.rules{padding:22px 0 0}
+details{border:1.5px solid var(--line);border-radius:10px;padding:0 16px}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700}
+.rl{margin:0 0 14px;padding-left:1.2em}.rl li{margin-bottom:6px}
+.f{font-family:Archivo,sans-serif;font-weight:700}
+</style>
+<details>
+<summary>Rules from the lesson (open if you get stuck)</summary>
+<ul class="rl">
+<li><span class="f">1. The overview decides Task Achievement.</span> Band 7 needs a clear overview of the main trends. Two sentences, starting with Overall, with no figures: every category's main trend first, then the feature that stands out (the biggest change, a change of rank, an exception).</li>
+<li><span class="f">2. Select, don't list.</span> Three or four sentences per body paragraph. Group years or categories that behave alike. Skip small dips unless they change the ranking.</li>
+<li><span class="f">3. Every figure must be right.</span> From 20% to 30% = by 10 percentage points (a 50% rise), never "by 10%". To = the final figure, by = the size of the change. A peak is the highest point. Rose then fell back = fluctuated, not remained stable. Doubled and tripled must match the maths.</li>
+<li><span class="f">4. Tense follows the dates.</span> Finished dates: past simple ("rose from $1.20 in 2010 to $1.80 in 2020", not "has risen"). Predictions: is expected to, is predicted to, will. Maps up to today: present perfect passive.</li>
+<li><span class="f">5. Precise collocations.</span> A rise in X / a rise of 5%. Account for / make up 25%. Reach a peak of 60% / peak at 60%. Stand at. Spending on. Twice as many (countable) / twice as much (uncountable) as. Between 2000 and 2010, or from 2000 to 2010.</li>
+<li><span class="f">6. Approximate when you read a graph.</span> 74% nearly three quarters · 52% just over half · 48% just under half · 33% a third · 26% roughly a quarter · 19% almost a fifth · 11% just over a tenth. If the exact figure is printed, use it.</li>
+<li><span class="f">7. Compare like with like.</span> Japan's exports were twice as high as Korea's, not "two times more than Korea".</li>
+<li><span class="f">8. Uncountable nouns.</span> Unemployment, the unemployment rate, the number of unemployed people. Never "the number of unemployment".</li>
+</ul>
+</details>
+<p class="mute" style="font-size:15px;margin:10px 0 0">Exact answers are marked straight away. Anything else is checked by AI against the lesson rules, so other correct wordings count too.</p>
+</section>
+
+<div id="tasks">
+<style>
+.task{padding:34px 0 6px}
+.task h2{font-size:clamp(22px,3.6vw,28px);font-weight:800}
+.task>p{margin:6px 0 16px;color:var(--mute)}
+.it{padding:16px 0;border-top:1px solid var(--line)}
+.q{margin:0 0 8px}.q .n{font-family:Archivo,sans-serif;font-weight:700;margin-right:8px}
+.g{margin:0 0 10px;padding:8px 12px;background:var(--soft);border-radius:8px;font-style:italic}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row{align-items:flex-start}
+.row .ans{flex:1 1 220px;display:block;min-height:48px;height:48px;padding:11px 14px;font-size:17px;line-height:1.45;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);resize:none;overflow:hidden;min-width:0}
+@media (max-width:520px){.row .ans{flex-basis:100%}}
+.it.ok .ans{border-color:var(--ink);background:var(--soft)}
+.it.shown .ans{text-decoration:line-through;text-decoration-color:var(--red)}
+.fb{margin:8px 0 0;min-height:0}.fb:empty{display:none}
+.fb .pen{font-size:24px;margin-right:6px}
+.fb .mute{display:block;font-size:15px}
+</style>
+</div>
+
+<section class="task" id="write">
+<style>
+table{border-collapse:collapse;width:100%;max-width:520px;margin:4px 0 16px;font-size:16px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+@media (max-width:480px){th,td{padding:7px 5px;font-size:14.5px}}
+th:first-child,td:first-child{text-align:left}
+thead th{border-bottom:1.5px solid var(--ink);font-family:Archivo,sans-serif}
+textarea{width:100%;min-height:170px;padding:12px 14px;font-size:17px;line-height:1.5;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);resize:none;overflow:hidden}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.flags{margin:6px 0 0;padding-left:1.2em}.flags li{margin-bottom:6px}
+.models{margin:8px 0 0;padding-left:1.2em}.models li{margin-bottom:6px}
+.wc{font-size:14px;color:var(--mute);margin:6px 0 0}
+</style>
+<h2>Task 5 · Write the full report</h2>
+<p>The line graph shows the percentage of households in one country that used four types of heating between 1990 and 2020. Write the <b>whole report</b>: introduction, overview, Body 1 and Body 2. 150–200 words, 20 minutes. Put every figure exactly or approximate it properly, and watch percentages vs percentage points.</p>
+<svg viewBox="0 0 560 430" role="img" aria-label="Line graph: percentage of households using gas, coal, electricity and heat pumps for heating in 1990, 2000, 2010 and 2020" style="width:100%;max-width:560px;display:block;margin:4px 0 8px;font-family:inherit"><rect x="0.5" y="0.5" width="559" height="429" rx="10" fill="#ffffff" stroke="#e3e6ea"/><text x="20" y="32" font-size="17" font-weight="700" fill="#14171c">Household heating in one country, 1990–2020</text><line x1="20" y1="56" x2="46" y2="56" stroke="#2b6cb0" stroke-width="3" stroke-dasharray=""/><text x="52" y="61" font-size="15" fill="#14171c">Gas</text><line x1="98.6" y1="56" x2="124.6" y2="56" stroke="#14171c" stroke-width="3" stroke-dasharray="7 4"/><text x="130.6" y="61" font-size="15" fill="#14171c">Coal</text><line x1="185.39999999999998" y1="56" x2="211.39999999999998" y2="56" stroke="#8a6d1f" stroke-width="3" stroke-dasharray="2 4"/><text x="217.39999999999998" y="61" font-size="15" fill="#14171c">Electricity</text><line x1="329.59999999999997" y1="56" x2="355.59999999999997" y2="56" stroke="#1a9e6e" stroke-width="3" stroke-dasharray="10 3 2 3"/><text x="361.59999999999997" y="61" font-size="15" fill="#14171c">Heat pumps</text><line x1="60" y1="380.0" x2="450" y2="380.0" stroke="#e6e9ed"/><text x="52" y="384.0" font-size="13" fill="#5b636e" text-anchor="end">0%</text><line x1="60" y1="338.6" x2="450" y2="338.6" stroke="#e6e9ed"/><text x="52" y="342.6" font-size="13" fill="#5b636e" text-anchor="end">10%</text><line x1="60" y1="297.1" x2="450" y2="297.1" stroke="#e6e9ed"/><text x="52" y="301.1" font-size="13" fill="#5b636e" text-anchor="end">20%</text><line x1="60" y1="255.7" x2="450" y2="255.7" stroke="#e6e9ed"/><text x="52" y="259.7" font-size="13" fill="#5b636e" text-anchor="end">30%</text><line x1="60" y1="214.3" x2="450" y2="214.3" stroke="#e6e9ed"/><text x="52" y="218.3" font-size="13" fill="#5b636e" text-anchor="end">40%</text><line x1="60" y1="172.9" x2="450" y2="172.9" stroke="#e6e9ed"/><text x="52" y="176.9" font-size="13" fill="#5b636e" text-anchor="end">50%</text><line x1="60" y1="131.4" x2="450" y2="131.4" stroke="#e6e9ed"/><text x="52" y="135.4" font-size="13" fill="#5b636e" text-anchor="end">60%</text><line x1="60" y1="90.0" x2="450" y2="90.0" stroke="#e6e9ed"/><text x="52" y="94.0" font-size="13" fill="#5b636e" text-anchor="end">70%</text><text x="60.0" y="402" font-size="14" fill="#5b636e" text-anchor="middle">1990</text><text x="190.0" y="402" font-size="14" fill="#5b636e" text-anchor="middle">2000</text><text x="320.0" y="402" font-size="14" fill="#5b636e" text-anchor="middle">2010</text><text x="450.0" y="402" font-size="14" fill="#5b636e" text-anchor="middle">2020</text><text x="18" y="235" font-size="13" fill="#5b636e" transform="rotate(-90 18 235)" text-anchor="middle">% of households</text><polyline points="60.0,222.6 190.0,164.6 320.0,131.4 450.0,185.3" fill="none" stroke="#2b6cb0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round"/><circle cx="60.0" cy="222.6" r="4" fill="#2b6cb0"/><circle cx="190.0" cy="164.6" r="4" fill="#2b6cb0"/><circle cx="320.0" cy="131.4" r="4" fill="#2b6cb0"/><circle cx="450.0" cy="185.3" r="4" fill="#2b6cb0"/><text x="460" y="190.3" font-size="14" font-weight="700" fill="#2b6cb0">Gas</text><polyline points="60.0,193.6 190.0,264.0 320.0,330.3 450.0,363.4" fill="none" stroke="#14171c" stroke-width="3" stroke-dasharray="7 4" stroke-linejoin="round"/><circle cx="60.0" cy="193.6" r="4" fill="#14171c"/><circle cx="190.0" cy="264.0" r="4" fill="#14171c"/><circle cx="320.0" cy="330.3" r="4" fill="#14171c"/><circle cx="450.0" cy="363.4" r="4" fill="#14171c"/><text x="460" y="368.4" font-size="14" font-weight="700" fill="#14171c">Coal</text><polyline points="60.0,317.9 190.0,309.6 320.0,297.1 450.0,280.6" fill="none" stroke="#8a6d1f" stroke-width="3" stroke-dasharray="2 4" stroke-linejoin="round"/><circle cx="60.0" cy="317.9" r="4" fill="#8a6d1f"/><circle cx="190.0" cy="309.6" r="4" fill="#8a6d1f"/><circle cx="320.0" cy="297.1" r="4" fill="#8a6d1f"/><circle cx="450.0" cy="280.6" r="4" fill="#8a6d1f"/><text x="460" y="292.2" font-size="14" font-weight="700" fill="#8a6d1f">Electricity</text><polyline points="60.0,371.7 190.0,367.6 320.0,346.9 450.0,276.4" fill="none" stroke="#1a9e6e" stroke-width="3" stroke-dasharray="10 3 2 3" stroke-linejoin="round"/><circle cx="60.0" cy="371.7" r="4" fill="#1a9e6e"/><circle cx="190.0" cy="367.6" r="4" fill="#1a9e6e"/><circle cx="320.0" cy="346.9" r="4" fill="#1a9e6e"/><circle cx="450.0" cy="276.4" r="4" fill="#1a9e6e"/><text x="460" y="274.8" font-size="14" font-weight="700" fill="#1a9e6e">Heat pumps</text></svg>
+<details style="margin:0 0 16px"><summary>Exact figures</summary>
+<table>
+<thead><tr><th>Heating</th><th>1990</th><th>2000</th><th>2010</th><th>2020</th></tr></thead>
+<tbody><tr><td>Gas</td><td>38%</td><td>52%</td><td>60%</td><td>47%</td></tr><tr><td>Coal</td><td>45%</td><td>28%</td><td>12%</td><td>4%</td></tr><tr><td>Electricity</td><td>15%</td><td>17%</td><td>20%</td><td>24%</td></tr><tr><td>Heat pumps</td><td>2%</td><td>3%</td><td>8%</td><td>25%</td></tr></tbody>
+</table></details>
+<label for="wt" class="mute" style="font-size:15px">Your report (saved on this device)</label>
+<textarea id="wt" autocomplete="off" autocapitalize="sentences" spellcheck="false" style="min-height:340px"></textarea>
+<p class="wc" id="wc"></p>
+<div class="acts"><button class="btn" id="wchk" type="button">Check with AI</button><button class="btn ghost" id="wmod" type="button">Show model answer</button><button class="btn ghost" id="wcopy" type="button">Copy my report</button></div>
+<div id="wfb" aria-live="polite"></div>
+<div id="wmods" hidden>
+<p class="pen" style="font-size:24px;margin:12px 0 0">Model answer (178 words)</p>
+<ul class="models" style="list-style:none;padding:0">
+<li>The line graph illustrates the proportion of households in one country that used four different types of heating between 1990 and 2020.</li>
+<li>Overall, coal went from being the most common heating source to almost disappearing, while heat pumps, which were barely used at first, saw the sharpest rise. Gas was the most widely used type from 2000 onwards, although its share fell in the final decade.</li>
+<li>In 1990, coal heated 45% of households, noticeably more than gas, at 38%. However, the figure for coal then plummeted to just 12% in 2010 and a mere 4% by 2020. Gas, by contrast, rose to a peak of 60% in 2010, before falling back to just under half in the final year.</li>
+<li>Electric heating grew steadily throughout the period, from 15% to nearly a quarter. Heat pumps were used by only 2% of homes in 1990 and 3% in 2000, but this figure then climbed to 8% in 2010 and more than tripled to a quarter by 2020, narrowly overtaking electricity.</li>
+</ul>
+<p class="mute" style="font-size:15px">Yours can be different. Check that your overview covers all four lines with no figures, that gas is described as rising then falling, and that every number matches the graph.</p>
+</div>
+</section>
+
+<section class="task" id="results">
+<style>
+.score{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px}
+.big{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(56px,12vw,84px);line-height:1}
+.score .pen{font-size:34px;display:inline-block;transform:rotate(-5deg)}
+#nm{width:100%;max-width:340px;height:48px;padding:0 14px;font-size:17px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);margin-top:6px}
+</style>
+<h2>Results</h2>
+<div class="score" style="margin-top:14px"><span class="big" id="rs"></span><span class="pen" id="rm"></span></div>
+<p id="rmsg"></p>
+<label for="nm" style="display:block;font-weight:700;margin-top:10px">Your name <span class="mute" style="font-weight:400">(optional, added to your result)</span></label>
+<input id="nm" type="text" autocomplete="name" maxlength="40">
+<div class="acts"><button class="btn" id="copy" type="button">Copy my result</button><button class="btn ghost" id="reset" type="button">Start again</button></div>
+<p id="res" class="mute" style="font-size:15px;margin:0 0 40px"></p>
+</section>
+
+</main>
+<footer class="foot">
+<style>.foot{background:var(--band);color:#f4f5f7;padding:clamp(28px,5vw,44px) 0;margin-top:24px}.foot .wm{color:inherit;text-decoration:none;display:inline-block;margin-bottom:12px}.foot p{margin:4px 0;color:#b6bdc6;font-size:15px}.foot p a{color:#f4f5f7;text-underline-offset:3px}</style>
+<div class="wrap">
+<a class="wm" href="https://www.multilevelmks.uz" target="_blank" rel="noopener">Multi Level <b>MKS</b></a>
+<p>IELTS and CEFR exam preparation by Mukhammeddiyar&nbsp;Maksetov</p>
+<p><a href="https://www.multilevelmks.uz" target="_blank" rel="noopener">www.multilevelmks.uz</a> · <a href="https://t.me/multilevelmks" target="_blank" rel="noopener">Telegram: @multilevelmks</a></p>
+</div>
+</footer>
+
+<script>
+{
+const ADVS={dramatically:"dramatic",significantly:"significant",considerably:"considerable",noticeably:"noticeable",markedly:"marked",slightly:"slight",minimally:"minimal",negligibly:"negligible",marginally:"marginal",gradually:"gradual",steadily:"steady",consistently:"consistent",wildly:"wild",mildly:"mild"};
+const ADV=Object.keys(ADVS).join("|"),ADJ=Object.values(ADVS).join("|");
+const BIGV="dramatically|significantly|considerably|noticeably|markedly|notably|sharply|substantially",SMALLV="slightly|minimally|negligibly|marginally",RATEV="gradually|steadily|consistently";
+const BIGA="dramatic|significant|considerable|noticeable|marked|sharp|substantial",SMALLA="slight|minimal|negligible|marginal";
+const NOUN="increase|rise|growth|improvement|decrease|fall|drop|decline|reduction|fluctuation|recovery";
+const SEE="(?:saw|witnessed|underwent|experienced|sees|witnesses|undergoes|experiences|has seen|has witnessed|has undergone|has experienced)";
+const A=(s,a,n,t="")=>`^${s} ${SEE} an? ${a} (?:${n})${t}$`;
+const B=(s,a,n,t="")=>`^there (?:was|is|has been) an? ${a} (?:${n}) in ${s}${t}$`;
+const C=(s,a,n,t="")=>`^an? ${a} (?:${n}) (?:was|is|has been) (?:seen|observed) in ${s}${t}$`;
+const W="(?:\\w+ly )?";
+const UP="(?:rose|increased|grew|climbed|saw an? (?:rise|increase))";
+const DN="(?:fell|dropped|declined|decreased|saw an? (?:slight )?(?:fall|drop|decline|decrease))";
+const GAP="(?:disparity|discrepancy|gap|difference)";
+const SLT="(?:slight|small|marginal|minimal)";
+const T=[
+{h:"Task 1 · The precise word",d:"Type one word.",items:[
+{q:"Unemployment was 5% in 2010 and 8% in 2020. Unemployment rose ____ 8%.",acc:["^to$"],ans:"to",x:"To gives the final figure. By gives the size of the change.",near:[["^by$","By gives the size of the change (3 points). Which word gives the final figure?"]]},
+{q:"Same data. Unemployment rose ____ three percentage points.",acc:["^by$"],ans:"by",near:[["^to$","To gives the final figure. Which word gives the size of the change?"]]},
+{q:"In 2020, coal accounted ____ just 4% of household heating.",acc:["^for$"],ans:"for",x:"Account for = make up."},
+{q:"Gas use reached a ____ of 60% in 2010, its highest point.",acc:["^(?:peak|high)$"],ans:"peak",x:"Reach a peak of 60% = peak at 60%."},
+{q:"The share of solar power rose from 10% to 15%, an increase of five percentage ____.",acc:["^points$"],ans:"points",x:"10% to 15% is a rise of 5 percentage points (and a 50% rise). Rose by 5% is wrong."},
+{q:"Heat pumps made ____ a quarter of all heating systems in 2020.",acc:["^up$"],ans:"up",x:"Make up = account for."},
+{q:"In 2020, there were twice as ____ cars on the roads as in 2000.",acc:["^many$"],ans:"many",near:[["^much$","Cars are countable: as many as."]]},
+{q:"Average spending ____ housing rose to $700 a month.",acc:["^on$"],ans:"on",near:[["^(?:for|of|in)$","Spend money on something, so spending on."]]},
+{q:"There was a sharp rise ____ the proportion of homes using heat pumps.",acc:["^in$"],ans:"in",near:[["^of$","A rise in + the thing that rose. A rise of + the size: a rise of 5%."]]},
+{q:"In 2040, wind power ____ expected to generate 45% of the country's electricity.",acc:["^is$"],ans:"is",near:[["^(?:was|will)$","2040 is a prediction: is expected to."]]},
+{q:"____ 2000 and 2010, the figure for coal fell by more than half.",acc:["^between$"],ans:"between",x:"Or: from 2000 to 2010.",near:[["^from$","From needs to: from 2000 to 2010. With and, use between."]]},
+{q:"The proportion of people cycling to work remained ____ at around 12% throughout the period.",acc:["^(?:stable|steady|constant|unchanged|flat)$"],ans:"stable"}
+]},
+{h:"Task 2 · Approximate",d:"Write the figure in words, as you would in the body paragraphs: just over, just under, nearly, roughly.",items:[
+{q:"74%",acc:["^(?:nearly|almost|just under|slightly under|slightly less than|just less than) three(?:-| )quarters$"],ans:"nearly three quarters"},
+{q:"52%",acc:["^(?:just|slightly|a little) (?:over|more than|above) (?:a )?half$"],ans:"just over half"},
+{q:"48%",acc:["^(?:just|slightly|a little) (?:under|less than|below) (?:a )?half$","^(?:nearly|almost) half$"],ans:"just under half"},
+{q:"19%",acc:["^(?:just under|nearly|almost|slightly under|slightly less than|just less than) (?:a|one) fifth$"],ans:"almost a fifth"},
+{q:"11%",acc:["^(?:just|slightly|a little) (?:over|more than|above) (?:a|one) tenth$"],ans:"just over a tenth"},
+{q:"33%",acc:["^(?:(?:roughly|about|around|approximately|exactly) )?(?:a|one) third$"],ans:"a third"},
+{q:"26%",acc:["^(?:roughly|about|around|approximately|just over|slightly over|slightly more than|just more than) (?:a|one) quarter$"],ans:"roughly a quarter"},
+{q:"Sales rose from 40,000 to 125,000. Sales more than ____.",acc:["^(?:tripled|trebled)$"],ans:"tripled",near:[["^doubled$","Three times 40,000 is 120,000. Is 125,000 more or less than that?"]]},
+{q:"Visitors: 4 million in 2000, 9 million in 2020. The number of visitors more than ____.",acc:["^doubled$"],ans:"doubled",near:[["^(?:tripled|trebled)$","Three times 4 million would be 12 million."]]}
+]},
+{h:"Task 3 · Fix the accuracy mistake",d:"Each sentence misreports the data or uses the wrong form. Type the whole sentence correctly.",items:[
+{s:1,q:"Data: 18% (2000), 12% (2020).",g:"The proportion of adults who smoke fell by 18% in 2000 to 12% in 2020.",acc:["^the proportion of adults who smoke fell (?:\w+ly )?from 18% in 2000 to 12% in 2020$","^the proportion of adults who smoke fell (?:\w+ly )?by (?:6|six) percentage points(?: from 18% in 2000 to 12% in 2020| between 2000 and 2020)$"],ans:"The proportion of adults who smoke fell from 18% in 2000 to 12% in 2020.",x:"From gives the start, to gives the end, by gives the size of the change."},
+{s:1,q:"Data: 20% (2010), 30% (2020).",g:"The percentage of students studying online rose by 10% between 2010 and 2020.",acc:["^the percentage of students studying online rose (?:\w+ly )?by (?:10|ten) percentage points between 2010 and 2020$","^the percentage of students studying online rose (?:\w+ly )?from 20% to 30% between 2010 and 2020$","^the percentage of students studying online rose (?:\w+ly )?from 20% in 2010 to 30% in 2020$"],ans:"The percentage of students studying online rose by 10 percentage points between 2010 and 2020.",x:"20% to 30% is a rise of 10 percentage points, which is a 50% increase. By 10% is wrong."},
+{s:1,q:"Data: 3 million (2005), 9 million (2015).",g:"The number of electric bikes sold doubled between 2005 and 2015.",acc:["^the number of electric bikes sold (?:tripled|trebled|rose threefold|increased threefold|grew threefold) between 2005 and 2015$"],ans:"The number of electric bikes sold tripled between 2005 and 2015."},
+{s:1,q:"Data: 40% (2000), 55% (2005), 38% (2010), 41% (2015).",g:"The figure remained stable at around 40% throughout the period.",acc:["^the figure fluctuated (?:\w+ly )?between 38% and 55% (?:throughout|over|during) the period$","^the figure fluctuated (?:\w+ly )?between 38% and 55%$"],ans:"The figure fluctuated between 38% and 55% over the period.",x:"It rose to 55% and fell back. Ending near the start isn't the same as staying stable."},
+{s:1,q:"Coffee consumption per person: 2.1 kg (2000), 3.4 kg (2010), 2.8 kg (2020).",g:"Coffee consumption peaked at 2.8 kg per person in 2020.",acc:["^coffee consumption peaked at 3\.4 ?kg(?: per person)? in 2010$","^coffee consumption reached a peak of 3\.4 ?kg(?: per person)? in 2010$"],ans:"Coffee consumption peaked at 3.4 kg per person in 2010.",x:"A peak is the highest point, not the last one."},
+{s:1,q:"Pie charts: 2010 and 2040 (predicted).",g:"In 2040, solar power generated 45% of the country's electricity.",acc:["^in 2040 solar power (?:is (?:expected|predicted|projected|forecast|set|likely) to|will) generate 45% of the country's electricity$"],ans:"In 2040, solar power is expected to generate 45% of the country's electricity.",x:"2040 is a prediction, so use is expected to, is predicted to or will."},
+{s:1,q:"Overview sentence. Car use: 60% → 35%. Cycling: 8% → 20%.",g:"Overall, car use fell from 60% to 35%, while cycling rose to 20%.",acc:["^overall car use fell(?: \w+ly)? while cycling (?:rose|increased|grew|became (?:more|much more|far more) popular)(?: \w+ly)?$"],ans:"Overall, car use fell considerably, while cycling became more popular.",x:"The overview gives trends only. Figures go in the body paragraphs."},
+{s:1,g:"The number of unemployment rose sharply in 2009.",acc:["^(?:the number of unemployed (?:people|workers|adults)|the unemployment rate|the rate of unemployment|the level of unemployment|unemployment) rose sharply in 2009$"],ans:"The number of unemployed people rose sharply in 2009.",x:"Unemployment is uncountable: unemployment, the unemployment rate, or the number of unemployed people."},
+{s:1,q:"Data: Japan 120,000 tonnes, Korea 60,000 tonnes.",g:"Japan's exports were two times more than Korea.",acc:["^japan's exports were twice as (?:high|large|great|big) as (?:korea's|those of korea|the figure for korea)$","^japan exported twice as much as korea(?: did)?$","^japan's exports were double (?:korea's|those of korea|the figure for korea)$"],ans:"Japan's exports were twice as high as Korea's.",x:"Twice as high as, and compare like with like: Japan's exports with Korea's, not with Korea."},
+{s:1,q:"Data: $1.20 (2010), $1.80 (2020).",g:"Since 2010, the price of rice has risen from $1.20 to $1.80 in 2020.",acc:["^the price of rice rose (?:\w+ly )?from 1\.20 in 2010 to 1\.80 in 2020$","^between 2010 and 2020 the price of rice rose (?:\w+ly )?from 1\.20 to 1\.80$","^from 2010 to 2020 the price of rice rose (?:\w+ly )?from 1\.20 to 1\.80$"],ans:"The price of rice rose from $1.20 in 2010 to $1.80 in 2020.",x:"Both dates are finished, so use the past simple, not has risen."}
+]},
+{h:"Task 4 · Write the overview",d:"Two sentences, starting with Overall. No figures. Give every category's main trend, then the feature that stands out. Checked by AI.",items:[
+{s:1,q:"Bar chart: average weekly hours teenagers spent on four activities, 2005 and 2025.",g:"Social media: 3 → 18 hours. TV: 14 → 6. Sport: 6 → 5. Reading: 5 → 2.",acc:[],ans:"Overall, the time teenagers spent on social media rose dramatically, making it their main activity by 2025, whereas the time spent on all the other activities fell. The biggest fall was in watching TV, which had been the most popular activity in 2005.",x:"Two key features: one activity went up while all the others went down, and the top activity changed."},
+{s:1,q:"Process: how recycled paper is made.",g:"1 waste paper collected · 2 sorted by type · 3 shredded and mixed with water to make pulp · 4 pulp cleaned and ink removed · 5 pressed between rollers · 6 dried on heated rollers · 7 cut into sheets and packed.",acc:[],ans:"Overall, the process has seven stages, beginning with the collection of waste paper and ending with new sheets of paper being cut and packed. It falls into three main phases: sorting the waste, turning it into clean pulp, and pressing and drying this pulp into new paper.",x:"For band 8, name the main phases, not only the number of stages."},
+{s:1,q:"Maps: the town of Linford in 1995 and today.",g:"North: farmland → housing estate. South-east: factory → shopping centre and car park. New ring road around the town. Central park: unchanged. School: extended.",acc:[],ans:"Overall, Linford has become far more residential and commercial, with farmland and industry replaced by housing and shops. A ring road has also been built around the town, while the central park has remained unchanged.",x:"Maps: the big changes, plus what stayed the same. Present perfect for changes up to today."},
+{s:1,q:"Table: three cafés in one city, 2024.",g:"Customers per day: Café A 420, Café B 150, Café C 90. Average spend per customer: A $6, B $14, C $9.",acc:[],ans:"Overall, Café A was by far the busiest of the three, although its customers spent the least on average. Café B had the highest average spend, while Café C attracted the fewest customers.",x:"Tables: find the highest and lowest in each column and any contrast between columns."}
+]}
+];
+
+const norm=s=>s.toLowerCase().replace(/[‘’`´]/g,"'").replace(/[“”]/g,'"').replace(/\$/g,"").replace(/\bdollars?\b/g,"").replace(/,/g,"").replace(/[.!?;:]+\s*$/,"").replace(/\s+/g," ").trim();
+const DET=[
+[new RegExp(`\\b(${ADV}) (${NOUN})\\b`),m=>`Before a noun, use the adjective: "${ADVS[m[1]]}", not "${m[1]}".`],
+[new RegExp(`\\b(?:saw|witnessed|underwent|experienced|sees|witnesses|undergoes|experiences|there was|there is) (?:${ADJ}) (?:${NOUN})\\b`),()=>"Add the article: a/an + adjective + noun."],
+[new RegExp(`(?:^|[.!?] )(?:${ADJ}) (?:${NOUN}) (?:was|is) (?:seen|observed)`),()=>"Start with the article: A/An + adjective + noun."],
+[new RegExp(`\\b(${NOUN}) (${ADJ})\\b`),m=>`Put the adjective before the noun: "a ${m[2]} ${m[1]}".`],
+[/\b(?:doubled|halved|doubles|halves|double|halve) (?:\w+ly)\b/,()=>"Don't use adverbs with double or halve."],
+[/\b(?:a|an) (remain stable|level off|levelling off|leveling off|go up|go down|going up|going down)\b/,m=>`"${m[1]}" isn't used as a noun. Say "a period of stability", or use it as a verb.`],
+[/\ba (increase|improvement)\b/,m=>`Use "an" before a vowel sound: "an ${m[1]}".`],
+[new RegExp(`\\ban (?:${ADJ}|rise|fall|drop|decline|growth|fluctuation|recovery|reduction|decrease|period)\\b`),()=>`Use "a" before a consonant sound.`]
+];
+const ING={visited:"visiting",studied:"studying",travelled:"travelling",traveled:"traveling",worked:"working",used:"using",lived:"living"};
+const cap=w=>w.replace(/\b\w/g,c=>c.toUpperCase());
+DET.unshift(
+[/(?<!\b(?:in|by|from|of|for|than|and) )\b(argentina|australia|thailand|city [abc])(?:'s)? (?:increased|rose|decreased|fell|declined|dropped|grew|went up|went down|doubled|halved|fluctuated)\b(?! (?:its|their|car|more|fewer))/,m=>`${cap(m[1])} didn't change by itself. Say what changed, for example: the number of cars made in ${cap(m[1])}.`],
+[/\bthe number of (water|oil|sugar|coffee|electricity|money|rice|food|meat|energy|gas)\b/,m=>`${cap(m[1])} is uncountable: the amount of ${m[1]}.`],
+[/\bthe amount of (cars|people|tourists|students|conferences|visitors|books|houses|workers|men|women)\b/,m=>`${cap(m[1])} are countable: the number of ${m[1]}.`],
+[/\b(people|students|tourists|visitors|workers|men|women|children) which\b/,m=>`Use who for people: ${m[1]} who.`],
+[/\b(?:which|that) (manufactured|produced|held|eaten|allocated|exported|imported|sold|built)\b/,m=>`This is passive, so it needs was/were: which were ${m[1]}.`],
+[/\bcars (?:which|that) was\b/,()=>"Cars are plural: which were."],
+[/\b(?:visited|visiting|in|at|to) museum\b/,()=>"Add an article: the museum (or a museum)."],
+[/\bbetween years\b/,()=>"Say between 2000 and 2001, or between the years 2000 and 2001."],
+[/\bwater (?:which|that) were\b/,()=>"Water is uncountable: which was."],
+[/\bthe number of (people|students|tourists|visitors|workers) (visited|studied|travelled|traveled|worked|used|lived)\b/,m=>`People do this action, so the short form uses -ing: ${m[1]} ${ING[m[2]]}.`],
+[/\bthe (?:number|amount) of (?:\w+ )?(?:women|men|students|people)? ?(?:\w+ )?(?:rose|fell|increased|decreased) from \d+% /,()=>"With percentages use the proportion of or the percentage of."]
+);
+DET.unshift(
+[/\bafter which (?:rose|fell|increased|decreased|dropped|improved|declined|grew|saw|was|reached)\b/,()=>"After which needs a full clause with its own subject: after which it…"],
+[/\b(?:after|before|despite) (?:rose|fell|increased|decreased|dropped|declined|grew|climbed|rise|fall|increase|decrease)\b/,()=>"After, before and despite need an -ing form or adjective + noun: after rising, after a rise."],
+[/\bthe figure that then\b/,()=>"Use a figure that then…, not the figure."],
+[/\bthis was followed by (?:rose|fell|increased|decreased|dropped|declined)\b/,()=>"After followed by you need a noun: this was followed by a rise."]
+);
+DET.unshift(
+[/\bshowed increases (?!in\b)/,()=>"Say showed increases in their …"],
+[/\bmore pronounce\b/,()=>"The word is pronounced."],
+[/\bit's (?:trajectory|peak)\b/,()=>"Its (no apostrophe) means belonging to it: its trajectory."],
+[/\d \d{3}\b/,()=>"No space inside a number: 245,264."],
+[/\bmore than (argentina|thailand|australia|portugal|spain|peru|kenya)\b/,m=>`Compare like with like: more than those produced in ${m[1].replace(/\b\w/,c=>c.toUpperCase())}, not more than the country.`],
+[/\bstaggering \d{1,3}(?: |$)(?!(?:million|billion|thousand))/,()=>"Staggering is only for very big numbers."]
+);
+DET.unshift(
+[/\bthe (?:city|cities) [a-c]\b/,()=>"Named places take no the: City A, Cities A and B."],
+[/\breversal changes?\b/,()=>"Reversal is a noun and can't describe changes. Say opposite trends."],
+[/\bnoticeably (?:small|low) (?:numbers|figures)\b/,()=>"You're comparing, so use the comparative: noticeably smaller."],
+[/\bbuck(?:ed|s)? a trend\b/,()=>"The phrase is bucked the trend."],
+[/\bincreases in figure\b/,()=>"Say increases in figures."],
+[/\bshowed increase in\b/,()=>"Say showed increases in figures."]
+);
+DET.unshift(
+[/\bwhat stands out\b/,()=>"Don't open with What stands out from the graph is that. Start with Overall."],
+[/\bvarious degrees?\b|\bvarying degree\b/,()=>"The phrase is of varying degrees."],
+[/\balbeit (?!at )/,()=>"The phrase is albeit at varying rates."],
+[/\bfollowed (?:a )?similar (?:upward|downward)(?! (?:patterns?|trends?))/,()=>"Finish the phrase: followed similar upward/downward patterns."],
+[/\bin books sales\b/,()=>"Say book sales, not books sales."],
+[/\binteresting\b/,()=>"An overview doesn't need interesting details, just the general trends."]
+);
+const detect=(n,all)=>{const out=[];for(const [re,f] of DET){const g=new RegExp(re.source,"g");let m;while((m=g.exec(n))){const s=f(m);if(!out.includes(s))out.push(s);if(!all)return out}}return out};
+
+const items=[];T.forEach((t,ti)=>t.items.forEach((it,ii)=>{it.id=`${ti+1}.${ii+1}`;it.re=it.acc.map(r=>new RegExp(r));it.nr=(it.near||[]).map(([r,m])=>[new RegExp(r),m]);items.push(it)}));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/\\"/g,'"').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+$("tot").textContent=items.length;
+$("tasks").insertAdjacentHTML("beforeend",T.map(t=>`<section class="task"><h2>${esc(t.h)}</h2><p>${esc(t.d)}</p>${t.items.map(it=>`<div class="it" data-id="${it.id}">${it.q?`<p class="q"><span class="n">${it.id}</span>${md(it.q)}</p>`:`<p class="q"><span class="n">${it.id}</span></p>`}${it.g?`<p class="g">${esc(it.g)}</p>`:""}<div class="row"><textarea class="ans" rows="1" aria-label="Answer ${it.id}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></textarea><button class="btn chk" type="button">Check</button></div><p class="fb" aria-live="polite"></p></div>`).join("")}</section>`).join(""));
+
+const KEY="mks-f1-task-1-accuracy-v1";
+let st={v:{},s:{},f:{},w:"",n:""};
+try{const raw=localStorage.getItem(KEY);if(raw)st=Object.assign(st,JSON.parse(raw))}catch(e){}
+st.f=st.f||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const byId=id=>items.find(x=>x.id===id);
+const el=id=>document.querySelector(`.it[data-id="${id}"]`);
+
+function paint(id){
+  const it=byId(id),d=el(id),inp=d.querySelector(".ans"),b=d.querySelector(".chk"),fb=d.querySelector(".fb"),s=st.s[id];
+  d.classList.toggle("ok",s==="ok");d.classList.toggle("shown",s==="shown");
+  inp.readOnly=s==="ok"||s==="shown";b.hidden=inp.readOnly;
+  if(s==="ok"){const f=st.f[id],same=!it.g||norm(st.v[id]||"")===norm(it.ans);fb.innerHTML=`<span class="pen">✓</span>${f&&f[0]&&/^\W*(?:\w+\W+){0,4}?(?:correct|well done|right|good|great|yes|exactly)\b/i.test(f[0])?esc(f[0]):"Correct."+(f&&f[0]?" "+esc(f[0]):"")}${f&&f[1]?`<span class="mute">More natural: ${esc(f[1])}</span>`:same?"":`<span class="mute">Model answer: ${esc(it.ans)}</span>`}${it.x?`<span class="mute">${esc(it.x)}</span>`:""}`}
+  else if(s==="shown"){fb.innerHTML=`<span class="pen">✗</span>Answer: <b>${esc(it.ans)}</b>${it.x?`<span class="mute">${esc(it.x)}</span>`:""}`}
+}
+const API="https://sbrxhhtroqyzbyvmfkvo.supabase.co/functions/v1/check-answer",LESSON="w1";
+async function ai(body){
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),25000);
+  try{const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(Object.assign({code:window.mksCode?window.mksCode():""},body)),signal:ctl.signal});
+    const j=await r.json().catch(()=>null);if(r.status===401&&window.mksGate)window.mksGate.lock();return r.ok&&j?j:{error:(j&&j.error)||"http"}}
+  catch(e){return {error:"network"}}finally{clearTimeout(t)}
+}
+const offNote=e=>e==="code"?"Enter the access code to use AI checking.":e==="limit"?"Today's AI checks are used up, so this was checked offline.":"The AI checker isn't available right now, so this was checked offline.";
+async function check(id){
+  const it=byId(id),d=el(id),inp=d.querySelector(".ans"),b=d.querySelector(".chk"),fb=d.querySelector(".fb"),raw=inp.value,n=norm(raw);
+  if(st.s[id]||d.dataset.busy)return;
+  st.v[id]=raw;
+  if(!n){fb.innerHTML=`<span class="mute">Type your answer first.</span>`;return}
+  if(it.re.some(r=>r.test(n))){st.s[id]="ok";delete st.f[id];paint(id);score();save();return}
+  d.dataset.busy="1";b.disabled=true;b.textContent="Checking…";fb.innerHTML=`<span class="mute">Checking your answer…</span>`;
+  const r=await ai({lesson:LESSON,id,answer:raw});
+  delete d.dataset.busy;b.disabled=false;b.textContent="Check";
+  if(r&&r.verdict){
+    if(r.verdict==="correct"){st.s[id]="ok";st.f[id]=[r.feedback||"",r.better||""];paint(id);score();save();return}
+    fb.innerHTML=`<span class="pen">${r.verdict==="almost"?"Almost":"✗"}</span>${esc(r.feedback||"Not quite. Try again.")} <button class="link show" type="button">Show the answer</button>`;
+    save();return}
+  let msg="";for(const [rr,m] of it.nr)if(rr.test(n)){msg=m;break}
+  if(!msg&&(it.g||it.s))msg=detect(n,false)[0]||"";
+  fb.innerHTML=`<span class="pen">${msg?"Almost":"✗"}</span>${msg?esc(msg):"Not quite. Try again, or show the answer."} <button class="link show" type="button">Show the answer</button><span class="mute">${esc(offNote(r&&r.error))}</span>`;
+  save();
+}
+function score(){
+  const ok=items.filter(it=>st.s[it.id]==="ok").length,done=items.filter(it=>st.s[it.id]).length;
+  $("sc").textContent=ok;$("mt").style.width=`${Math.round(ok/items.length*100)}%`;
+  $("rs").textContent=`${ok}/${items.length}`;
+  $("rm").textContent=done<items.length?"In progress":ok===items.length?"Full marks!":ok>=items.length*.8?"Well done":ok>=items.length*.5?"Good start":"Keep going";
+  $("rmsg").textContent=done<items.length?`${items.length-done} question${items.length-done===1?"":"s"} still to answer. Answers you reveal don't count.`:ok>=items.length*.8?"Strong result. Look again at the answers you revealed, then write the full report.":"Open the rules at the top, then press Start again and try once more.";
+  setRes();
+}
+function setRes(){const n=($("nm").value||"").trim();$("res").textContent=`${n?n+": ":""}${$("sc").textContent}/${items.length} on Focus 1 - Task 1 accuracy`}
+
+$("tasks").addEventListener("click",e=>{const d=e.target.closest(".it");if(!d)return;const id=d.dataset.id;
+  if(e.target.closest(".chk"))check(id);
+  else if(e.target.closest(".show")){st.v[id]=d.querySelector(".ans").value;st.s[id]="shown";paint(id);score();save()}});
+$("tasks").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList.contains("ans")){e.preventDefault();check(e.target.closest(".it").dataset.id)}});
+$("tasks").addEventListener("input",e=>{if(e.target.classList.contains("ans")){const t=e.target;if(/\n/.test(t.value))t.value=t.value.replace(/\s*\n\s*/g," ");fit(t);const id=t.closest(".it").dataset.id;if(!st.s[id]){st.v[id]=e.target.value;save()}}});
+
+const wt=$("wt");
+// answer boxes grow with the text instead of scrolling sideways
+const fit=t=>{if(!t)return;t.style.height="auto";t.style.height=(t.scrollHeight+3)+"px"};
+const fitAll=()=>{document.querySelectorAll(".ans").forEach(fit);fit(wt)};
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fitAll,120)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
+const wc=()=>{const w=(wt.value.trim().match(/\S+/g)||[]).length;$("wc").textContent=`${w} word${w===1?"":"s"}`};
+wt.addEventListener("input",()=>{st.w=wt.value;save();wc();fit(wt)});
+$("wchk").addEventListener("click",async()=>{const raw=wt.value.trim(),n=norm(raw.replace(/\n/g," ")),btn=$("wchk");
+  if(!n){$("wfb").innerHTML=`<p class="mute">Write your report first.</p>`;return}
+  if(btn.disabled)return;btn.disabled=true;btn.textContent="Checking…";$("wfb").innerHTML=`<p class="mute">Checking your report…</p>`;
+  const r=await ai({lesson:LESSON,kind:"writing",text:raw});
+  btn.disabled=false;btn.textContent="Check with AI";
+  if(r&&Array.isArray(r.sentences)){
+    $("wfb").innerHTML=`<ul class="flags" style="list-style:none;padding:0">${r.sentences.map(x=>`<li style="margin-bottom:12px"><span class="pen" style="font-size:24px;margin-right:6px">${x.verdict==="good"?"✓":"✗"}</span><i>${esc(x.text||"")}</i><br>${esc(x.comment||"")}</li>`).join("")}</ul>${r.task?`<p style="margin:6px 0">${esc(r.task)}</p>`:""}${r.overall?`<p class="pen" style="font-size:24px;margin:6px 0">${esc(r.overall)}</p>`:""}`;return}
+  const f=detect(n,true);
+  $("wfb").innerHTML=(f.length?`<p class="pen" style="font-size:24px;margin:8px 0 0">Check these</p><ul class="flags">${f.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<p><span class="pen" style="font-size:24px">✓</span>No common mistakes found. Now compare with the model answers.</p>`)+`<p class="mute" style="font-size:15px">${esc(offNote(r&&r.error))}</p>`});
+$("wmod").addEventListener("click",()=>{$("wmods").hidden=!$("wmods").hidden;$("wmod").textContent=$("wmods").hidden?"Show model answer":"Hide model answer"});
+async function copyText(t,b,label){try{await navigator.clipboard.writeText(t);b.textContent="Copied"}catch(e){b.textContent="Copy blocked: select it by hand"}setTimeout(()=>{b.textContent=label},2200)}
+$("wcopy").addEventListener("click",()=>{const n=($("nm").value||"").trim();copyText(`${n?n+", ":""}Focus 1 - Task 5:\n${wt.value.trim()}`,$("wcopy"),"Copy my report")});
+$("copy").addEventListener("click",()=>copyText($("res").textContent,$("copy"),"Copy my result"));
+$("nm").addEventListener("input",()=>{st.n=$("nm").value;save();setRes()});
+$("reset").addEventListener("click",()=>{st={v:{},s:{},f:{},w:st.w,n:st.n};save();load();scrollTo(0,0)});
+
+function load(){
+  for(const it of items){const d=el(it.id);d.querySelector(".ans").value=st.v[it.id]||"";d.querySelector(".fb").innerHTML="";paint(it.id)}
+  wt.value=st.w||"";fitAll();$("nm").value=st.n||"";wc();score();
+}
+load();
+}
+</script>
+</body>
+</html>
