@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Vocab bank</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Private IELTS vocab bank. Words live in Supabase and are only sent after the access code is checked server-side.
+   Same house style as the lesson pages: white paper, ink #14171c, red pen #d7263d, Archivo + Atkinson Hyperlegible. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#14171c,#eceef1);--mute:light-dark(#5b636e,#9ba4af);--line:light-dark(#d6dae0,#2e333b);--soft:light-dark(#f3f5f7,#1a1e24);--red:light-dark(#d7263d,#ff5d70);--green:light-dark(#137a4b,#4cd498);--band:light-dark(#14171c,#08090b);
+--L:light-dark(#2563c9,#7aa7ff);--R:light-dark(#b4462b,#ff8f6b);--W:light-dark(#7c3aed,#b79bff);--S:light-dark(#0f766e,#4fd1c5)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(4vw,16px)}
+.mute{color:var(--mute)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+[hidden]{display:none!important}
+.btn{min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--line)}
+.btn.red{background:var(--red);color:#fff}
+.icon-btn{width:44px;height:44px;border-radius:999px;border:1.5px solid var(--line);background:none;display:inline-grid;place-items:center;flex:none}
+.icon-btn svg{width:20px;height:20px}
+
+/* gate */
+#gate{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px}
+#gate form{width:100%;max-width:360px}
+#gate h1{font-size:32px;font-weight:800;margin-bottom:8px}
+#gate p{margin:0 0 16px}
+#gate input{width:100%;height:52px;padding:0 14px;font-size:18px;border:1.5px solid var(--line);border-radius:8px;background:inherit;letter-spacing:.08em;text-transform:uppercase}
+#gate .btn{width:100%;margin-top:10px;height:52px}
+.err{color:var(--red);min-height:1.5em;margin:10px 0 0!important}
+
+/* top band */
+.top{background:var(--band);color:#f4f5f7;padding:28px 0 22px}
+.top .row{display:flex;align-items:center;gap:12px}
+.top h1{font-size:clamp(28px,6vw,40px);font-weight:800;flex:1}
+.top p{margin:6px 0 0;color:#aab2bd}
+.top .icon-btn{border-color:#3a414b;color:#f4f5f7}
+
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:16px 0 4px}
+.tab{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:none;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.tab .n{font-weight:400;color:var(--mute);font-size:15px}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab[aria-pressed=true] .n{color:inherit;opacity:.7}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--c,var(--mute));flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.chip{min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);font-size:15px}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--bg);font-weight:700;box-shadow:inset 0 0 0 1px var(--ink)}
+
+section.block{margin:26px 0}
+section.block h2{font-size:22px;font-weight:800;margin-bottom:12px;display:flex;align-items:baseline;gap:10px}
+section.block h2 small{font:400 15px "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--mute)}
+
+/* modes */
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.mode{text-align:left;padding:14px 16px;border-radius:12px;border:1.5px solid var(--line);background:none;display:flex;flex-direction:column;gap:2px;min-height:84px}
+.mode b{font-family:Archivo,system-ui,sans-serif;font-size:18px}
+.mode span{color:var(--mute);font-size:15px;line-height:1.35}
+.mode:hover{border-color:var(--ink)}
+.mode.weak{border-color:var(--red)}
+.mode.weak b{color:var(--red)}
+.len{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.len .chip{min-width:52px}
+
+/* list */
+.search{width:100%;height:48px;padding:0 14px;border:1.5px solid var(--line);border-radius:8px;background:inherit;margin-bottom:10px}
+.list{border-top:1px solid var(--line)}
+.item{border-bottom:1px solid var(--line)}
+.item summary{list-style:none;cursor:pointer;padding:12px 2px;display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:baseline}
+.item summary::-webkit-details-marker{display:none}
+.item summary .dot{align-self:center}
+.item summary b{font-size:18px}
+.item summary .pos{color:var(--mute);font-size:14px;justify-self:end}
+.item summary .m{grid-column:2/4;color:var(--mute);font-size:15px;line-height:1.4}
+.item[open] summary{padding-bottom:4px}
+.item .entry{padding:0 2px 16px 19px}
+.empty{padding:20px 0;color:var(--mute)}
+
+/* entry card */
+.entry p{margin:6px 0}
+.entry .eh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.entry .eh b{font-family:Archivo,system-ui,sans-serif;font-size:22px}
+.ipa{color:var(--mute)}
+.lab{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-right:6px}
+.ex{font-style:italic}
+.tip{background:var(--soft);border-left:3px solid var(--red);padding:8px 12px;border-radius:0 8px 8px 0}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+.say{width:36px;height:36px}
+.say svg{width:18px;height:18px}
+
+/* quiz */
+.qtop{position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+.qtop .row{display:flex;align-items:center;gap:12px;padding:10px 0}
+.qtop .prog{flex:1;height:6px;background:var(--soft);border-radius:99px;overflow:hidden}
+.qtop .prog i{display:block;height:100%;background:var(--ink);width:0;transition:width .25s}
+.qtop .cnt{font-variant-numeric:tabular-nums;color:var(--mute);font-size:15px;min-width:60px;text-align:right}
+.qkind{margin:22px 0 6px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:8px}
+.prompt{font-size:22px;line-height:1.4;margin:0 0 18px}
+.prompt.word{font:800 clamp(30px,7vw,40px)/1.1 Archivo,system-ui,sans-serif}
+.prompt .gap{display:inline-block;min-width:90px;border-bottom:2.5px solid var(--ink)}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;min-height:56px;padding:12px 14px 12px 50px;border:1.5px solid var(--line);border-radius:12px;background:none;position:relative;line-height:1.35}
+.opt::before{content:attr(data-k);position:absolute;left:14px;top:50%;translate:0 -50%;width:24px;height:24px;border-radius:6px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--mute)}
+.opt:not(:disabled):hover{border-color:var(--ink)}
+.opt.ok{border-color:var(--green);background:color-mix(in srgb,var(--green) 10%,transparent)}
+.opt.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,transparent)}
+.opt:disabled{cursor:default}
+.typein{display:flex;gap:8px}
+.typein input{flex:1;height:54px;padding:0 14px;font-size:19px;border:1.5px solid var(--line);border-radius:10px;background:inherit}
+.typein input.ok{border-color:var(--green)}.typein input.no{border-color:var(--red)}
+.hint{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hint .chip{background:none}
+.hintline{font-family:ui-monospace,monospace;letter-spacing:.18em;color:var(--mute)}
+.bigplay{width:96px;height:96px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;margin:4px 0 18px}
+.bigplay svg{width:40px;height:40px}
+.fb{margin-top:18px;padding:16px;border-radius:12px;border:1.5px solid var(--line)}
+.fb .verdict{font:800 20px Archivo,system-ui,sans-serif;margin:0 0 6px}
+.fb.good{border-color:var(--green)}.fb.good .verdict{color:var(--green)}
+.fb.bad{border-color:var(--red)}.fb.bad .verdict{color:var(--red)}
+.next{margin:16px 0 40px;width:100%}
+
+/* flashcards */
+.card{margin:24px 0 16px;min-height:300px;border:1.5px solid var(--line);border-radius:16px;padding:24px 20px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;background:none;text-align:left;width:100%}
+.card .front{text-align:center}
+.card .front b{display:block;font:800 clamp(32px,8vw,44px)/1.1 Archivo,system-ui,sans-serif}
+.card .front .ipa{display:block;margin-top:8px}
+.card .front .mute{display:block;margin-top:24px;font-size:15px}
+.cardbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:40px}
+
+/* done */
+.score{font:800 64px/1 Archivo,system-ui,sans-serif;margin:30px 0 4px}
+.missed{margin:18px 0}
+.donebtns{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 48px}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="gate" hidden>
+  <form novalidate>
+    <h1>Vocab bank</h1>
+    <p class="mute">Private. Enter the access code.</p>
+    <input id="code" type="password" autocomplete="current-password" autocapitalize="characters" spellcheck="false" aria-label="Access code" enterkeyhint="go">
+    <button class="btn" type="submit">Open</button>
+    <p class="err" role="alert"></p>
+  </form>
+</div>
+
+<div id="loading" class="wrap" style="padding-top:40vh;text-align:center" hidden><p class="mute">Loading your words…</p></div>
+
+<main id="home" hidden>
+  <header class="top"><div class="wrap">
+    <div class="row">
+      <h1>Vocab bank</h1>
+      <button class="icon-btn" id="refresh" aria-label="Reload words" title="Reload words"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+      <button class="icon-btn" id="lock" aria-label="Lock this device" title="Lock this device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+    </div>
+    <p id="total"></p>
+  </div></header>
+  <div class="wrap">
+    <div class="tabs" id="tabs" role="group" aria-label="Skill"></div>
+    <div class="chips" id="sources" role="group" aria-label="Source"></div>
+
+    <section class="block">
+      <h2>Practise <small id="poolinfo"></small></h2>
+      <div class="modes" id="modes"></div>
+      <div class="len" role="group" aria-label="Number of questions"><span class="mute">Questions</span>
+        <button class="chip" data-len="10">10</button><button class="chip" data-len="20">20</button><button class="chip" data-len="0">All</button>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Words <small id="listinfo"></small></h2>
+      <input class="search" id="search" type="search" placeholder="Search words, meanings, examples" aria-label="Search words">
+      <div class="list" id="list"></div>
+    </section>
+  </div>
+</main>
+
+<main id="quiz" hidden>
+  <div class="qtop"><div class="wrap"><div class="row">
+    <button class="icon-btn" id="qclose" aria-label="Stop and go back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="prog"><i id="qbar"></i></div>
+    <span class="cnt" id="qcnt"></span>
+  </div></div></div>
+  <div class="wrap" id="qbody"></div>
+</main>
+
+<main id="cards" hidden>
+  <div class="qtop"><div class="wrap"><div class="row">
+    <button class="icon-btn" id="cclose" aria-label="Stop and go back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="prog"><i id="cbar"></i></div>
+    <span class="cnt" id="ccnt"></span>
+  </div></div></div>
+  <div class="wrap" id="cbody"></div>
+</main>
+
+<main id="done" hidden><div class="wrap" id="dbody"></div></main>
+
+<script>
+(function () {
+  "use strict";
+  var API = "https://sbrxhhtroqyzbyvmfkvo.supabase.co/rest/v1/rpc/ielts_vocab_quiz";
+  var KEY = "sb_publishable_-mGc7CXyfLfIJT8jYw_GRg_iU2xpFeo";
+  var CODE_KEY = "mks-vocab-code-v1", WEAK_KEY = "mks-vocab-weak-v1", PREF_KEY = "mks-vocab-pref-v1";
+  var SKILLS = [["all", "All"], ["listening", "Listening"], ["reading", "Reading"], ["writing", "Writing"], ["speaking", "Speaking"]];
+  var COLOR = { listening: "var(--L)", reading: "var(--R)", writing: "var(--W)", speaking: "var(--S)" };
+
+  function store(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; } catch (e) { return d; } }
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function norm(s) { return String(s || "").toLowerCase().replace(/[‘’ʼ]/g, "'").replace(/[-‐-—\s]+/g, " ").replace(/[.!?,;:"]+$/g, "").trim(); }
+  function show(id) { ["gate", "loading", "home", "quiz", "cards", "done"].forEach(function (v) { $(v).hidden = v !== id; }); window.scrollTo(0, 0); }
+
+  var state = { words: [], skill: "all", source: "all", len: 10, q: "" };
+  var pref = load(PREF_KEY, {});
+  if (pref.skill) state.skill = pref.skill;
+  if (pref.len != null) state.len = pref.len;
+  var weak = load(WEAK_KEY, {});
+
+  /* ---------- speech ---------- */
+  var canSpeak = "speechSynthesis" in window && typeof SpeechSynthesisUtterance === "function";
+  var voices = [];
+  function pickVoices() { try { voices = speechSynthesis.getVoices() || []; } catch (e) { voices = []; } }
+  if (canSpeak) { pickVoices(); try { speechSynthesis.onvoiceschanged = pickVoices; } catch (e) {} }
+  function say(text) {
+    if (!canSpeak) return;
+    try {
+      var u = new SpeechSynthesisUtterance(text);
+      var v = voices.filter(function (x) { return /en[-_]GB/i.test(x.lang); })[0] || voices.filter(function (x) { return /^en/i.test(x.lang); })[0];
+      if (v) u.voice = v; u.lang = v ? v.lang : "en-GB"; u.rate = 0.92;
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  var SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+  function sayBtn(w) { return canSpeak ? '<button class="icon-btn say" data-say="' + esc(w) + '" aria-label="Hear ' + esc(w) + '">' + SPK + "</button>" : ""; }
+  document.addEventListener("click", function (e) { var b = e.target.closest("[data-say]"); if (b) { e.preventDefault(); e.stopPropagation(); say(b.getAttribute("data-say")); } });
+
+  /* ---------- gate ---------- */
+  function fetchWords(code) {
+    return fetch(API, { method: "POST", headers: { apikey: KEY, "content-type": "application/json" }, body: JSON.stringify({ code: code }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }); });
+  }
+  function gate(msg) {
+    show("gate");
+    var f = $("gate").querySelector("form"), i = $("code"), e = $("gate").querySelector(".err"), b = f.querySelector("button");
+    e.textContent = msg || "";
+    setTimeout(function () { i.focus(); }, 0);
+    f.onsubmit = function (ev) {
+      ev.preventDefault();
+      var c = i.value.trim();
+      if (!c) { e.textContent = "Type the code first."; return; }
+      b.disabled = true; b.textContent = "Checking…"; e.textContent = "";
+      fetchWords(c).then(function (r) {
+        b.disabled = false; b.textContent = "Open";
+        if (r && r.ok) { store(CODE_KEY, c); i.value = ""; start(r.words); }
+        else e.textContent = r && r.error === "limit" ? "Too many wrong tries. Wait 15 minutes." : "That code isn't right.";
+      }).catch(function () { b.disabled = false; b.textContent = "Open"; e.textContent = "Can't connect. Check your internet and try again."; });
+    };
+  }
+  function boot() {
+    var c = load(CODE_KEY, "");
+    if (!c) return gate();
+    show("loading");
+    fetchWords(c).then(function (r) {
+      if (r && r.ok) start(r.words);
+      else if (r && r.error === "code") { store(CODE_KEY, null); gate("The code has changed. Enter the new one."); }
+      else gate(r && r.error === "limit" ? "Too many wrong tries. Wait 15 minutes." : "");
+    }).catch(function () { gate("Can't connect. Check your internet and try again."); });
+  }
+  $("lock").onclick = function () { store(CODE_KEY, null); state.words = []; $("list").innerHTML = ""; gate("Locked on this device."); };
+  $("refresh").onclick = function () { boot(); };
+
+  /* ---------- home ---------- */
+  function start(words) { state.words = (words || []).map(function (w) { w.id = String(w.id); return w; }); renderHome(); show("home"); }
+  function inSkill(w) { return state.skill === "all" || w.skill === state.skill; }
+  function pool() { return state.words.filter(function (w) { return inSkill(w) && (state.source === "all" || (w.source || "Other") === state.source); }); }
+  function weakPool() { return pool().filter(function (w) { return weak[w.id] > 0; }).sort(function (a, b) { return weak[b.id] - weak[a.id]; }); }
+  function savePref() { store(PREF_KEY, { skill: state.skill, len: state.len }); }
+
+  var MODES = [
+    { id: "mixed", name: "Mixed", desc: "All question types shuffled" },
+    { id: "m2w", name: "Meaning → word", desc: "Read the meaning, pick the word" },
+    { id: "w2m", name: "Word → meaning", desc: "See the word, pick the meaning" },
+    { id: "gap", name: "Fill the gap", desc: "Type the missing word in the example" },
+    { id: "spell", name: "Listen & spell", desc: "Hear it, type it. Spelling traps", speech: true },
+    { id: "cards", name: "Flashcards", desc: "Flip, then mark Again or Got it" }
+  ];
+
+  function renderHome() {
+    var n = state.words.length, by = {};
+    state.words.forEach(function (w) { by[w.skill] = (by[w.skill] || 0) + 1; });
+    var lastT = state.words.reduce(function (m, w) { var t = Date.parse(w.created_at) || 0; return t > m ? t : m; }, 0);
+    $("total").textContent = n + (n === 1 ? " word" : " words") + (lastT ? " · last added " + new Date(lastT).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "");
+    $("tabs").innerHTML = SKILLS.map(function (s) {
+      var c = s[0] === "all" ? n : (by[s[0]] || 0);
+      return '<button class="tab" data-skill="' + s[0] + '" aria-pressed="' + (state.skill === s[0]) + '">' + (s[0] === "all" ? "" : '<span class="dot" style="--c:' + COLOR[s[0]] + '"></span>') + esc(s[1]) + ' <span class="n">' + c + "</span></button>";
+    }).join("");
+    var srcs = {};
+    state.words.filter(inSkill).forEach(function (w) { var s = w.source || "Other"; srcs[s] = (srcs[s] || 0) + 1; });
+    var keys = Object.keys(srcs);
+    if (state.source !== "all" && !srcs[state.source]) state.source = "all";
+    $("sources").innerHTML = state.skill !== "all" && keys.length > 1 ? ['<button class="chip" data-src="all" aria-pressed="' + (state.source === "all") + '">All sources</button>'].concat(keys.map(function (k) {
+      return '<button class="chip" data-src="' + esc(k) + '" aria-pressed="' + (state.source === k) + '">' + esc(k) + " · " + srcs[k] + "</button>";
+    })).join("") : "";
+    var p = pool(), wp = weakPool();
+    $("poolinfo").textContent = p.length + (p.length === 1 ? " word" : " words") + " in this set";
+    var html = "";
+    if (wp.length) html += '<button class="mode weak" data-mode="weak"><b>Weak words · ' + wp.length + "</b><span>The ones you got wrong. Mixed questions</span></button>";
+    html += MODES.filter(function (m) { return !m.speech || canSpeak; }).map(function (m) {
+      return '<button class="mode" data-mode="' + m.id + '"' + (p.length ? "" : " disabled") + "><b>" + esc(m.name) + "</b><span>" + esc(m.desc) + "</span></button>";
+    }).join("");
+    $("modes").innerHTML = html;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-len]"), function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-len") === state.len)); });
+    renderList();
+  }
+
+  function entryHTML(w, opts) {
+    opts = opts || {};
+    var h = '<div class="entry">';
+    if (!opts.noHead) h += '<div class="eh"><b>' + esc(w.word) + "</b>" + (w.ipa ? '<span class="ipa">' + esc(w.ipa) + "</span>" : "") + sayBtn(w.word) + "</div>" + (w.pos ? '<p class="mute" style="margin-top:0">' + esc(w.pos) + "</p>" : "");
+    h += "<p>" + esc(w.meaning) + "</p>";
+    if (w.example) h += '<p class="ex">“' + esc(w.example) + "”</p>";
+    if (w.context) h += '<p><span class="lab">From the text</span>' + esc(w.context) + "</p>";
+    if (w.forms) h += '<p><span class="lab">Forms</span>' + esc(w.forms) + "</p>";
+    if (w.tip) h += '<p class="tip"><span class="lab">Tip</span>' + esc(w.tip) + "</p>";
+    if (w.translation) h += '<p><span class="lab">RU · UZ</span>' + esc(w.translation) + "</p>";
+    h += '<p class="tag"><span class="dot" style="--c:' + COLOR[w.skill] + '"></span>' + esc(w.skill.charAt(0).toUpperCase() + w.skill.slice(1)) + (w.source ? " · " + esc(w.source) : "") + "</p>";
+    return h + "</div>";
+  }
+
+  function renderList() {
+    var q = norm(state.q), p = pool().slice().sort(function (a, b) { return a.word.localeCompare(b.word); });
+    if (q) p = p.filter(function (w) { return norm([w.word, w.meaning, w.example, w.forms, w.context].join(" ")).indexOf(q) > -1; });
+    $("listinfo").textContent = p.length + " shown";
+    $("list").innerHTML = p.length ? p.map(function (w) {
+      return '<details class="item"><summary><span class="dot" style="--c:' + COLOR[w.skill] + '"></span><b>' + esc(w.word) + '</b><span class="pos">' + esc(w.pos || "") + '</span><span class="m">' + esc(w.meaning) + "</span></summary>" + entryHTML(w, { noHead: false }) + "</details>";
+    }).join("") : '<p class="empty">' + (state.words.length ? "No words match." : "No words yet. Add some from your vocab chats.") + "</p>";
+  }
+
+  document.addEventListener("click", function (e) {
+    var t;
+    if ((t = e.target.closest("[data-skill]"))) { state.skill = t.getAttribute("data-skill"); state.source = "all"; savePref(); renderHome(); }
+    else if ((t = e.target.closest("[data-src]"))) { state.source = t.getAttribute("data-src"); renderHome(); }
+    else if ((t = e.target.closest("[data-len]"))) { state.len = +t.getAttribute("data-len"); savePref(); renderHome(); }
+    else if ((t = e.target.closest("[data-mode]")) && !t.disabled) { begin(t.getAttribute("data-mode")); }
+  });
+  $("search").addEventListener("input", function () { state.q = this.value; renderList(); });
+
+  /* ---------- quiz ---------- */
+  var run = null;
+  var TYPES = ["m2w", "w2m", "gap"];
+  function take(list) { return state.len ? list.slice(0, state.len) : list; }
+
+  function begin(mode) {
+    if (mode === "cards") return beginCards(take(shuffle(pool())));
+    var src = mode === "weak" ? weakPool() : shuffle(pool());
+    if (mode === "weak") src = shuffle(src.slice(0, state.len || src.length));
+    var items = take(src).map(function (w) {
+      var t = mode === "mixed" || mode === "weak" ? TYPES[Math.floor(Math.random() * TYPES.length)] : mode;
+      if (t === "gap" && !w.gap_sentence) t = "m2w";
+      return { w: w, t: t };
+    });
+    if (!items.length) return;
+    run = { mode: mode, items: items, i: 0, right: 0, wrong: [], answered: false };
+    show("quiz"); ask();
+  }
+
+  function distractors(w, field, n) {
+    var same = state.words.filter(function (x) { return x.id !== w.id && norm(x[field]) !== norm(w[field]) && norm(x.word) !== norm(w.word); });
+    var near = same.filter(function (x) { return x.skill === w.skill; });
+    var src = near.length >= n ? near : same, seen = {}, out = [];
+    shuffle(src).forEach(function (x) { var k = norm(x[field]); if (out.length < n && !seen[k]) { seen[k] = 1; out.push(x); } });
+    return out;
+  }
+
+  var KIND = { m2w: "Meaning → word", w2m: "Word → meaning", gap: "Fill the gap", spell: "Listen & spell" };
+
+  function ask() {
+    var it = run.items[run.i], w = it.w, h = "";
+    run.answered = false;
+    $("qbar").style.width = (run.i / run.items.length * 100) + "%";
+    $("qcnt").textContent = (run.i + 1) + " / " + run.items.length;
+    h += '<p class="qkind"><span class="dot" style="--c:' + COLOR[w.skill] + '"></span>' + KIND[it.t] + (w.source ? " · " + esc(w.source) : "") + "</p>";
+    if (it.t === "m2w" || it.t === "w2m") {
+      var field = it.t === "m2w" ? "word" : "meaning";
+      var opts = shuffle([w].concat(distractors(w, field, 3)));
+      it.opts = opts;
+      h += it.t === "m2w" ? '<p class="prompt">' + esc(w.meaning) + (w.pos ? ' <span class="mute">(' + esc(w.pos) + ")</span>" : "") + "</p>"
+        : '<p class="prompt word">' + esc(w.word) + '</p><p class="mute" style="margin:-8px 0 18px">' + esc(w.ipa || "") + " " + sayBtn(w.word) + "</p>";
+      h += '<div class="opts">' + opts.map(function (o, k) { return '<button class="opt" data-k="' + (k + 1) + '" data-pick="' + k + '">' + esc(o[field]) + "</button>"; }).join("") + "</div>";
+    } else if (it.t === "gap") {
+      var parts = String(w.gap_sentence).split("_____");
+      h += '<p class="prompt">' + esc(parts[0]) + '<span class="gap">&nbsp;</span>' + esc(parts.slice(1).join("_____")) + "</p>";
+      h += '<p class="mute" style="margin:-6px 0 14px">' + esc(w.meaning) + "</p>";
+      h += typeinHTML(w.gap_answer);
+    } else if (it.t === "spell") {
+      h += '<button class="bigplay" id="play" aria-label="Play the word again">' + SPK + "</button>";
+      h += '<p class="mute" style="margin:-6px 0 14px">' + esc(w.meaning) + "</p>";
+      h += typeinHTML(w.word);
+    }
+    h += '<div id="fb"></div>';
+    $("qbody").innerHTML = h;
+    if (it.t === "spell") { say(w.word); $("play").onclick = function () { say(w.word); }; }
+    var inp = $("ans");
+    if (inp) { setTimeout(function () { inp.focus(); }, 30); }
+  }
+
+  function typeinHTML(answer) {
+    var pattern = String(answer).replace(/[^\s-]/g, "_").replace(/\s/g, "   ");
+    return '<form class="typein" id="tform" autocomplete="off"><input id="ans" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer" enterkeyhint="done"><button class="btn" type="submit">Check</button></form>' +
+      '<div class="hint"><button class="chip" type="button" id="hintbtn">Hint</button><span class="hintline" id="hintline" hidden>' + esc(pattern) + "</span></div>";
+  }
+
+  function mark(ok, w) {
+    if (ok) { run.right++; if (weak[w.id] > 0) weak[w.id]--; if (!weak[w.id]) delete weak[w.id]; }
+    else { run.wrong.push(w); weak[w.id] = (weak[w.id] || 0) + 1; }
+    store(WEAK_KEY, weak);
+  }
+
+  function feedback(ok, w, note) {
+    run.answered = true;
+    var last = run.i === run.items.length - 1;
+    $("fb").innerHTML = '<div class="fb ' + (ok ? "good" : "bad") + '"><p class="verdict">' + (ok ? "Right" : "Not quite") + "</p>" + (note ? "<p>" + note + "</p>" : "") + entryHTML(w) + "</div>" +
+      '<button class="btn next" id="next">' + (last ? "See results" : "Next") + "</button>";
+    $("next").onclick = next;
+    setTimeout(function () { var n = $("next"), f = $("fb"); if (n) n.focus({ preventScroll: true }); if (f) f.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 30);
+  }
+
+  function next() {
+    if (!run) return;
+    run.i++;
+    if (run.i >= run.items.length) return finish();
+    ask(); window.scrollTo(0, 0);
+  }
+
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-pick]");
+    if (t && run && !run.answered) {
+      var it = run.items[run.i], k = +t.getAttribute("data-pick"), ok = it.opts[k].id === it.w.id;
+      Array.prototype.forEach.call(document.querySelectorAll(".opt"), function (b, j) { b.disabled = true; if (it.opts[j].id === it.w.id) b.classList.add("ok"); else if (j === k) b.classList.add("no"); });
+      mark(ok, it.w); feedback(ok, it.w);
+    }
+    if (e.target.id === "hintbtn") {
+      var hl = $("hintline"), it2 = run && run.items[run.i];
+      if (hl.hidden) { hl.hidden = false; e.target.textContent = "First letter"; }
+      else if (it2) { var a = it2.t === "spell" ? it2.w.word : it2.w.gap_answer; $("ans").value = a.charAt(0); $("ans").focus(); e.target.disabled = true; }
+    }
+  });
+  document.addEventListener("submit", function (e) {
+    if (e.target.id !== "tform") return;
+    e.preventDefault();
+    if (!run || run.answered) return;
+    var it = run.items[run.i], w = it.w, v = $("ans").value;
+    if (!v.trim()) return;
+    var target = it.t === "spell" ? w.word : w.gap_answer, ok = norm(v) === norm(target), note = "";
+    if (!ok) {
+      note = "Answer: <b>" + esc(target) + "</b>";
+      if (it.t === "gap" && norm(v) === norm(w.word) && norm(w.word) !== norm(target)) note = "Right word, wrong form. The sentence needs <b>" + esc(target) + "</b>.";
+    } else if (v.trim() !== target && /[-\s]/.test(target) && v.replace(/[-\s]/g, "") === target.replace(/[-\s]/g, "")) note = "Note the spelling: <b>" + esc(target) + "</b>";
+    $("ans").classList.add(ok ? "ok" : "no"); $("ans").readOnly = true;
+    e.target.querySelector("button").disabled = true;
+    mark(ok, w); feedback(ok, w, note);
+  });
+  document.addEventListener("keydown", function (e) {
+    if ($("quiz").hidden || !run) return;
+    if (!run.answered && /^[1-4]$/.test(e.key) && document.activeElement.id !== "ans") { var b = document.querySelector('[data-pick="' + (+e.key - 1) + '"]'); if (b) b.click(); }
+    else if (run.answered && e.key === "Enter" && document.activeElement.id !== "next") { e.preventDefault(); next(); }
+  });
+  $("qclose").onclick = function () { run = null; renderHome(); show("home"); };
+
+  function finish() {
+    var total = run.items.length, wr = run.wrong, h = "";
+    h += '<p class="score">' + run.right + " / " + total + "</p>";
+    h += '<p class="mute">' + (wr.length ? wr.length + " to review. They're now in Weak words." : "Clean run. Nothing to review.") + "</p>";
+    if (wr.length) h += '<div class="missed list">' + wr.map(function (w) { return '<details class="item"><summary><span class="dot" style="--c:' + COLOR[w.skill] + '"></span><b>' + esc(w.word) + '</b><span class="pos">' + esc(w.pos || "") + '</span><span class="m">' + esc(w.meaning) + "</span></summary>" + entryHTML(w) + "</details>"; }).join("") + "</div>";
+    h += '<div class="donebtns">' + (wr.length ? '<button class="btn red" id="retry">Retry these ' + wr.length + "</button>" : "") + '<button class="btn ghost" id="home2">Back to words</button></div>';
+    $("dbody").innerHTML = h; show("done");
+    var missed = wr.slice();
+    if ($("retry")) $("retry").onclick = function () {
+      run = { mode: "retry", items: shuffle(missed).map(function (w) { var t = TYPES[Math.floor(Math.random() * TYPES.length)]; if (t === "gap" && !w.gap_sentence) t = "m2w"; return { w: w, t: t }; }), i: 0, right: 0, wrong: [], answered: false };
+      show("quiz"); ask();
+    };
+    $("home2").onclick = function () { run = null; renderHome(); show("home"); };
+  }
+
+  /* ---------- flashcards ---------- */
+  var deck = null;
+  function beginCards(list) {
+    if (!list.length) return;
+    deck = { list: list, i: 0, flipped: false, got: 0, again: [] };
+    show("cards"); drawCard();
+  }
+  function drawCard() {
+    var w = deck.list[deck.i];
+    $("cbar").style.width = (deck.i / deck.list.length * 100) + "%";
+    $("ccnt").textContent = (deck.i + 1) + " / " + deck.list.length;
+    var h = '<div class="card" id="card" role="button" tabindex="0" aria-label="Flip card">';
+    h += deck.flipped ? entryHTML(w) : '<span class="front"><b>' + esc(w.word) + '</b><span class="ipa">' + esc(w.ipa || "") + '</span><span class="mute">Tap to flip</span></span>';
+    h += "</div>";
+    h += deck.flipped ? '<div class="cardbtns"><button class="btn ghost" id="again">Again</button><button class="btn" id="got">Got it</button></div>' : '<div class="cardbtns"><span></span><button class="btn ghost" id="flip">Show</button></div>';
+    $("cbody").innerHTML = h;
+    $("card").onclick = function (e) { if (e.target.closest("[data-say]")) return; deck.flipped = !deck.flipped; drawCard(); };
+    if ($("flip")) $("flip").onclick = function () { deck.flipped = true; drawCard(); };
+    if ($("again")) $("again").onclick = function () { mark2(false); };
+    if ($("got")) $("got").onclick = function () { mark2(true); };
+  }
+  function mark2(ok) {
+    var w = deck.list[deck.i];
+    if (ok) { deck.got++; if (weak[w.id] > 0) weak[w.id]--; if (!weak[w.id]) delete weak[w.id]; }
+    else { deck.again.push(w); weak[w.id] = (weak[w.id] || 0) + 1; }
+    store(WEAK_KEY, weak);
+    deck.i++; deck.flipped = false;
+    if (deck.i >= deck.list.length) {
+      run = { items: deck.list, right: deck.got, wrong: deck.again };
+      deck = null; return finish();
+    }
+    drawCard();
+  }
+  document.addEventListener("keydown", function (e) {
+    if ($("cards").hidden || !deck) return;
+    if (e.key === " " || e.key === "Enter") { if (document.activeElement && document.activeElement.tagName === "BUTTON") return; e.preventDefault(); deck.flipped = !deck.flipped; drawCard(); }
+    else if (deck.flipped && (e.key === "1" || e.key === "ArrowLeft")) mark2(false);
+    else if (deck.flipped && (e.key === "2" || e.key === "ArrowRight")) mark2(true);
+  });
+  $("cclose").onclick = function () { deck = null; renderHome(); show("home"); };
+
+  boot();
+})();
+</script>
+</body>
+</html>
