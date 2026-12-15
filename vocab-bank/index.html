@@ -71,8 +71,20 @@ section.block h2 small{font:400 15px "Atkinson Hyperlegible",system-ui,sans-seri
 .len{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
 .len .chip{min-width:52px}
 
+/* search */
+.findbar{position:sticky;top:0;z-index:6;background:var(--bg);padding:12px 0 8px;border-bottom:1px solid transparent}
+.findbar.stuck{border-bottom-color:var(--line)}
+.find{position:relative}
+.find svg{position:absolute;left:14px;top:50%;translate:0 -50%;width:20px;height:20px;color:var(--mute);pointer-events:none}
+.find input{width:100%;height:52px;padding:0 48px 0 44px;font-size:18px;border:1.5px solid var(--line);border-radius:999px;background:var(--soft);-webkit-appearance:none;appearance:none}
+.find input::-webkit-search-cancel-button{display:none}
+.find input:focus{border-color:var(--ink);background:var(--bg)}
+.find .clear{position:absolute;right:6px;top:50%;translate:0 -50%;width:40px;height:40px;border:0;border-radius:999px;background:none;display:grid;place-items:center;color:var(--mute)}
+.find .clear svg{position:static;translate:none;width:18px;height:18px}
+.rcount{color:var(--mute);margin:6px 0 10px;font-size:15px}
+mark{background:color-mix(in srgb,var(--red) 22%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+
 /* list */
-.search{width:100%;height:48px;padding:0 14px;border:1.5px solid var(--line);border-radius:8px;background:inherit;margin-bottom:10px}
 .list{border-top:1px solid var(--line)}
 .item{border-bottom:1px solid var(--line)}
 .item summary{list-style:none;cursor:pointer;padding:12px 2px;display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:baseline}
@@ -167,7 +179,17 @@ section.block h2 small{font:400 15px "Atkinson Hyperlegible",system-ui,sans-seri
     </div>
     <p id="total"></p>
   </div></header>
+  <div class="findbar" id="findbar"><div class="wrap"><div class="find" role="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="find" type="search" placeholder="Search a word" aria-label="Search all words" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+    <button class="clear" id="findclear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div></div></div>
   <div class="wrap">
+    <section class="block" id="results" hidden style="margin-top:8px">
+      <p class="rcount" id="rcount" role="status"></p>
+      <div class="list" id="rlist"></div>
+    </section>
+    <div id="browse">
     <div class="tabs" id="tabs" role="group" aria-label="Skill"></div>
     <div class="chips" id="sources" role="group" aria-label="Source"></div>
 
@@ -181,9 +203,9 @@ section.block h2 small{font:400 15px "Atkinson Hyperlegible",system-ui,sans-seri
 
     <section class="block">
       <h2>Words <small id="listinfo"></small></h2>
-      <input class="search" id="search" type="search" placeholder="Search words, meanings, examples" aria-label="Search words">
       <div class="list" id="list"></div>
     </section>
+    </div>
   </div>
 </main>
 
@@ -284,7 +306,7 @@ section.block h2 small{font:400 15px "Atkinson Hyperlegible",system-ui,sans-seri
   $("refresh").onclick = function () { boot(); };
 
   /* ---------- home ---------- */
-  function start(words) { state.words = (words || []).map(function (w) { w.id = String(w.id); return w; }); renderHome(); show("home"); }
+  function start(words) { state.words = (words || []).map(function (w) { w.id = String(w.id); return w; }); renderHome(); show("home"); runFind(); }
   function inSkill(w) { return state.skill === "all" || w.skill === state.skill; }
   function pool() { return state.words.filter(function (w) { return inSkill(w) && (state.source === "all" || (w.source || "Other") === state.source); }); }
   function weakPool() { return pool().filter(function (w) { return weak[w.id] > 0; }).sort(function (a, b) { return weak[b.id] - weak[a.id]; }); }
@@ -342,12 +364,11 @@ section.block h2 small{font:400 15px "Atkinson Hyperlegible",system-ui,sans-seri
   }
 
   function renderList() {
-    var q = norm(state.q), p = pool().slice().sort(function (a, b) { return a.word.localeCompare(b.word); });
-    if (q) p = p.filter(function (w) { return norm([w.word, w.meaning, w.example, w.forms, w.context].join(" ")).indexOf(q) > -1; });
+    var p = pool().slice().sort(function (a, b) { return a.word.localeCompare(b.word); });
     $("listinfo").textContent = p.length + " shown";
     $("list").innerHTML = p.length ? p.map(function (w) {
       return '<details class="item"><summary><span class="dot" style="--c:' + COLOR[w.skill] + '"></span><b>' + esc(w.word) + '</b><span class="pos">' + esc(w.pos || "") + '</span><span class="m">' + esc(w.meaning) + "</span></summary>" + entryHTML(w, { noHead: false }) + "</details>";
-    }).join("") : '<p class="empty">' + (state.words.length ? "No words match." : "No words yet. Add some from your vocab chats.") + "</p>";
+    }).join("") : '<p class="empty">' + (state.words.length ? "No words in this set." : "No words yet. Add some from your vocab chats.") + "</p>";
   }
 
   document.addEventListener("click", function (e) {
@@ -357,7 +378,52 @@ section.block h2 small{font:400 15px "Atkinson Hyperlegible",system-ui,sans-seri
     else if ((t = e.target.closest("[data-len]"))) { state.len = +t.getAttribute("data-len"); savePref(); renderHome(); }
     else if ((t = e.target.closest("[data-mode]")) && !t.disabled) { begin(t.getAttribute("data-mode")); }
   });
-  $("search").addEventListener("input", function () { state.q = this.value; renderList(); });
+  /* ---------- search (all sections) ---------- */
+  var SKILLNAME = { listening: "Listening", reading: "Reading", writing: "Writing", speaking: "Speaking" };
+  function rank(w, q) {
+    var nw = norm(w.word);
+    if (nw === q) return 0;
+    if (nw.indexOf(q) === 0) return 1;
+    if (nw.split(" ").some(function (t) { return t.indexOf(q) === 0; })) return 2;
+    if (nw.indexOf(q) > -1) return 3;
+    if (norm(w.forms).indexOf(q) > -1 || norm(w.gap_answer).indexOf(q) > -1) return 4;
+    if (norm(w.meaning).indexOf(q) > -1) return 5;
+    if (norm([w.example, w.context, w.tip, w.translation, w.source].join(" ")).indexOf(q) > -1) return 6;
+    return -1;
+  }
+  function hl(text, q) {
+    var t = String(text || ""), i = t.toLowerCase().indexOf(q);
+    if (!q || i < 0) return esc(t);
+    return esc(t.slice(0, i)) + "<mark>" + esc(t.slice(i, i + q.length)) + "</mark>" + esc(t.slice(i + q.length));
+  }
+  function runFind() {
+    var raw = $("find").value, q = norm(raw);
+    $("findclear").hidden = !raw;
+    $("results").hidden = !q; $("browse").hidden = !!q;
+    if (!q) return;
+    var hits = state.words.map(function (w) { return { w: w, r: rank(w, q) }; })
+      .filter(function (x) { return x.r > -1; })
+      .sort(function (a, b) { return a.r - b.r || a.w.word.localeCompare(b.w.word); });
+    var lq = raw.trim().toLowerCase();
+    $("rcount").textContent = hits.length ? hits.length + (hits.length === 1 ? " match in all sections" : " matches in all sections") : "";
+    $("rlist").innerHTML = hits.length ? hits.map(function (x, k) {
+      var w = x.w, open = k === 0 && (x.r === 0 || hits.length === 1 || (x.r <= 2 && hits[1].r > 2));
+      return '<details class="item"' + (open ? " open" : "") + '><summary><span class="dot" style="--c:' + COLOR[w.skill] + '"></span><b>' + hl(w.word, lq) + '</b><span class="pos">' + esc(SKILLNAME[w.skill] || w.skill) + '</span><span class="m">' + hl(w.meaning, lq) + "</span></summary>" + entryHTML(w) + "</details>";
+    }).join("") : '<p class="empty">"' + esc(raw.trim()) + '" isn\'t in your bank yet.</p>';
+  }
+  $("find").addEventListener("input", runFind);
+  $("find").addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { this.value = ""; runFind(); this.blur(); }
+    if (e.key === "Enter") { e.preventDefault(); this.blur(); }
+  });
+  $("findclear").onclick = function () { $("find").value = ""; runFind(); $("find").focus(); };
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "/" && !$("home").hidden && document.activeElement !== $("find") && !/INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || "")) { e.preventDefault(); $("find").focus(); }
+  });
+  if ("IntersectionObserver" in window) {
+    var sentinel = document.querySelector(".top");
+    new IntersectionObserver(function (en) { $("findbar").classList.toggle("stuck", !en[0].isIntersecting); }).observe(sentinel);
+  }
 
   /* ---------- quiz ---------- */
   var run = null;
