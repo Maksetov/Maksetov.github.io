@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Focus 1 - Task 1 band 9 rewrite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clear homework sheet for IELTS learners
+   IDEA: a marked worksheet: typed answers, the teacher's red-pen ticks, crosses and margin notes
+   PICTURE: the tasks themselves, starting with task 1 under the title
+   COLOUR and TYPE: white paper, ink #14171c, red pen #d7263d; Archivo titles, Atkinson Hyperlegible body, Caveat pen marks
+   LAYOUT: dark title band, sticky score line, one 760px column, stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#14171c,#eceef1);--mute:light-dark(#5b636e,#9ba4af);--line:light-dark(#d6dae0,#2e333b);--soft:light-dark(#f3f5f7,#1a1e24);--red:light-dark(#d7263d,#ff5d70);--band:light-dark(#14171c,#08090b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+.pen{font-family:Caveat,cursive;color:var(--red);font-weight:700}
+.mute{color:var(--mute)}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:700;white-space:nowrap}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+.link{background:none;border:0;padding:0;min-height:44px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script src="/gate.js"></script>
+
+<header class="top">
+<style>.top{background:var(--band);color:#f4f5f7;padding:clamp(26px,5vw,52px) 0 clamp(22px,4vw,36px)}.top h1{font-size:clamp(30px,5.6vw,46px);font-weight:800}.top p{margin:10px 0 0;color:#b6bdc6;font-size:16px}.brand{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;margin:0 0 clamp(18px,3vw,26px)}.brand a{color:inherit;text-decoration:none}.wm{font:800 15px/1 Archivo,sans-serif;letter-spacing:.09em;text-transform:uppercase}.wm b{color:#ff5d70;font-weight:800}.brand .site{color:#b6bdc6;font-size:14px;border-bottom:1px solid #4a515b;padding-bottom:1px}.brand a:hover .site,.brand .site:hover{color:#f4f5f7;border-color:#f4f5f7}</style>
+<div class="wrap">
+<div class="brand"><a class="wm" href="https://www.multilevelmks.uz" target="_blank" rel="noopener">Multi Level <b>MKS</b></a><a class="site" href="https://www.multilevelmks.uz" target="_blank" rel="noopener">www.multilevelmks.uz ↗</a></div>
+<h1>Focus 1 - Task 1 band 9 rewrite</h1>
+<p>One line graph, one report: from band 5.5 to band 9 · 8 exercises · about 60 minutes</p>
+</div>
+</header>
+
+<div class="bar">
+<style>.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;font-size:15px}.bar b{font-family:Archivo,sans-serif;font-size:18px}.meter{flex:1;max-width:240px;height:6px;background:var(--soft);border-radius:3px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}</style>
+<div class="wrap"><span>Score <b id="sc">0</b> / <span id="tot"></span></span><span class="meter" aria-hidden="true"><i id="mt"></i></span><a href="#results" style="color:inherit">Results</a></div>
+</div>
+
+<main class="wrap">
+<section class="rules">
+<style>
+.rules{padding:22px 0 0}
+details{border:1.5px solid var(--line);border-radius:10px;padding:0 16px}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700}
+.rl{margin:0 0 14px;padding-left:1.2em}.rl li{margin-bottom:6px}
+.f{font-family:Archivo,sans-serif;font-weight:700}
+</style>
+<style>
+.pn{display:none}@media (max-width:520px){.pw{display:none}.pn{display:block}}
+.prompt{margin:0 0 10px;padding:12px 14px;border-left:3px solid var(--ink);background:var(--soft);border-radius:0 8px 8px 0}
+.old p{margin:0 0 10px;font-style:italic}.old .bands{font-style:normal;font-weight:700}
+.rules details{margin-top:10px}
+.dt{max-width:440px}.dt th,.dt td{padding:5px 3px;text-align:center}.dt th:first-child,.dt td:first-child{text-align:left;white-space:normal;padding-right:6px}
+.dt input{width:58px;height:44px;text-align:center;font-size:17px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
+.dt input.bad{border-color:var(--red);background:light-dark(#fdecee,#3a1a1f)}.dt input.good{border-color:var(--ink);background:var(--soft)}
+table.ex{max-width:440px}
+.model{margin:10px 0 0;padding:12px 14px;border:1.5px dashed var(--line);border-radius:10px}
+.model p{margin:0 0 8px}.model .pen{font-size:22px}
+.wrt textarea{min-height:150px}
+.flag{margin-bottom:12px}
+.gbtn{position:fixed;right:max(16px,calc(50vw - 380px));bottom:18px;z-index:20;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+dialog#gd{width:min(620px,94vw);max-height:92vh;padding:14px 16px 18px;border:0;border-radius:12px;background:var(--bg);color:var(--ink)}
+dialog#gd::backdrop{background:rgba(10,12,15,.55)}
+dialog#gd .top2{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+</style><p class="prompt">The line graph shows the percentage of households in one country that used four types of heating between 1990 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.</p><div class="pw"><svg viewBox="0 0 560 430" role="img" aria-label="Line graph: percentage of households using gas, coal, electricity and heat pumps for heating in 1990, 2000, 2010 and 2020" style="width:100%;max-width:560px;display:block;margin:4px 0 8px;font-family:inherit"><rect x="0.5" y="0.5" width="559" height="429" rx="10" fill="#ffffff" stroke="#e3e6ea"/><text x="20" y="32" font-size="17" font-weight="700" fill="#14171c">Household heating in one country, 1990–2020</text><line x1="20" y1="56" x2="46" y2="56" stroke="#2b6cb0" stroke-width="3" stroke-dasharray=""/><text x="52" y="61" font-size="15" fill="#14171c">Gas</text><line x1="98.6" y1="56" x2="124.6" y2="56" stroke="#14171c" stroke-width="3" stroke-dasharray="7 4"/><text x="130.6" y="61" font-size="15" fill="#14171c">Coal</text><line x1="185.4" y1="56" x2="211.4" y2="56" stroke="#8a6d1f" stroke-width="3" stroke-dasharray="2 4"/><text x="217.4" y="61" font-size="15" fill="#14171c">Electricity</text><line x1="329.6" y1="56" x2="355.6" y2="56" stroke="#1a9e6e" stroke-width="3" stroke-dasharray="10 3 2 3"/><text x="361.6" y="61" font-size="15" fill="#14171c">Heat pumps</text><line x1="60" y1="380.0" x2="450" y2="380.0" stroke="#e1e5ea"/><text x="52" y="384.0" font-size="13" fill="#5b636e" text-anchor="end">0%</text><line x1="60" y1="359.3" x2="450" y2="359.3" stroke="#f1f3f5"/><line x1="60" y1="338.6" x2="450" y2="338.6" stroke="#e1e5ea"/><text x="52" y="342.6" font-size="13" fill="#5b636e" text-anchor="end">10%</text><line x1="60" y1="317.9" x2="450" y2="317.9" stroke="#f1f3f5"/><line x1="60" y1="297.1" x2="450" y2="297.1" stroke="#e1e5ea"/><text x="52" y="301.1" font-size="13" fill="#5b636e" text-anchor="end">20%</text><line x1="60" y1="276.4" x2="450" y2="276.4" stroke="#f1f3f5"/><line x1="60" y1="255.7" x2="450" y2="255.7" stroke="#e1e5ea"/><text x="52" y="259.7" font-size="13" fill="#5b636e" text-anchor="end">30%</text><line x1="60" y1="235.0" x2="450" y2="235.0" stroke="#f1f3f5"/><line x1="60" y1="214.3" x2="450" y2="214.3" stroke="#e1e5ea"/><text x="52" y="218.3" font-size="13" fill="#5b636e" text-anchor="end">40%</text><line x1="60" y1="193.6" x2="450" y2="193.6" stroke="#f1f3f5"/><line x1="60" y1="172.9" x2="450" y2="172.9" stroke="#e1e5ea"/><text x="52" y="176.9" font-size="13" fill="#5b636e" text-anchor="end">50%</text><line x1="60" y1="152.1" x2="450" y2="152.1" stroke="#f1f3f5"/><line x1="60" y1="131.4" x2="450" y2="131.4" stroke="#e1e5ea"/><text x="52" y="135.4" font-size="13" fill="#5b636e" text-anchor="end">60%</text><line x1="60" y1="110.7" x2="450" y2="110.7" stroke="#f1f3f5"/><line x1="60" y1="90.0" x2="450" y2="90.0" stroke="#e1e5ea"/><text x="52" y="94.0" font-size="13" fill="#5b636e" text-anchor="end">70%</text><text x="60.0" y="402" font-size="14" fill="#5b636e" text-anchor="middle">1990</text><text x="190.0" y="402" font-size="14" fill="#5b636e" text-anchor="middle">2000</text><text x="320.0" y="402" font-size="14" fill="#5b636e" text-anchor="middle">2010</text><text x="450.0" y="402" font-size="14" fill="#5b636e" text-anchor="middle">2020</text><text x="18" y="235" font-size="13" fill="#5b636e" transform="rotate(-90 18 235)" text-anchor="middle">% of households</text><polyline points="60.0,222.6 190.0,164.6 320.0,131.4 450.0,185.3" fill="none" stroke="#2b6cb0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round"/><circle cx="60.0" cy="222.6" r="4" fill="#2b6cb0"/><circle cx="190.0" cy="164.6" r="4" fill="#2b6cb0"/><circle cx="320.0" cy="131.4" r="4" fill="#2b6cb0"/><circle cx="450.0" cy="185.3" r="4" fill="#2b6cb0"/><text x="459" y="190.3" font-size="14" font-weight="700" fill="#2b6cb0">Gas</text><polyline points="60.0,193.6 190.0,264.0 320.0,330.3 450.0,363.4" fill="none" stroke="#14171c" stroke-width="3" stroke-dasharray="7 4" stroke-linejoin="round"/><circle cx="60.0" cy="193.6" r="4" fill="#14171c"/><circle cx="190.0" cy="264.0" r="4" fill="#14171c"/><circle cx="320.0" cy="330.3" r="4" fill="#14171c"/><circle cx="450.0" cy="363.4" r="4" fill="#14171c"/><text x="459" y="368.4" font-size="14" font-weight="700" fill="#14171c">Coal</text><polyline points="60.0,317.9 190.0,309.6 320.0,297.1 450.0,280.6" fill="none" stroke="#8a6d1f" stroke-width="3" stroke-dasharray="2 4" stroke-linejoin="round"/><circle cx="60.0" cy="317.9" r="4" fill="#8a6d1f"/><circle cx="190.0" cy="309.6" r="4" fill="#8a6d1f"/><circle cx="320.0" cy="297.1" r="4" fill="#8a6d1f"/><circle cx="450.0" cy="280.6" r="4" fill="#8a6d1f"/><text x="459" y="294.6" font-size="14" font-weight="700" fill="#8a6d1f">Electricity</text><polyline points="60.0,371.7 190.0,367.6 320.0,346.9 450.0,276.4" fill="none" stroke="#1a9e6e" stroke-width="3" stroke-dasharray="10 3 2 3" stroke-linejoin="round"/><circle cx="60.0" cy="371.7" r="4" fill="#1a9e6e"/><circle cx="190.0" cy="367.6" r="4" fill="#1a9e6e"/><circle cx="320.0" cy="346.9" r="4" fill="#1a9e6e"/><circle cx="450.0" cy="276.4" r="4" fill="#1a9e6e"/><text x="459" y="272.4" font-size="14" font-weight="700" fill="#1a9e6e">Heat pumps</text></svg></div><div class="pn"><svg viewBox="0 0 360 430" role="img" aria-label="Line graph: percentage of households using gas, coal, electricity and heat pumps for heating in 1990, 2000, 2010 and 2020" style="width:100%;max-width:360px;display:block;margin:4px 0 8px;font-family:inherit"><rect x="0.5" y="0.5" width="359" height="429" rx="10" fill="#ffffff" stroke="#e3e6ea"/><text x="18" y="30" font-size="17" font-weight="700" fill="#14171c">Household heating in one</text><text x="18" y="51" font-size="17" font-weight="700" fill="#14171c">country, 1990–2020</text><line x1="18" y1="73" x2="44" y2="73" stroke="#2b6cb0" stroke-width="3" stroke-dasharray=""/><text x="50" y="78" font-size="15" fill="#14171c">Gas</text><line x1="100" y1="73" x2="126" y2="73" stroke="#14171c" stroke-width="3" stroke-dasharray="7 4"/><text x="132" y="78" font-size="15" fill="#14171c">Coal</text><line x1="18" y1="95" x2="44" y2="95" stroke="#8a6d1f" stroke-width="3" stroke-dasharray="2 4"/><text x="50" y="100" font-size="15" fill="#14171c">Electricity</text><line x1="150" y1="95" x2="176" y2="95" stroke="#1a9e6e" stroke-width="3" stroke-dasharray="10 3 2 3"/><text x="182" y="100" font-size="15" fill="#14171c">Heat pumps</text><line x1="46" y1="380.0" x2="262" y2="380.0" stroke="#e1e5ea"/><text x="38" y="384.0" font-size="12" fill="#5b636e" text-anchor="end">0%</text><line x1="46" y1="361.3" x2="262" y2="361.3" stroke="#f1f3f5"/><line x1="46" y1="342.6" x2="262" y2="342.6" stroke="#e1e5ea"/><text x="38" y="346.6" font-size="12" fill="#5b636e" text-anchor="end">10%</text><line x1="46" y1="323.9" x2="262" y2="323.9" stroke="#f1f3f5"/><line x1="46" y1="305.1" x2="262" y2="305.1" stroke="#e1e5ea"/><text x="38" y="309.1" font-size="12" fill="#5b636e" text-anchor="end">20%</text><line x1="46" y1="286.4" x2="262" y2="286.4" stroke="#f1f3f5"/><line x1="46" y1="267.7" x2="262" y2="267.7" stroke="#e1e5ea"/><text x="38" y="271.7" font-size="12" fill="#5b636e" text-anchor="end">30%</text><line x1="46" y1="249.0" x2="262" y2="249.0" stroke="#f1f3f5"/><line x1="46" y1="230.3" x2="262" y2="230.3" stroke="#e1e5ea"/><text x="38" y="234.3" font-size="12" fill="#5b636e" text-anchor="end">40%</text><line x1="46" y1="211.6" x2="262" y2="211.6" stroke="#f1f3f5"/><line x1="46" y1="192.9" x2="262" y2="192.9" stroke="#e1e5ea"/><text x="38" y="196.9" font-size="12" fill="#5b636e" text-anchor="end">50%</text><line x1="46" y1="174.1" x2="262" y2="174.1" stroke="#f1f3f5"/><line x1="46" y1="155.4" x2="262" y2="155.4" stroke="#e1e5ea"/><text x="38" y="159.4" font-size="12" fill="#5b636e" text-anchor="end">60%</text><line x1="46" y1="136.7" x2="262" y2="136.7" stroke="#f1f3f5"/><line x1="46" y1="118.0" x2="262" y2="118.0" stroke="#e1e5ea"/><text x="38" y="122.0" font-size="12" fill="#5b636e" text-anchor="end">70%</text><text x="46.0" y="402" font-size="13" fill="#5b636e" text-anchor="middle">1990</text><text x="118.0" y="402" font-size="13" fill="#5b636e" text-anchor="middle">2000</text><text x="190.0" y="402" font-size="13" fill="#5b636e" text-anchor="middle">2010</text><text x="262.0" y="402" font-size="13" fill="#5b636e" text-anchor="middle">2020</text><polyline points="46.0,237.8 118.0,185.4 190.0,155.4 262.0,204.1" fill="none" stroke="#2b6cb0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round"/><circle cx="46.0" cy="237.8" r="4" fill="#2b6cb0"/><circle cx="118.0" cy="185.4" r="4" fill="#2b6cb0"/><circle cx="190.0" cy="155.4" r="4" fill="#2b6cb0"/><circle cx="262.0" cy="204.1" r="4" fill="#2b6cb0"/><text x="271" y="209.1" font-size="13" font-weight="700" fill="#2b6cb0">Gas</text><polyline points="46.0,211.6 118.0,275.2 190.0,335.1 262.0,365.0" fill="none" stroke="#14171c" stroke-width="3" stroke-dasharray="7 4" stroke-linejoin="round"/><circle cx="46.0" cy="211.6" r="4" fill="#14171c"/><circle cx="118.0" cy="275.2" r="4" fill="#14171c"/><circle cx="190.0" cy="335.1" r="4" fill="#14171c"/><circle cx="262.0" cy="365.0" r="4" fill="#14171c"/><text x="271" y="370.0" font-size="13" font-weight="700" fill="#14171c">Coal</text><polyline points="46.0,323.9 118.0,316.4 190.0,305.1 262.0,290.2" fill="none" stroke="#8a6d1f" stroke-width="3" stroke-dasharray="2 4" stroke-linejoin="round"/><circle cx="46.0" cy="323.9" r="4" fill="#8a6d1f"/><circle cx="118.0" cy="316.4" r="4" fill="#8a6d1f"/><circle cx="190.0" cy="305.1" r="4" fill="#8a6d1f"/><circle cx="262.0" cy="290.2" r="4" fill="#8a6d1f"/><text x="271" y="304.2" font-size="13" font-weight="700" fill="#8a6d1f">Electricity</text><polyline points="46.0,372.5 118.0,368.8 190.0,350.1 262.0,286.4" fill="none" stroke="#1a9e6e" stroke-width="3" stroke-dasharray="10 3 2 3" stroke-linejoin="round"/><circle cx="46.0" cy="372.5" r="4" fill="#1a9e6e"/><circle cx="118.0" cy="368.8" r="4" fill="#1a9e6e"/><circle cx="190.0" cy="350.1" r="4" fill="#1a9e6e"/><circle cx="262.0" cy="286.4" r="4" fill="#1a9e6e"/><text x="271" y="282.4" font-size="13" font-weight="700" fill="#1a9e6e">Heat pumps</text></svg></div><details open><summary>The 5.5 report (read it first)</summary><div class="old"><p>The line graph compares four different ways of heating households in one country between 1990 and 2020.</p><p>Overall, while the proportion of household heat by gas, heat pumps and electricity saw incrases, albeit at different rates, the downward trend was observed in coal heating. Moreover, the figure for gas remained the highest, despite a slight decline toward the end of the period.</p><p>In 1990, Starting at about 45%, the proportion of households which used coal heating started declining noticeably. Gas heating, the second common type in households, was at around 38%. It became number one heating energy source overtaking the coal in 1991 with around 41% share. Electricity and heat pumps were used the least by people in this country and they had the share of around 15% and 2% respectively.</p><p>After reaching its peak in 2010 with 60%, Gas heating experienced a marked decline to around 58% in 2020. Heat pumps and electricity reached almost the same amount of proportions in the final year of the period, reaching just under 30%. Coal, on the other hand, remained as the last popular energy source, with about 3% of households.</p><p class="bands">Task Achievement 5 · Coherence and Cohesion 6 · Lexical Resource 5–6 · Grammar 6 → about 5.5</p></div></details><details><summary>Band 9 checklist (open if you get stuck)</summary><ul class="rl"><li><span class="f">1. Every figure checked.</span> Write your data table first (Exercise 1) and copy figures from it, not from memory. 47% is just under half; 24–25% is about a quarter; 4% is just 4%.</li><li><span class="f">2. Nothing invented.</span> Only the four marked years can be named. Lines that cross between two points cross in the early 1990s, or between 2000 and 2010.</li><li><span class="f">3. Remain only for things that stayed.</span> Coal and gas both changed rank, so they became, overtook, fell to or ended as. Gas only remained the most common after it took first place.</li><li><span class="f">4. Size words match the numbers.</span> A 13-point fall is considerable or marked, never slight. More than tripled must be true (8 × 3 = 24, and 25 is more).</li><li><span class="f">5. An overview a band 9 examiner wants.</span> No figures. Coal from first to last; the other three rising; gas leading for most of the period despite its fall; heat pumps&#x27; striking growth.</li><li><span class="f">6. Middle years in the bodies.</span> Each line needs at least one figure from 2000 or 2010. Group lines that tell one story: coal and gas swapped places; electricity and heat pumps rose from a low base.</li><li><span class="f">7. Clean forms.</span> The second most common, the least popular, households heated by gas, a downward trend, coal (no article), the same proportion.</li></ul></details><p class="mute" style="font-size:15px;margin:10px 0 0">Every exercise is checked by AI against band 9, not against a pass mark. After your first check, the model answer unlocks. The <b>Graph</b> button opens the graph at any time.</p></section>
+<div id="tasks">
+<style>
+.task{padding:34px 0 6px}
+.task h2{font-size:clamp(22px,3.6vw,28px);font-weight:800}
+.task>p{margin:6px 0 16px;color:var(--mute)}
+.it{padding:16px 0;border-top:1px solid var(--line)}
+.q{margin:0 0 8px}.q .n{font-family:Archivo,sans-serif;font-weight:700;margin-right:8px}
+.g{margin:0 0 10px;padding:8px 12px;background:var(--soft);border-radius:8px;font-style:italic}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row{align-items:flex-start}
+.row .ans{flex:1 1 220px;display:block;min-height:48px;height:48px;padding:11px 14px;font-size:17px;line-height:1.45;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);resize:none;overflow:hidden;min-width:0}
+@media (max-width:520px){.row .ans{flex-basis:100%}}
+.it.ok .ans{border-color:var(--ink);background:var(--soft)}
+.it.shown .ans{text-decoration:line-through;text-decoration-color:var(--red)}
+.fb{margin:8px 0 0;min-height:0}.fb:empty{display:none}
+.fb .pen{font-size:24px;margin-right:6px}
+.fb .mute{display:block;font-size:15px}
+.vis{margin:6px 0 14px}.vis table{margin:4px 0 4px}.vis details.fx{margin:6px 0 0;max-width:560px}.vis details.fx table{margin:0 0 12px}
+.vis .pn{display:none}@media (max-width:520px){.vis .pw{display:none}.vis .pn{display:block}}
+</style>
+<style>
+table{border-collapse:collapse;width:100%;max-width:520px;margin:4px 0 16px;font-size:16px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+@media (max-width:480px){th,td{padding:7px 5px;font-size:14.5px}}
+th:first-child,td:first-child{text-align:left}
+thead th{border-bottom:1.5px solid var(--ink);font-family:Archivo,sans-serif}
+textarea{width:100%;min-height:170px;padding:12px 14px;font-size:17px;line-height:1.5;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);resize:none;overflow:hidden}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.flags{margin:6px 0 0;padding-left:1.2em}.flags li{margin-bottom:6px}
+.models{margin:8px 0 0;padding-left:1.2em}.models li{margin-bottom:6px}
+.wc{font-size:14px;color:var(--mute);margin:6px 0 0}
+</style></div>
+<div id="exs"></div>
+<section class="task" id="results">
+<style>
+.score{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px}
+.big{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(56px,12vw,84px);line-height:1}
+.score .pen{font-size:34px;display:inline-block;transform:rotate(-5deg)}
+#nm{width:100%;max-width:340px;height:48px;padding:0 14px;font-size:17px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);margin-top:6px}
+</style>
+<h2>Results</h2>
+<div class="score" style="margin-top:14px"><span class="big" id="rs"></span><span class="pen" id="rm"></span></div>
+<p id="rmsg"></p>
+<label for="nm" style="display:block;font-weight:700;margin-top:10px">Your name <span class="mute" style="font-weight:400">(optional, added to your result)</span></label>
+<input id="nm" type="text" autocomplete="name" maxlength="40">
+<div class="acts"><button class="btn" id="copy" type="button">Copy my result</button><button class="btn ghost" id="reset" type="button">Start again</button></div>
+<p id="res" class="mute" style="font-size:15px;margin:0 0 40px"></p>
+</section>
+</main>
+<button class="btn gbtn" id="gbtn" type="button" aria-haspopup="dialog">Graph</button><dialog id="gd" aria-label="The graph"><div class="top2"><b>The graph</b><button class="btn ghost" id="gclose" type="button">Close</button></div><div class="pw"><svg viewBox="0 0 560 430" role="img" aria-label="Line graph: percentage of households using gas, coal, electricity and heat pumps for heating in 1990, 2000, 2010 and 2020" style="width:100%;max-width:560px;display:block;margin:4px 0 8px;font-family:inherit"><rect x="0.5" y="0.5" width="559" height="429" rx="10" fill="#ffffff" stroke="#e3e6ea"/><text x="20" y="32" font-size="17" font-weight="700" fill="#14171c">Household heating in one country, 1990–2020</text><line x1="20" y1="56" x2="46" y2="56" stroke="#2b6cb0" stroke-width="3" stroke-dasharray=""/><text x="52" y="61" font-size="15" fill="#14171c">Gas</text><line x1="98.6" y1="56" x2="124.6" y2="56" stroke="#14171c" stroke-width="3" stroke-dasharray="7 4"/><text x="130.6" y="61" font-size="15" fill="#14171c">Coal</text><line x1="185.4" y1="56" x2="211.4" y2="56" stroke="#8a6d1f" stroke-width="3" stroke-dasharray="2 4"/><text x="217.4" y="61" font-size="15" fill="#14171c">Electricity</text><line x1="329.6" y1="56" x2="355.6" y2="56" stroke="#1a9e6e" stroke-width="3" stroke-dasharray="10 3 2 3"/><text x="361.6" y="61" font-size="15" fill="#14171c">Heat pumps</text><line x1="60" y1="380.0" x2="450" y2="380.0" stroke="#e1e5ea"/><text x="52" y="384.0" font-size="13" fill="#5b636e" text-anchor="end">0%</text><line x1="60" y1="359.3" x2="450" y2="359.3" stroke="#f1f3f5"/><line x1="60" y1="338.6" x2="450" y2="338.6" stroke="#e1e5ea"/><text x="52" y="342.6" font-size="13" fill="#5b636e" text-anchor="end">10%</text><line x1="60" y1="317.9" x2="450" y2="317.9" stroke="#f1f3f5"/><line x1="60" y1="297.1" x2="450" y2="297.1" stroke="#e1e5ea"/><text x="52" y="301.1" font-size="13" fill="#5b636e" text-anchor="end">20%</text><line x1="60" y1="276.4" x2="450" y2="276.4" stroke="#f1f3f5"/><line x1="60" y1="255.7" x2="450" y2="255.7" stroke="#e1e5ea"/><text x="52" y="259.7" font-size="13" fill="#5b636e" text-anchor="end">30%</text><line x1="60" y1="235.0" x2="450" y2="235.0" stroke="#f1f3f5"/><line x1="60" y1="214.3" x2="450" y2="214.3" stroke="#e1e5ea"/><text x="52" y="218.3" font-size="13" fill="#5b636e" text-anchor="end">40%</text><line x1="60" y1="193.6" x2="450" y2="193.6" stroke="#f1f3f5"/><line x1="60" y1="172.9" x2="450" y2="172.9" stroke="#e1e5ea"/><text x="52" y="176.9" font-size="13" fill="#5b636e" text-anchor="end">50%</text><line x1="60" y1="152.1" x2="450" y2="152.1" stroke="#f1f3f5"/><line x1="60" y1="131.4" x2="450" y2="131.4" stroke="#e1e5ea"/><text x="52" y="135.4" font-size="13" fill="#5b636e" text-anchor="end">60%</text><line x1="60" y1="110.7" x2="450" y2="110.7" stroke="#f1f3f5"/><line x1="60" y1="90.0" x2="450" y2="90.0" stroke="#e1e5ea"/><text x="52" y="94.0" font-size="13" fill="#5b636e" text-anchor="end">70%</text><text x="60.0" y="402" font-size="14" fill="#5b636e" text-anchor="middle">1990</text><text x="190.0" y="402" font-size="14" fill="#5b636e" text-anchor="middle">2000</text><text x="320.0" y="402" font-size="14" fill="#5b636e" text-anchor="middle">2010</text><text x="450.0" y="402" font-size="14" fill="#5b636e" text-anchor="middle">2020</text><text x="18" y="235" font-size="13" fill="#5b636e" transform="rotate(-90 18 235)" text-anchor="middle">% of households</text><polyline points="60.0,222.6 190.0,164.6 320.0,131.4 450.0,185.3" fill="none" stroke="#2b6cb0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round"/><circle cx="60.0" cy="222.6" r="4" fill="#2b6cb0"/><circle cx="190.0" cy="164.6" r="4" fill="#2b6cb0"/><circle cx="320.0" cy="131.4" r="4" fill="#2b6cb0"/><circle cx="450.0" cy="185.3" r="4" fill="#2b6cb0"/><text x="459" y="190.3" font-size="14" font-weight="700" fill="#2b6cb0">Gas</text><polyline points="60.0,193.6 190.0,264.0 320.0,330.3 450.0,363.4" fill="none" stroke="#14171c" stroke-width="3" stroke-dasharray="7 4" stroke-linejoin="round"/><circle cx="60.0" cy="193.6" r="4" fill="#14171c"/><circle cx="190.0" cy="264.0" r="4" fill="#14171c"/><circle cx="320.0" cy="330.3" r="4" fill="#14171c"/><circle cx="450.0" cy="363.4" r="4" fill="#14171c"/><text x="459" y="368.4" font-size="14" font-weight="700" fill="#14171c">Coal</text><polyline points="60.0,317.9 190.0,309.6 320.0,297.1 450.0,280.6" fill="none" stroke="#8a6d1f" stroke-width="3" stroke-dasharray="2 4" stroke-linejoin="round"/><circle cx="60.0" cy="317.9" r="4" fill="#8a6d1f"/><circle cx="190.0" cy="309.6" r="4" fill="#8a6d1f"/><circle cx="320.0" cy="297.1" r="4" fill="#8a6d1f"/><circle cx="450.0" cy="280.6" r="4" fill="#8a6d1f"/><text x="459" y="294.6" font-size="14" font-weight="700" fill="#8a6d1f">Electricity</text><polyline points="60.0,371.7 190.0,367.6 320.0,346.9 450.0,276.4" fill="none" stroke="#1a9e6e" stroke-width="3" stroke-dasharray="10 3 2 3" stroke-linejoin="round"/><circle cx="60.0" cy="371.7" r="4" fill="#1a9e6e"/><circle cx="190.0" cy="367.6" r="4" fill="#1a9e6e"/><circle cx="320.0" cy="346.9" r="4" fill="#1a9e6e"/><circle cx="450.0" cy="276.4" r="4" fill="#1a9e6e"/><text x="459" y="272.4" font-size="14" font-weight="700" fill="#1a9e6e">Heat pumps</text></svg></div><div class="pn"><svg viewBox="0 0 360 430" role="img" aria-label="Line graph: percentage of households using gas, coal, electricity and heat pumps for heating in 1990, 2000, 2010 and 2020" style="width:100%;max-width:360px;display:block;margin:4px 0 8px;font-family:inherit"><rect x="0.5" y="0.5" width="359" height="429" rx="10" fill="#ffffff" stroke="#e3e6ea"/><text x="18" y="30" font-size="17" font-weight="700" fill="#14171c">Household heating in one</text><text x="18" y="51" font-size="17" font-weight="700" fill="#14171c">country, 1990–2020</text><line x1="18" y1="73" x2="44" y2="73" stroke="#2b6cb0" stroke-width="3" stroke-dasharray=""/><text x="50" y="78" font-size="15" fill="#14171c">Gas</text><line x1="100" y1="73" x2="126" y2="73" stroke="#14171c" stroke-width="3" stroke-dasharray="7 4"/><text x="132" y="78" font-size="15" fill="#14171c">Coal</text><line x1="18" y1="95" x2="44" y2="95" stroke="#8a6d1f" stroke-width="3" stroke-dasharray="2 4"/><text x="50" y="100" font-size="15" fill="#14171c">Electricity</text><line x1="150" y1="95" x2="176" y2="95" stroke="#1a9e6e" stroke-width="3" stroke-dasharray="10 3 2 3"/><text x="182" y="100" font-size="15" fill="#14171c">Heat pumps</text><line x1="46" y1="380.0" x2="262" y2="380.0" stroke="#e1e5ea"/><text x="38" y="384.0" font-size="12" fill="#5b636e" text-anchor="end">0%</text><line x1="46" y1="361.3" x2="262" y2="361.3" stroke="#f1f3f5"/><line x1="46" y1="342.6" x2="262" y2="342.6" stroke="#e1e5ea"/><text x="38" y="346.6" font-size="12" fill="#5b636e" text-anchor="end">10%</text><line x1="46" y1="323.9" x2="262" y2="323.9" stroke="#f1f3f5"/><line x1="46" y1="305.1" x2="262" y2="305.1" stroke="#e1e5ea"/><text x="38" y="309.1" font-size="12" fill="#5b636e" text-anchor="end">20%</text><line x1="46" y1="286.4" x2="262" y2="286.4" stroke="#f1f3f5"/><line x1="46" y1="267.7" x2="262" y2="267.7" stroke="#e1e5ea"/><text x="38" y="271.7" font-size="12" fill="#5b636e" text-anchor="end">30%</text><line x1="46" y1="249.0" x2="262" y2="249.0" stroke="#f1f3f5"/><line x1="46" y1="230.3" x2="262" y2="230.3" stroke="#e1e5ea"/><text x="38" y="234.3" font-size="12" fill="#5b636e" text-anchor="end">40%</text><line x1="46" y1="211.6" x2="262" y2="211.6" stroke="#f1f3f5"/><line x1="46" y1="192.9" x2="262" y2="192.9" stroke="#e1e5ea"/><text x="38" y="196.9" font-size="12" fill="#5b636e" text-anchor="end">50%</text><line x1="46" y1="174.1" x2="262" y2="174.1" stroke="#f1f3f5"/><line x1="46" y1="155.4" x2="262" y2="155.4" stroke="#e1e5ea"/><text x="38" y="159.4" font-size="12" fill="#5b636e" text-anchor="end">60%</text><line x1="46" y1="136.7" x2="262" y2="136.7" stroke="#f1f3f5"/><line x1="46" y1="118.0" x2="262" y2="118.0" stroke="#e1e5ea"/><text x="38" y="122.0" font-size="12" fill="#5b636e" text-anchor="end">70%</text><text x="46.0" y="402" font-size="13" fill="#5b636e" text-anchor="middle">1990</text><text x="118.0" y="402" font-size="13" fill="#5b636e" text-anchor="middle">2000</text><text x="190.0" y="402" font-size="13" fill="#5b636e" text-anchor="middle">2010</text><text x="262.0" y="402" font-size="13" fill="#5b636e" text-anchor="middle">2020</text><polyline points="46.0,237.8 118.0,185.4 190.0,155.4 262.0,204.1" fill="none" stroke="#2b6cb0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round"/><circle cx="46.0" cy="237.8" r="4" fill="#2b6cb0"/><circle cx="118.0" cy="185.4" r="4" fill="#2b6cb0"/><circle cx="190.0" cy="155.4" r="4" fill="#2b6cb0"/><circle cx="262.0" cy="204.1" r="4" fill="#2b6cb0"/><text x="271" y="209.1" font-size="13" font-weight="700" fill="#2b6cb0">Gas</text><polyline points="46.0,211.6 118.0,275.2 190.0,335.1 262.0,365.0" fill="none" stroke="#14171c" stroke-width="3" stroke-dasharray="7 4" stroke-linejoin="round"/><circle cx="46.0" cy="211.6" r="4" fill="#14171c"/><circle cx="118.0" cy="275.2" r="4" fill="#14171c"/><circle cx="190.0" cy="335.1" r="4" fill="#14171c"/><circle cx="262.0" cy="365.0" r="4" fill="#14171c"/><text x="271" y="370.0" font-size="13" font-weight="700" fill="#14171c">Coal</text><polyline points="46.0,323.9 118.0,316.4 190.0,305.1 262.0,290.2" fill="none" stroke="#8a6d1f" stroke-width="3" stroke-dasharray="2 4" stroke-linejoin="round"/><circle cx="46.0" cy="323.9" r="4" fill="#8a6d1f"/><circle cx="118.0" cy="316.4" r="4" fill="#8a6d1f"/><circle cx="190.0" cy="305.1" r="4" fill="#8a6d1f"/><circle cx="262.0" cy="290.2" r="4" fill="#8a6d1f"/><text x="271" y="304.2" font-size="13" font-weight="700" fill="#8a6d1f">Electricity</text><polyline points="46.0,372.5 118.0,368.8 190.0,350.1 262.0,286.4" fill="none" stroke="#1a9e6e" stroke-width="3" stroke-dasharray="10 3 2 3" stroke-linejoin="round"/><circle cx="46.0" cy="372.5" r="4" fill="#1a9e6e"/><circle cx="118.0" cy="368.8" r="4" fill="#1a9e6e"/><circle cx="190.0" cy="350.1" r="4" fill="#1a9e6e"/><circle cx="262.0" cy="286.4" r="4" fill="#1a9e6e"/><text x="271" y="282.4" font-size="13" font-weight="700" fill="#1a9e6e">Heat pumps</text></svg></div><p class="mute" id="glock" style="font-size:15px;margin:6px 0 0">The exact figures appear here after Exercise 1.</p><div id="gtab"></div></dialog>
+<footer class="foot">
+<style>.foot{background:var(--band);color:#f4f5f7;padding:clamp(28px,5vw,44px) 0;margin-top:24px}.foot .wm{color:inherit;text-decoration:none;display:inline-block;margin-bottom:12px}.foot p{margin:4px 0;color:#b6bdc6;font-size:15px}.foot p a{color:#f4f5f7;text-underline-offset:3px}</style>
+<div class="wrap">
+<a class="wm" href="https://www.multilevelmks.uz" target="_blank" rel="noopener">Multi Level <b>MKS</b></a>
+<p>IELTS and CEFR exam preparation by Mukhammeddiyar&nbsp;Maksetov</p>
+<p><a href="https://www.multilevelmks.uz" target="_blank" rel="noopener">www.multilevelmks.uz</a> · <a href="https://t.me/multilevelmks" target="_blank" rel="noopener">Telegram: @multilevelmks</a></p>
+</div>
+</footer>
+<script>
+{
+const P={"ex": [{"h": "Exercise 1 · Read the graph first", "d": "The 5.5 report had three wrong figures and an invented year. Before you write, read every line at every year from the graph. Within 2 points counts.", "kind": "table", "n": 1}, {"h": "Exercise 2 · Fix the 5.5 sentences", "d": "Each sentence comes from the 5.5 report. Rewrite it so it's accurate and band 9: keep the idea, fix the data, the grammar and the word choice. Checked by AI.", "kind": "items", "n": 2, "items": [{"id": "2.1", "q": "", "g": "The line graph compares four different ways of heating households in one country between 1990 and 2020.", "ans": "The line graph compares the proportion of households in one country that used four different types of heating between 1990 and 2020.", "x": "Keep the measure: the graph shows the percentage of households, not 'ways of heating'."}, {"id": "2.2", "q": "", "g": "Overall, while the proportion of household heat by gas, heat pumps and electricity saw incrases, albeit at different rates, the downward trend was observed in coal heating.", "ans": "Overall, while the proportions of households heated by gas, heat pumps and electricity rose, albeit at different rates, coal heating saw a steady decline.", "x": "Households heated by gas; increases; a downward trend (first mention), not the."}, {"id": "2.3", "q": "", "g": "Moreover, the figure for gas remained the highest, despite a slight decline toward the end of the period.", "ans": "Gas became the most common type of heating early in the period and stayed at the top, despite a considerable fall after 2010.", "x": "Coal was the highest in 1990, so gas became the highest. A 13-point fall is considerable, not slight."}, {"id": "2.4", "q": "", "g": "In 1990, Starting at about 45%, the proportion of households which used coal heating started declining noticeably.", "ans": "Starting at 45% in 1990, the proportion of households that used coal heating declined noticeably, to 28% by 2000.", "x": "One time opener, no capital letter mid-sentence, no starting/started, and give the next figure."}, {"id": "2.5", "q": "", "g": "Gas heating, the second common type in households, was at around 38%.", "ans": "Gas heating, the second most common type, stood at around 38%.", "x": "The second MOST common. Stand at is the precise verb for a level."}, {"id": "2.6", "q": "", "g": "It became number one heating energy source overtaking the coal in 1991 with around 41% share.", "ans": "It overtook coal in the early 1990s to become the most common type of heating.", "x": "The graph has no 1991 point, so the year and the 41% are invented. Coal takes no article."}, {"id": "2.7", "q": "", "g": "Electricity and heat pumps were used the least by people in this country and they had the share of around 15% and 2% respectively.", "ans": "Electricity and heat pumps were the two least common types, at 15% and 2% respectively.", "x": "Cut 'by people in this country'. Had the share of → at, or accounted for."}, {"id": "2.8", "q": "", "g": "After reaching its peak in 2010 with 60%, Gas heating experienced a marked decline to around 58% in 2020.", "ans": "After reaching a peak of 60% in 2010, gas heating experienced a marked decline to 47% in 2020.", "x": "Gas ended at 47% (just under half), not 58%. A peak OF 60%; small g mid-sentence."}, {"id": "2.9", "q": "", "g": "Heat pumps and electricity reached almost the same amount of proportions in the final year of the period, reaching just under 30%.", "ans": "Heat pumps and electricity ended the period at almost the same level, around a quarter of households.", "x": "25% and 24% are about a quarter, not just under 30%. Proportion is countable; avoid reached … reaching."}, {"id": "2.10", "q": "", "g": "Coal, on the other hand, remained as the last popular energy source, with about 3% of households.", "ans": "Coal, meanwhile, fell to last place, heating just 4% of households.", "x": "Coal didn't remain last: it fell there from first. Least popular, not last popular. 4%, not 3%."}]}, {"h": "Exercise 3 · The precise sentence", "d": "One sentence each, with figures where they help. These are the moves a band 9 report makes that the 5.5 report didn't. Checked by AI.", "kind": "items", "n": 3, "items": [{"id": "3.1", "q": "<b>Gas in 2020.<\/b> Give the figure as an approximation in words, not as a number.", "g": "", "ans": "By 2020, just under half of all households were heated by gas.", "x": "47% → just under half."}, {"id": "3.2", "q": "<b>Coal, 1990 to 2020.<\/b> Give the size of the fall in percentage points.", "g": "", "ans": "The proportion of households using coal fell by 41 percentage points between 1990 and 2020, from 45% to just 4%.", "x": "45 − 4 = 41 points. 'Fell by 41%' would be wrong."}, {"id": "3.3", "q": "<b>Heat pumps, 2010 to 2020.<\/b> Use a multiplier (doubled, tripled …).", "g": "", "ans": "The share of households with heat pumps more than tripled between 2010 and 2020, from 8% to 25%.", "x": "8 × 3 = 24, so 25% is more than triple."}, {"id": "3.4", "q": "<b>Gas over the whole period.<\/b> Show that it rose and then fell. Use peak.", "g": "", "ans": "Gas use climbed from 38% in 1990 to a peak of 60% in 2010, before falling back to 47% in 2020.", "x": "A peak is the highest point. 'Before falling back' shows the turn in one sentence."}, {"id": "3.5", "q": "<b>Gas overtakes coal.<\/b> Say when, without inventing a year.", "g": "", "ans": "Gas overtook coal as the most common type of heating in the early 1990s.", "x": "The lines cross between 1990 and 2000, close to 1990."}, {"id": "3.6", "q": "<b>Heat pumps and electricity in 2020.<\/b> Compare two almost equal figures and say who overtook whom.", "g": "", "ans": "By 2020, heat pumps had narrowly overtaken electricity, at 25% compared with 24%, making them the second most common type.", "x": "Narrowly is the precise word for a 1-point lead."}, {"id": "3.7", "q": "<b>Coal&#x27;s change of rank.<\/b> Say where coal started and where it ended in the ranking.", "g": "", "ans": "Coal went from being the most common type of heating in 1990 to the least common by 2020.", "x": "This change of rank is the biggest story on the graph. The 5.5 overview missed it."}]}, {"h": "Exercise 4 · The introduction", "d": "Paraphrase the task in one sentence. Keep the measure (the percentage of households) and change the wording. Checked by AI.", "kind": "items", "n": 4, "items": [{"id": "4.1", "q": "Task: <i>The line graph shows the percentage of households in one country that used four types of heating between 1990 and 2020.<\/i>", "g": "", "ans": "The line graph compares the proportion of households in one country using four types of heating between 1990 and 2020.", "x": "Shows → compares or illustrates; the percentage → the proportion; that used → using. Never drop the measure."}]}, {"h": "Exercise 5 · The overview", "d": "Two sentences, starting with Overall. No figures. Every line, and the features that stand out most. This is where band 9 is won or lost. Checked by AI.", "kind": "items", "n": 5, "items": [{"id": "5.1", "q": "Write the overview.", "g": "", "ans": "Overall, coal went from the most common form of heating to the least common, whereas the other three all became more widespread. Gas was the main source for most of the period despite losing ground after 2010, while heat pumps saw by far the most striking growth.", "x": "Coal from first to last; the other three rising; gas leading for most of the period despite losing ground; heat pumps' striking growth."}]}, {"h": "Exercise 6 · Body 1: coal and gas", "d": "Three or four sentences with figures. Coal and gas tell one story: they swapped places at the top. The 5.5 report split by time instead, which broke each line in half and skipped the middle years. Checked by AI, sentence by sentence.", "kind": "write", "n": 6, "key": "b1", "min": 50}, {"h": "Exercise 7 · Body 2: electricity and heat pumps", "d": "Three or four sentences with figures. Both started from a low base; one grew steadily, the other took off and overtook it at the very end. Checked by AI, sentence by sentence.", "kind": "write", "n": 7, "key": "b2", "min": 50}, {"h": "Exercise 8 · Rewrite the whole report", "d": "Now write the full report again: introduction, overview, Body 1, Body 2. 150–200 words, 20 minutes. Don't copy from above: write it fresh. The AI gives a band for each criterion.", "kind": "write", "n": 8, "key": "full", "min": 150}], "model": {"intro": "The line graph compares the proportion of households in one country using four types of heating between 1990 and 2020.", "overview": "Overall, coal went from the most common form of heating to the least common, whereas the other three all became more widespread. Gas was the main source for most of the period despite losing ground after 2010, while heat pumps saw by far the most striking growth.", "b1": "In 1990, coal heated 45% of households, ahead of gas at 38%, but the two soon swapped places. Coal declined in every decade, to 28% in 2000, 12% in 2010 and a mere 4% by 2020, the lowest of the four. Gas, by contrast, rose to 52% in 2000 and peaked at 60% in 2010, before falling back to just under half in 2020, still the most common type.", "b2": "Electricity and heat pumps both started from a low base. Electric heating grew steadily, from 15% in 1990 to 20% in 2010 and nearly a quarter (24%) in 2020. Heat pumps remained marginal until 2000, at 2–3%, but then took off: their share reached 8% in 2010 and more than tripled to 25% by 2020, narrowly overtaking electricity to take second place."}, "why": {"b1": "Why it works: one paragraph tells one story (the two big types swap places), every line has middle-year figures, and the linkers (but, by contrast, before falling back) carry the comparison.", "b2": "Why it works: 'from a low base' groups the two lines, 'grew steadily' vs 'took off' contrasts their speed, every line has middle-year figures, and the paragraph ends on the key feature: heat pumps overtaking electricity."}, "data": {"Gas": [38, 52, 60, 47], "Coal": [45, 28, 12, 4], "Electricity": [15, 17, 20, 24], "Heat pumps": [2, 3, 8, 25]}, "years": [1990, 2000, 2010, 2020]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>s.toLowerCase().replace(/[‘’`´]/g,"'").replace(/\s+/g," ").trim();
+const words=s=>(s.trim().match(/\S+/g)||[]).length;
+const API="https://sbrxhhtroqyzbyvmfkvo.supabase.co/functions/v1/check-answer",LESSON="b9",KEY="mks-f1-band-9-v1";
+let st={c:{},t:"",tm:false,v:{},s:{},f:{},m:{},w:{},wr:{},ws:{},n:""};
+try{const raw=localStorage.getItem(KEY);if(raw)st=Object.assign(st,JSON.parse(raw))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const ITEMS=[];P.ex.forEach(e=>(e.items||[]).forEach(it=>ITEMS.push(it)));
+const WRITES=P.ex.filter(e=>e.kind==="write");
+const TOTAL=1+ITEMS.length+WRITES.length;
+$("tot").textContent=TOTAL;
+
+// offline hints for the 5.5 report's mistakes
+const DET=[
+[/\b58 ?%/,"Gas ended at 47% (just under half), not 58%."],
+[/\b(?:just under|nearly|almost|around|about) 30 ?%/,"Heat pumps and electricity ended at 25% and 24%: about a quarter, not 30%."],
+[/\bcoal\b[^.]*\b3 ?%/,"Coal ended at 4%, not 3%."],
+[/\b(?:19(?:9[1-9]|8\d)|200[1-9]|201[1-9]|202[1-9])\b/,"Only 1990, 2000, 2010 and 2020 are marked. Say 'in the early 1990s' or 'between 2000 and 2010'."],
+[/\bcoal\b[^.]*\bremain(?:ed|s)? (?:as )?(?:the )?(?:last|least|lowest)/,"Coal didn't remain last: it fell there from first place."],
+[/\b(?:41|forty-one) ?%/,"45% to 4% is a fall of 41 percentage points, not 41%."],
+[/\bgas\b[^.]*\bslight(?:ly)?\b|\bslight(?:ly)?\b[^.]*\bgas\b/,"Gas fell by 13 points after 2010: considerable or marked, not slight."],
+[/\bsecond common\b/,"The second MOST common."],
+[/\blast popular\b/,"The LEAST popular."],
+[/\bamount of proportions?\b/,"Proportion is countable: the same proportion."],
+[/\bhousehold heat by\b/,"Households heated by gas."],
+[/\bincrases?\b/,"Spelling: increases."],
+[/\bthe downward trend (?:was|is)\b/,"First mention: a downward trend."],
+[/\bthe coal\b/,"Coal takes no article."],
+[/\b(\w+) (?:\w+ )?\w*ed\b[^.]*\breaching\b|\breached\b[^.]*\breaching\b/,"Avoid reached … reaching in one sentence."],
+[/\bstart(?:ing|ed)\b[^.]*\bstart(?:ing|ed)\b/,"Don't repeat start/started in one sentence."],
+[/\bnumber one\b/,"Say the most common type, not number one."]
+];
+const capErr=raw=>/,\s(?:Starting|Gas|Coal|Heat|Electricity|Electric|The)\b/.test(raw)?["No capital letter after a comma."]:[];
+const detect=raw=>{const n=norm(raw),out=capErr(raw);for(const [re,m] of DET)if(re.test(n)&&!out.includes(m))out.push(m);return out};
+
+async function ai(body){
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),90000);
+  try{const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(Object.assign({code:window.mksCode?window.mksCode():""},body)),signal:ctl.signal});
+    const j=await r.json().catch(()=>null);if(r.status===401&&window.mksGate)window.mksGate.lock();return r.ok&&j?j:{error:(j&&j.error)||"http"}}
+  catch(e){return {error:"network"}}finally{clearTimeout(t)}
+}
+const offNote=e=>e==="code"?"Enter the access code to use AI checking.":e==="limit"?"Today's AI checks are used up, so this was checked offline.":"The AI checker isn't available right now, so this was checked offline.";
+
+// ---------- render ----------
+const exHTML=e=>{
+  let body="";
+  if(e.kind==="table"){
+    body=`<div class="it" id="t1"><table class="dt"><thead><tr><th>%</th>${P.years.map(y=>`<th>${y}</th>`).join("")}</tr></thead><tbody>${Object.keys(P.data).map((k,r)=>`<tr><td>${esc(k)}</td>${P.years.map((y,c)=>`<td><input inputmode="numeric" maxlength="3" aria-label="${esc(k)} ${y}" data-k="${r}-${c}"></td>`).join("")}</tr>`).join("")}</tbody></table>
+    <div class="acts"><button class="btn" id="tchk" type="button">Check my readings</button></div><p class="fb" id="tfb" aria-live="polite"></p><div id="texact" hidden><p class="mute" style="font-size:15px;margin:6px 0 4px">Exact figures (also under the Graph button now):</p>${EXACT}</div></div>`;
+  }else if(e.kind==="items"){
+    body=e.items.map(it=>`<div class="it" data-id="${it.id}"><p class="q"><span class="n">${it.id}</span>${it.q||""}</p>${it.g?`<p class="g">${esc(it.g)}</p>`:""}<div class="row"><textarea class="ans" rows="1" aria-label="Answer ${it.id}" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done"></textarea><button class="btn chk" type="button">Check</button></div><p class="fb" aria-live="polite"></p><div class="mdl" hidden></div></div>`).join("");
+  }else{
+    body=`<div class="it wrt" data-w="${e.key}"><label class="mute" style="font-size:15px" for="w-${e.key}">Your ${e.key==="full"?"report":"paragraph"} (saved on this device)</label><textarea id="w-${e.key}" class="wt" autocomplete="off" autocapitalize="sentences" spellcheck="false" style="${e.key==="full"?"min-height:340px":""}"></textarea><p class="wc"></p><div class="acts"><button class="btn wchk" type="button">Check with AI</button><button class="btn ghost wmod" type="button" hidden>Show model answer</button></div><div class="wfb" aria-live="polite"></div><div class="wmods" hidden></div></div>`;
+  }
+  return `<section class="task" id="ex${e.n}"><h2>${esc(e.h)}</h2><p>${esc(e.d)}</p>${body}</section>`;
+};
+const EXACT="<table class=\"ex\"><thead><tr><th>Heating</th><th>1990</th><th>2000</th><th>2010</th><th>2020</th></tr></thead><tbody><tr><td>Gas</td><td>38%</td><td>52%</td><td>60%</td><td>47%</td></tr><tr><td>Coal</td><td>45%</td><td>28%</td><td>12%</td><td>4%</td></tr><tr><td>Electricity</td><td>15%</td><td>17%</td><td>20%</td><td>24%</td></tr><tr><td>Heat pumps</td><td>2%</td><td>3%</td><td>8%</td><td>25%</td></tr></tbody></table>";
+$("exs").innerHTML=P.ex.map(exHTML).join("");
+$("gtab").innerHTML=EXACT;
+
+// ---------- graph dialog ----------
+const gd=$("gd");
+const syncG=()=>{$("gtab").hidden=!(st.tm||st.t==="ok");$("glock").hidden=!$("gtab").hidden};
+$("gbtn").addEventListener("click",()=>{syncG();gd.showModal()});
+$("gclose").addEventListener("click",()=>gd.close());
+gd.addEventListener("click",e=>{if(e.target===gd)gd.close()});
+
+// ---------- grow ----------
+const fit=t=>{if(!t)return;t.style.height="auto";t.style.height=(t.scrollHeight+3)+"px"};
+const fitAll=()=>document.querySelectorAll("textarea").forEach(fit);
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fitAll,120)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
+
+// ---------- exercise 1 ----------
+const cells=[...document.querySelectorAll(".dt input")];
+const truth=k=>{const [r,c]=k.split("-").map(Number);return Object.values(P.data)[r][c]};
+cells.forEach(i=>{i.value=st.c[i.dataset.k]??"";i.addEventListener("input",()=>{i.value=i.value.replace(/[^\d]/g,"");st.c[i.dataset.k]=i.value;i.classList.remove("bad","good");save()})});
+function paintT(){
+  if(st.t==="ok"){cells.forEach(i=>{i.classList.add("good");i.readOnly=true});$("tchk").hidden=true;$("tfb").innerHTML=`<span class="pen">✓</span>All 16 readings are close enough. Copy figures from this table, never from memory.`}
+  $("texact").hidden=!(st.tm||st.t==="ok");
+}
+$("tchk").addEventListener("click",()=>{
+  let bad=0,empty=0;
+  cells.forEach(i=>{const v=i.value.trim();i.classList.remove("bad","good");if(v===""){empty++;i.classList.add("bad");return}if(Math.abs(Number(v)-truth(i.dataset.k))<=2)i.classList.add("good");else{bad++;i.classList.add("bad")}});
+  if(!bad&&!empty){st.t="ok";paintT();score();save();return}
+  $("tfb").innerHTML=`<span class="pen">✗</span>${empty?`${empty} empty. `:""}${bad?`${bad} reading${bad>1?"s are":" is"} more than 2 points off. Look again at where each point sits between the gridlines.`:""} <button class="link" id="tshow" type="button">Show exact figures</button>`;
+  save();
+});
+document.addEventListener("click",e=>{if(e.target.id==="tshow"){st.tm=true;paintT();save()}});
+
+// ---------- items ----------
+const byId=id=>ITEMS.find(x=>x.id===id);
+const el=id=>document.querySelector(`.it[data-id="${id}"]`);
+function modelHTML(it){return `<p class="pen" style="font-size:22px;margin:0">Band 9 model</p><p style="margin:2px 0 6px"><b>${esc(it.ans)}</b></p>${it.x?`<p class="mute" style="font-size:15px;margin:0">${esc(it.x)}</p>`:""}`}
+function paintI(id){
+  const it=byId(id),d=el(id),inp=d.querySelector(".ans"),b=d.querySelector(".chk"),fb=d.querySelector(".fb"),mdl=d.querySelector(".mdl"),f=st.f[id];
+  d.classList.toggle("ok",st.s[id]==="ok");
+  inp.readOnly=st.s[id]==="ok";b.hidden=inp.readOnly;
+  if(st.s[id]==="ok"){fb.innerHTML=`<span class="pen">✓</span>${esc(f&&f[0]||"Band 9.")}${f&&f[1]?`<span class="mute">Even better: ${esc(f[1])}</span>`:""}`;mdl.innerHTML=modelHTML(it);mdl.hidden=false;return}
+  if(f&&f[0]){fb.innerHTML=`<span class="pen">${f[2]==="almost"?"Almost":"✗"}</span>${esc(f[0])}${f[3]?`<span class="mute">${esc(f[3])}</span>`:""}${st.m[id]?` <button class="link mshow" type="button">${mdl.hidden?"Show":"Hide"} the model</button>`:""}`}
+}
+async function checkI(id){
+  const it=byId(id),d=el(id),inp=d.querySelector(".ans"),b=d.querySelector(".chk"),fb=d.querySelector(".fb"),raw=inp.value.trim();
+  if(st.s[id]||d.dataset.busy)return;
+  st.v[id]=inp.value;
+  if(!raw){fb.innerHTML=`<span class="mute">Type your answer first.</span>`;return}
+  d.dataset.busy="1";b.disabled=true;b.textContent="Checking…";fb.innerHTML=`<span class="mute">Checking against band 9…</span>`;
+  const r=await ai({lesson:LESSON,id,answer:raw});
+  delete d.dataset.busy;b.disabled=false;b.textContent="Check";st.m[id]=true;
+  if(r&&r.verdict){
+    if(r.verdict==="correct"){st.s[id]="ok";st.f[id]=[r.feedback||"",r.better||""];paintI(id);score();save();return}
+    st.f[id]=[r.feedback||"Not band 9 yet. Try again.","",r.verdict,""];paintI(id);save();return}
+  const h=detect(raw);
+  st.f[id]=[h.length?h.join(" "):"Compare yours with the model and the checklist at the top.","","x",offNote(r&&r.error)];paintI(id);save();
+}
+ITEMS.forEach(it=>{const d=el(it.id);d.querySelector(".ans").value=st.v[it.id]||"";paintI(it.id)});
+const exs=$("exs");
+exs.addEventListener("click",e=>{
+  const d=e.target.closest(".it[data-id]");
+  if(d){const id=d.dataset.id;
+    if(e.target.closest(".chk"))checkI(id);
+    else if(e.target.closest(".mshow")){const m=d.querySelector(".mdl");if(m.hidden){m.innerHTML=modelHTML(byId(id))}m.hidden=!m.hidden;paintI(id)}
+    return}
+  const w=e.target.closest(".it[data-w]");
+  if(w){if(e.target.closest(".wchk"))checkW(w.dataset.w);else if(e.target.closest(".wmod")){const m=w.querySelector(".wmods");m.hidden=!m.hidden;e.target.textContent=m.hidden?"Show model answer":"Hide model answer"}}
+});
+exs.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList.contains("ans")){e.preventDefault();checkI(e.target.closest(".it").dataset.id)}});
+exs.addEventListener("input",e=>{const t=e.target;
+  if(t.classList.contains("ans")){if(/\n/.test(t.value))t.value=t.value.replace(/\s*\n\s*/g," ");fit(t);const id=t.closest(".it").dataset.id;if(!st.s[id]){st.v[id]=t.value;save()}}
+  if(t.classList.contains("wt")){const k=t.closest(".it").dataset.w;st.w[k]=t.value;save();fit(t);wcount(k)}
+});
+
+// ---------- writing ----------
+const wEl=k=>document.querySelector(`.it[data-w="${k}"]`);
+const wcount=k=>{const n=words(st.w[k]||""),min=WRITES.find(x=>x.key===k).min;wEl(k).querySelector(".wc").textContent=`${n} word${n===1?"":"s"}${k==="full"?(n<150?" · under 150":n>200?" · over 200":" · good length"):""}`};
+const MODELS={b1:[P.model.b1],b2:[P.model.b2],full:[P.model.intro,P.model.overview,P.model.b1,P.model.b2]};
+function modelW(k){const ps=MODELS[k],n=ps.reduce((a,p)=>a+words(p),0);
+  return `<div class="model"><p class="pen" style="margin:0">Band 9 model (${n} words)</p>${ps.map(p=>`<p>${esc(p)}</p>`).join("")}${P.why[k]?`<p class="mute" style="font-size:15px">${esc(P.why[k])}</p>`:""}${k==="full"?`<p class="mute" style="font-size:15px">Yours can be different. Compare: is every figure right, does the overview carry coal's change of rank, and does each body paragraph tell one story with middle-year figures?</p>`:""}</div>`}
+function paintW(k){
+  const w=wEl(k),r=st.wr[k],fb=w.querySelector(".wfb");
+  w.classList.toggle("ok",st.ws[k]==="ok");
+  w.querySelector(".wmods").innerHTML=modelW(k);
+  w.querySelector(".wmod").hidden=!st.m["w:"+k];
+  if(!r)return;
+  if(r.offline){fb.innerHTML=(r.flags.length?`<p class="pen" style="font-size:24px;margin:8px 0 0">Check these</p><ul class="flags">${r.flags.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<p>No common mistakes found offline. Compare with the model answer.</p>`)+`<p class="mute" style="font-size:15px">${esc(r.note)}</p>`;return}
+  fb.innerHTML=`<ul class="flags" style="list-style:none;padding:0">${(r.sentences||[]).map(x=>`<li class="flag"><span class="pen" style="font-size:24px;margin-right:6px">${x.verdict==="good"?"✓":"✗"}</span><i>${esc(x.text)}</i><br>${esc(x.comment)}</li>`).join("")}</ul>${r.task?`<p style="margin:6px 0">${esc(r.task)}</p>`:""}${r.overall?`<p class="pen" style="font-size:24px;margin:6px 0">${esc(r.overall)}</p>`:""}`;
+}
+async function checkW(k){
+  const w=wEl(k),btn=w.querySelector(".wchk"),raw=(st.w[k]||"").trim(),fb=w.querySelector(".wfb");
+  if(!raw){fb.innerHTML=`<p class="mute">Write first.</p>`;return}
+  if(btn.disabled)return;btn.disabled=true;btn.textContent="Checking…";fb.innerHTML=`<p class="mute">An examiner is reading it… this can take half a minute.</p>`;
+  const r=await ai({lesson:LESSON,kind:"writing",id:k,text:raw});
+  btn.disabled=false;btn.textContent="Check with AI";st.m["w:"+k]=true;
+  if(r&&Array.isArray(r.sentences)){st.wr[k]=r;st.ws[k]=r.sentences.length&&r.sentences.every(x=>x.verdict==="good")?"ok":"";}
+  else st.wr[k]={offline:true,flags:detect(raw),note:offNote(r&&r.error)};
+  paintW(k);score();save();
+}
+WRITES.forEach(e=>{const t=wEl(e.key).querySelector(".wt");t.value=st.w[e.key]||"";wcount(e.key);paintW(e.key)});
+
+// ---------- score ----------
+function score(){
+  const ok=(st.t==="ok"?1:0)+ITEMS.filter(it=>st.s[it.id]==="ok").length+WRITES.filter(e=>st.ws[e.key]==="ok").length;
+  $("sc").textContent=ok;$("mt").style.width=`${Math.round(ok/TOTAL*100)}%`;
+  $("rs").textContent=`${ok}/${TOTAL}`;
+  const fr=st.wr.full&&st.wr.full.overall&&!st.wr.full.offline?st.wr.full.overall:"";
+  $("rm").textContent=ok===TOTAL?"Band 9 work":ok>=TOTAL*.8?"Nearly there":ok>=TOTAL*.5?"Getting there":"Keep going";
+  $("rmsg").textContent=(fr?`Your rewrite: ${fr} `:"")+(ok===TOTAL?"Every exercise passed at band 9.":"A point counts only when the AI marks it band 9. Fix what it flags and check again.");
+  setRes();
+}
+function setRes(){const n=($("nm").value||"").trim(),fr=st.wr.full&&st.wr.full.overall&&!st.wr.full.offline?(st.wr.full.overall.match(/TA[^.]*?→ ?overall [\d.]+/)||[""])[0]:"";$("res").textContent=`${n?n+": ":""}${$("sc").textContent}/${TOTAL} on ${document.title}${fr?" · rewrite: "+fr:""}`}
+$("nm").value=st.n||"";
+$("nm").addEventListener("input",()=>{st.n=$("nm").value;save();setRes()});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("res").textContent);$("copy").textContent="Copied"}catch(e){$("copy").textContent="Select the line below"}setTimeout(()=>$("copy").textContent="Copy my result",1600)});
+$("reset").addEventListener("click",()=>{if(!confirm("Clear all your answers on this page?"))return;try{localStorage.removeItem(KEY)}catch(e){}location.reload()});
+paintT();syncG();score();fitAll();
+}
+</script>
+</body>
+</html>
