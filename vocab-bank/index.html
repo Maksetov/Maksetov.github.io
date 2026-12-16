@@ -12,7 +12,7 @@
 /* Private IELTS vocab bank. Words live in Supabase and are only sent after the access code is checked server-side.
    Same house style as the lesson pages: white paper, ink #14171c, red pen #d7263d, Archivo + Atkinson Hyperlegible. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#14171c,#eceef1);--mute:light-dark(#5b636e,#9ba4af);--line:light-dark(#d6dae0,#2e333b);--soft:light-dark(#f3f5f7,#1a1e24);--red:light-dark(#d7263d,#ff5d70);--green:light-dark(#137a4b,#4cd498);--band:light-dark(#14171c,#08090b);
---L:light-dark(#2563c9,#7aa7ff);--R:light-dark(#b4462b,#ff8f6b);--W:light-dark(#7c3aed,#b79bff);--S:light-dark(#0f766e,#4fd1c5)}
+--amber:light-dark(#9a6700,#e3b341);--L:light-dark(#2563c9,#7aa7ff);--R:light-dark(#b4462b,#ff8f6b);--W:light-dark(#7c3aed,#b79bff);--S:light-dark(#0f766e,#4fd1c5)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
@@ -153,6 +153,46 @@ mark{background:color-mix(in srgb,var(--red) 22%,transparent);color:inherit;bord
 .missed{margin:18px 0}
 .donebtns{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 48px}
 
+/* speaking mode (Speaking section only) */
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 12px}
+.rung{border:1.5px solid var(--line);border-radius:12px;padding:10px 10px 8px}
+.rung b{display:block;font:800 26px/1 Archivo,system-ui,sans-serif}
+.rung span{font-size:13px;color:var(--mute);line-height:1.25;display:block;margin-top:4px}
+.rung.on{border-color:var(--S)}
+.mode.go{border-color:var(--S)}.mode.go b{color:var(--S)}
+#smodes .mode:disabled{opacity:.45;cursor:not-allowed}
+.snote{font-size:15px;color:var(--mute);margin:10px 0 0}
+.sq{font:700 clamp(21px,5vw,25px)/1.3 Archivo,system-ui,sans-serif;margin:0 0 14px}
+.part{display:inline-block;font:700 12px/1 Archivo,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:6px;background:var(--soft);margin-right:8px;vertical-align:3px}
+.targets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.target{padding:8px 12px;border-radius:10px;border:1.5px solid var(--S);font-weight:700}
+.target small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.recbox{display:flex;align-items:center;gap:18px;margin:14px 0 10px}
+.mic{width:88px;height:88px;border-radius:50%;border:0;background:var(--S);color:#fff;display:grid;place-items:center;flex:none}
+.mic svg{width:36px;height:36px}
+.mic.live{background:var(--red);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px color-mix(in srgb,var(--red) 22%,transparent)}}
+.clock{font:800 34px/1 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.clockbar{height:6px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:8px;width:min(180px,40vw)}
+.clockbar i{display:block;height:100%;background:var(--S);width:100%;transition:width .25s linear}
+.live{min-height:3.2em;padding:10px 12px;border-radius:10px;background:var(--soft);line-height:1.5}
+.live .interim{color:var(--mute)}
+textarea.tx{width:100%;min-height:120px;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:inherit;color:inherit;font:inherit;resize:vertical}
+textarea.tx:focus{border-color:var(--ink);outline:none}
+.srow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.srow .chip{background:none}
+.v{display:flex;gap:10px;align-items:flex-start;padding:8px 0}
+.v + .v{border-top:1px solid var(--line)}
+.badge{flex:none;min-width:76px;text-align:center;font:700 12px/1 Archivo,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:6px 6px;border-radius:6px;border:1.5px solid currentColor;margin-top:2px}
+.badge.natural{color:var(--green)}.badge.awkward{color:var(--amber)}.badge.wrong,.badge.missing{color:var(--red)}.badge.fit{color:var(--S)}
+.hl{background:color-mix(in srgb,var(--S) 28%,transparent);border-radius:3px;padding:0 2px}
+.stagechip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.qs{margin:4px 0 8px;padding-left:20px}
+.qs li{margin:2px 0}
+details.heard{margin-top:12px}
+details.heard summary{cursor:pointer;color:var(--mute);font-size:15px}
+.mrow{display:flex;align-items:center;gap:10px;padding:10px 2px;flex-wrap:wrap}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -193,6 +233,13 @@ mark{background:color-mix(in srgb,var(--red) 22%,transparent);color:inherit;bord
     <div class="tabs" id="tabs" role="group" aria-label="Skill"></div>
     <div class="chips" id="sources" role="group" aria-label="Source"></div>
 
+    <section class="block" id="speakblock" hidden>
+      <h2>Speak <small id="speakinfo"></small></h2>
+      <div class="ladder" id="ladder"></div>
+      <div class="modes" id="smodes"></div>
+      <p class="snote" id="srnote"></p>
+    </section>
+
     <section class="block">
       <h2>Practise <small id="poolinfo"></small></h2>
       <div class="modes" id="modes"></div>
@@ -227,6 +274,15 @@ mark{background:color-mix(in srgb,var(--red) 22%,transparent);color:inherit;bord
   <div class="wrap" id="cbody"></div>
 </main>
 
+<main id="speak" hidden>
+  <div class="qtop"><div class="wrap"><div class="row">
+    <button class="icon-btn" id="sclose" aria-label="Stop and go back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="prog"><i id="sbar"></i></div>
+    <span class="cnt" id="scnt"></span>
+  </div></div></div>
+  <div class="wrap" id="sbody"></div>
+</main>
+
 <main id="done" hidden><div class="wrap" id="dbody"></div></main>
 
 <script>
@@ -237,6 +293,9 @@ mark{background:color-mix(in srgb,var(--red) 22%,transparent);color:inherit;bord
   var CODE_KEY = "mks-vocab-code-v1", WEAK_KEY = "mks-vocab-weak-v1", PREF_KEY = "mks-vocab-pref-v1";
   var SKILLS = [["all", "All"], ["listening", "Listening"], ["reading", "Reading"], ["writing", "Writing"], ["speaking", "Speaking"]];
   var COLOR = { listening: "var(--L)", reading: "var(--R)", writing: "var(--W)", speaking: "var(--S)" };
+  var LOG_API = "https://sbrxhhtroqyzbyvmfkvo.supabase.co/rest/v1/rpc/ielts_vocab_speak_log";
+  var SPEAK_FN = "https://sbrxhhtroqyzbyvmfkvo.supabase.co/functions/v1/vocab-speak-check";
+  var PEND_KEY = "mks-vocab-speak-pending-v1";
 
   function store(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; } catch (e) { return d; } }
@@ -244,9 +303,9 @@ mark{background:color-mix(in srgb,var(--red) 22%,transparent);color:inherit;bord
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function norm(s) { return String(s || "").toLowerCase().replace(/[‘’ʼ]/g, "'").replace(/[-‐-—\s]+/g, " ").replace(/[.!?,;:"]+$/g, "").trim(); }
-  function show(id) { ["gate", "loading", "home", "quiz", "cards", "done"].forEach(function (v) { $(v).hidden = v !== id; }); window.scrollTo(0, 0); }
+  function show(id) { ["gate", "loading", "home", "quiz", "cards", "speak", "done"].forEach(function (v) { $(v).hidden = v !== id; }); window.scrollTo(0, 0); }
 
-  var state = { words: [], skill: "all", source: "all", len: 10, q: "" };
+  var state = { words: [], skill: "all", source: "all", len: 10, q: "", speak: {} };
   var pref = load(PREF_KEY, {});
   if (pref.skill) state.skill = pref.skill;
   if (pref.len != null) state.len = pref.len;
@@ -287,7 +346,7 @@ mark{background:color-mix(in srgb,var(--red) 22%,transparent);color:inherit;bord
       b.disabled = true; b.textContent = "Checking…"; e.textContent = "";
       fetchWords(c).then(function (r) {
         b.disabled = false; b.textContent = "Open";
-        if (r && r.ok) { store(CODE_KEY, c); i.value = ""; start(r.words); }
+        if (r && r.ok) { store(CODE_KEY, c); i.value = ""; start(r.words, r.speak); }
         else e.textContent = r && r.error === "limit" ? "Too many wrong tries. Wait 15 minutes." : "That code isn't right.";
       }).catch(function () { b.disabled = false; b.textContent = "Open"; e.textContent = "Can't connect. Check your internet and try again."; });
     };
@@ -297,7 +356,7 @@ mark{background:color-mix(in srgb,var(--red) 22%,transparent);color:inherit;bord
     if (!c) return gate();
     show("loading");
     fetchWords(c).then(function (r) {
-      if (r && r.ok) start(r.words);
+      if (r && r.ok) start(r.words, r.speak);
       else if (r && r.error === "code") { store(CODE_KEY, null); gate("The code has changed. Enter the new one."); }
       else gate(r && r.error === "limit" ? "Too many wrong tries. Wait 15 minutes." : "");
     }).catch(function () { gate("Can't connect. Check your internet and try again."); });
@@ -306,7 +365,12 @@ mark{background:color-mix(in srgb,var(--red) 22%,transparent);color:inherit;bord
   $("refresh").onclick = function () { boot(); };
 
   /* ---------- home ---------- */
-  function start(words) { state.words = (words || []).map(function (w) { w.id = String(w.id); return w; }); renderHome(); show("home"); runFind(); }
+  function start(words, speak) {
+    state.words = (words || []).map(function (w) { w.id = String(w.id); return w; });
+    state.speak = speak || {};
+    var pend = load(PEND_KEY, []); if (pend.length) { applyLocal(pend); flushPending(); }
+    renderHome(); show("home"); runFind();
+  }
   function inSkill(w) { return state.skill === "all" || w.skill === state.skill; }
   function pool() { return state.words.filter(function (w) { return inSkill(w) && (state.source === "all" || (w.source || "Other") === state.source); }); }
   function weakPool() { return pool().filter(function (w) { return weak[w.id] > 0; }).sort(function (a, b) { return weak[b.id] - weak[a.id]; }); }
@@ -345,6 +409,7 @@ mark{background:color-mix(in srgb,var(--red) 22%,transparent);color:inherit;bord
       return '<button class="mode" data-mode="' + m.id + '"' + (p.length ? "" : " disabled") + "><b>" + esc(m.name) + "</b><span>" + esc(m.desc) + "</span></button>";
     }).join("");
     $("modes").innerHTML = html;
+    renderSpeak();
     Array.prototype.forEach.call(document.querySelectorAll("[data-len]"), function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-len") === state.len)); });
     renderList();
   }
@@ -359,6 +424,8 @@ mark{background:color-mix(in srgb,var(--red) 22%,transparent);color:inherit;bord
     if (w.forms) h += '<p><span class="lab">Forms</span>' + esc(w.forms) + "</p>";
     if (w.tip) h += '<p class="tip"><span class="lab">Tip</span>' + esc(w.tip) + "</p>";
     if (w.translation) h += '<p><span class="lab">RU · UZ</span>' + esc(w.translation) + "</p>";
+    if (w.questions && w.questions.length) h += '<p style="margin-bottom:0"><span class="lab">Use it in</span></p><ul class="qs">' + w.questions.map(function (q) { return "<li>" + esc(q) + "</li>"; }).join("") + "</ul>";
+    if (w.skill === "speaking") h += "<p>" + stageChip(w) + "</p>";
     h += '<p class="tag"><span class="dot" style="--c:' + COLOR[w.skill] + '"></span>' + esc(w.skill.charAt(0).toUpperCase() + w.skill.slice(1)) + (w.source ? " · " + esc(w.source) : "") + "</p>";
     return h + "</div>";
   }
@@ -602,6 +669,434 @@ mark{background:color-mix(in srgb,var(--red) 22%,transparent);color:inherit;bord
     else if (deck.flipped && (e.key === "2" || e.key === "ArrowRight")) mark2(true);
   });
   $("cclose").onclick = function () { deck = null; renderHome(); show("home"); };
+
+  /* ---------- speaking mode (Speaking section only) ---------- */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var STAGES = { 1: "Say it", 2: "Use it", 3: "Recall", 4: "Active" };
+  var PARTNAME = { say: "Say it", use: "Use it", recall: "Recall" };
+  var CAP = { say: 8, use: 5, roulette: 4, recall: 3 };
+  var MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+  var DAY = 864e5;
+
+  function sp(w) { return state.speak[w.id] || { stage: 1, uses: 0, used_qs: [], due: null }; }
+  function isDue(w) { var p = sp(w); return !p.due || Date.parse(p.due) <= Date.now(); }
+  function allSpeaking() { return state.words.filter(function (w) { return w.skill === "speaking"; }); }
+  function spWords() { return allSpeaking().filter(function (w) { return state.source === "all" || (w.source || "Other") === state.source; }); }
+  function fmtDay(d) { return new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short" }); }
+  function mmss(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+  function stageChip(w) {
+    var p = sp(w), t = p.stage === 3 ? "Recall " + (p.uses || 0) + "/3" : STAGES[p.stage] || "Say it";
+    var later = p.due && Date.parse(p.due) > Date.now();
+    return '<span class="stagechip"><span class="dot" style="--c:var(--S)"></span>' + esc(t + (later ? " · next " + fmtDay(p.due) : " · due now")) + "</span>";
+  }
+
+  /* progress: applied locally at once, logged to Supabase (queued if offline) */
+  function applyLocal(events) {
+    var now = Date.now();
+    events.forEach(function (e) {
+      var o = state.speak[e.id] || {}, p = { stage: o.stage || 1, uses: o.uses || 0, used_qs: (o.used_qs || []).slice(), tries: (o.tries || 0) + 1, passes: (o.passes || 0) + (e.ok ? 1 : 0) };
+      var due = o.due ? Date.parse(o.due) : now;
+      if (e.kind === "say") { if (e.ok && p.stage === 1) { p.stage = 2; due = now; } }
+      else if (e.kind === "use") { if (e.ok && p.stage <= 2) { p.stage = 3; due = now + DAY; } else if (!e.ok && p.stage <= 2) due = now; }
+      else if (e.kind === "recall") {
+        if (e.ok) {
+          if (!e.q || p.used_qs.indexOf(e.q) < 0) {
+            p.uses = Math.min(p.uses + 1, 3); if (e.q) p.used_qs.push(e.q);
+            if (p.uses >= 3) { p.stage = 4; due = now + 21 * DAY; } else { p.stage = Math.max(p.stage, 3); due = now + (p.uses === 1 ? 3 : 7) * DAY; }
+          } else due = now + DAY;
+        } else due = p.stage === 4 ? now + DAY : now;
+      }
+      p.due = new Date(due).toISOString();
+      state.speak[e.id] = p;
+    });
+  }
+  var flushing = false;
+  function flushPending() {
+    var pend = load(PEND_KEY, []);
+    if (!pend.length || flushing) return;
+    flushing = true;
+    fetch(LOG_API, { method: "POST", headers: { apikey: KEY, "content-type": "application/json" }, body: JSON.stringify({ code: load(CODE_KEY, ""), events: pend }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        flushing = false;
+        if (!j || !j.ok) return;
+        var rest = load(PEND_KEY, []).slice(pend.length);
+        store(PEND_KEY, rest.length ? rest : null);
+        state.speak = j.speak || {};
+        if (rest.length) { applyLocal(rest); flushPending(); }
+        if (!$("home").hidden) renderSpeak();
+      })
+      .catch(function () { flushing = false; });
+  }
+  function logEvents(events) {
+    if (!events || !events.length) return;
+    applyLocal(events);
+    store(PEND_KEY, load(PEND_KEY, []).concat(events));
+    flushPending();
+  }
+
+  /* home block */
+  function renderSpeak() {
+    var blk = $("speakblock"), on = state.skill === "speaking";
+    blk.hidden = !on;
+    if (!on) return;
+    var ws = spWords(), cnt = { 1: 0, 2: 0, 3: 0, 4: 0 }, due = { 1: 0, 2: 0, 3: 0, 4: 0 };
+    ws.forEach(function (w) { var s = sp(w).stage; cnt[s]++; if (isDue(w)) due[s]++; });
+    var recallDue = due[3] + due[4], totalDue = due[1] + due[2] + recallDue;
+    var adv = ws.filter(function (w) { return sp(w).stage >= 2; }).length;
+    $("speakinfo").textContent = ws.length ? (totalDue ? totalDue + " due today" : "nothing due today") : "";
+    $("ladder").innerHTML = [1, 2, 3, 4].map(function (s) {
+      return '<div class="rung' + (s < 4 && due[s] ? " on" : "") + '"><b>' + cnt[s] + "</b><span>" + STAGES[s] + (s < 4 && due[s] ? " · " + due[s] + " due" : "") + "</span></div>";
+    }).join("");
+    function d(n) { return n ? " · " + n + " due" : ""; }
+    var M = [
+      { id: "session", name: "Speaking session", desc: totalDue ? "Say → Use → Recall. Everything due today (" + totalDue + ")" : "Nothing due. Practise anyway", go: totalDue > 0, on: ws.length > 0 },
+      { id: "say", name: "Say it", desc: "Say the example sentence out loud" + d(due[1]), on: ws.length > 0 },
+      { id: "use", name: "Use it", desc: "Answer a question using the phrase" + d(due[2]), on: ws.length > 0 },
+      { id: "recall", name: "Recall", desc: "Question only. Use your phrases unprompted" + d(recallDue), on: ws.length > 0 },
+      { id: "roulette", name: "Roulette", desc: adv >= 2 ? "2 phrases, 1 answer" : "Unlocks when 2 phrases reach Use it", on: adv >= 2 }
+    ];
+    $("smodes").innerHTML = M.map(function (m) {
+      return '<button class="mode' + (m.go ? " go" : "") + '" data-speak="' + m.id + '"' + (m.on ? "" : " disabled") + "><b>" + esc(m.name) + "</b><span>" + esc(m.desc) + "</span></button>";
+    }).join("");
+    $("srnote").textContent = SR ? "A phrase counts as learned after you use it, unprompted, in 3 answers to 3 different questions. The mic works best in Chrome." : "This browser can't turn speech into text, so you'll type your answers here. Open the page in Chrome to use the mic.";
+  }
+  document.addEventListener("click", function (e) { var t = e.target.closest("[data-speak]"); if (t && !t.disabled) beginSpeak(t.getAttribute("data-speak")); });
+
+  /* phrase matching: tolerant of tense, contractions, pronouns and a couple of inserted words */
+  var PRON = { i: 1, you: 1, we: 1, they: 1, he: 1, she: 1, people: 1, one: 1, someone: 1 };
+  var BE = { is: 1, am: 1, are: 1, was: 1, were: 1, be: 1, been: 1, being: 1 };
+  var IRR = { took: "take", taken: "take", taking: "take", takes: "take", thought: "think", thinks: "think", thinking: "think", went: "go", gone: "go", goes: "go", going: "go", had: "have", has: "have", having: "have", made: "make", got: "get", gotten: "get", knew: "know", known: "know", saw: "see", seen: "see", came: "come", gave: "give", given: "give", found: "find", felt: "feel", kept: "keep", held: "hold", brought: "bring", ran: "run", said: "say", told: "tell", left: "leave", meant: "mean", means: "mean", turned: "turn", turns: "turn" };
+  function toks(s) {
+    s = String(s || "").toLowerCase().replace(/[‘’ʼ`]/g, "'")
+      .replace(/n't\b/g, " not").replace(/'s\b/g, " is").replace(/'re\b/g, " are").replace(/'m\b/g, " am").replace(/'ve\b/g, " have").replace(/'ll\b/g, " will").replace(/'d\b/g, " would");
+    return s.replace(/[^a-z\s]/g, " ").split(/\s+/).filter(Boolean);
+  }
+  function canon(t) {
+    if (PRON[t]) return "@p";
+    if (BE[t]) return "@be";
+    t = IRR[t] || t;
+    if (t.length >= 4) t = /ies$/.test(t) ? t.slice(0, -3) + "y" : t.replace(/(ing|ed|es|s)$/, "");
+    if (t.length >= 4) t = t.replace(/e$/, "");
+    return t;
+  }
+  function core(w, useGap) {
+    var s = useGap && w.gap_answer ? w.gap_answer : w.word;
+    s = String(s).replace(/\(.*?\)/g, " ");
+    if (s.indexOf("+") > -1) s = s.split("+")[0];
+    var t = toks(s);
+    while (t.length > 1 && /^(a|an|the|be|to|it)$/.test(t[0])) t.shift();
+    return t.map(canon);
+  }
+  function tokMap(text) {
+    var raw = String(text || "").split(/\s+/).filter(Boolean), t = [];
+    raw.forEach(function (w, i) { toks(w).forEach(function (x) { t.push({ c: canon(x), r: i }); }); });
+    return { raw: raw, t: t };
+  }
+  function findIn(text, P) {
+    var m = tokMap(text), T = m.t;
+    if (!P.length) return null;
+    for (var s = 0; s < T.length; s++) {
+      if (T[s].c !== P[0]) continue;
+      var j = 1, k = s + 1, gap = 0;
+      while (j < P.length && k < T.length) { if (T[k].c === P[j]) { j++; gap = 0; } else if (++gap > 2) break; k++; }
+      if (j === P.length) return { a: T[s].r, b: T[k - 1].r };
+    }
+    return null;
+  }
+  function markText(text, hits) {
+    var raw = String(text || "").split(/\s+/).filter(Boolean);
+    return raw.map(function (w, i) {
+      var on = hits.some(function (h) { return i >= h.a && i <= h.b; });
+      return on ? '<span class="hl">' + esc(w) + "</span>" : esc(w);
+    }).join(" ");
+  }
+
+  /* recorder: browser speech recognition, restarts itself when the browser cuts it off */
+  var curRec = null;
+  function stopRec() { if (curRec) { curRec.silent = true; if (curRec.on) curRec.stop(); else curRec.fin(); } }
+  function recStart(limit, onText, onTick, onStop) {
+    if (!SR) return null;
+    var R = { on: true, final: "", interim: "", err: null, done: false, starts: [] }, t0 = Date.now(), timer;
+    function fin() {
+      if (R.done) return; R.done = true; clearInterval(timer);
+      if (R.interim) { R.final += (R.final ? " " : "") + R.interim; R.interim = ""; }
+      if (curRec === R) curRec = null;
+      if (!R.silent) onStop(R);
+    }
+    function mk() {
+      var sr = new SR();
+      sr.lang = "en-GB"; sr.continuous = true; sr.interimResults = true; sr.maxAlternatives = 1;
+      sr.onresult = function (ev) {
+        var interim = "";
+        for (var i = ev.resultIndex; i < ev.results.length; i++) {
+          var res = ev.results[i];
+          if (res.isFinal) R.final += (R.final ? " " : "") + res[0].transcript.trim();
+          else interim += res[0].transcript;
+        }
+        R.interim = interim.trim();
+        if (!R.silent) onText(R);
+      };
+      sr.onerror = function (ev) {
+        if (/not-allowed|service-not-allowed|audio-capture/.test(ev.error)) { R.err = "mic"; R.on = false; }
+        else if (ev.error === "network") R.err = "network";
+      };
+      sr.onend = function () {
+        if (R.interim) { R.final += (R.final ? " " : "") + R.interim; R.interim = ""; }
+        var n = Date.now(); R.starts = R.starts.filter(function (x) { return n - x < 4000; });
+        if (R.on && R.starts.length < 5) { try { R.starts.push(n); R.sr = mk(); R.sr.start(); return; } catch (e) { R.on = false; } }
+        fin();
+      };
+      return sr;
+    }
+    try { R.sr = mk(); R.starts.push(Date.now()); R.sr.start(); } catch (e) { return null; }
+    R.fin = fin;
+    R.stop = function () { R.on = false; try { R.sr.stop(); } catch (e) {} setTimeout(fin, 1500); };
+    timer = setInterval(function () {
+      var left = Math.max(0, limit - (Date.now() - t0) / 1000);
+      if (!R.silent) onTick(left);
+      if (left <= 0 && R.on) R.stop();
+    }, 250);
+    curRec = R;
+    return R;
+  }
+
+  /* session */
+  var ss = null;
+  function partOf(q) { var m = /^P([123])/i.exec(q || ""); return m ? +m[1] : 3; }
+  function limitFor(kind, q) { var p = partOf(q); if (kind === "say") return 20; if (kind === "use") return p === 1 ? 30 : p === 2 ? 60 : 45; return p === 1 ? 30 : p === 2 ? 120 : 60; }
+  function stageFits(kind, s) { return kind === "say" ? s === 1 : kind === "use" ? s === 2 : s >= 3; }
+  function pickQ(w, kind) {
+    var qs = (w.questions || []).filter(Boolean);
+    if (!qs.length) return "P3: Tell me about something that happened to you recently.";
+    if (kind === "recall") { var used = sp(w).used_qs || [], fresh = qs.filter(function (q) { return used.indexOf(q) < 0; }); if (fresh.length) qs = fresh; }
+    return qs[Math.floor(Math.random() * qs.length)];
+  }
+  function snapshot() { var o = {}; allSpeaking().forEach(function (w) { o[w.id] = sp(w).stage; }); return o; }
+  function buildItems(kind) {
+    var cap = (ss.caps && ss.caps[kind]) || CAP[kind];
+    if (kind === "roulette") {
+      var pool = shuffle(spWords().filter(function (w) { return sp(w).stage >= 2; })), out = [];
+      for (var i = 0; i + 1 < pool.length && out.length < cap; i += 2) out.push({ kind: "use", ws: [pool[i], pool[i + 1]], q: pickQ(pool[i], "use") });
+      return out;
+    }
+    var ws = spWords().filter(function (w) { return !ss.done[kind + ":" + w.id]; }), list;
+    if (ss.strict) list = shuffle(ws.filter(function (w) { return isDue(w) && stageFits(kind, sp(w).stage); }));
+    else {
+      var t1 = ws.filter(function (w) { return isDue(w) && stageFits(kind, sp(w).stage); });
+      var t2 = ws.filter(function (w) { return stageFits(kind, sp(w).stage); });
+      list = shuffle(t1.length ? t1 : t2.length ? t2 : ws);
+    }
+    return list.slice(0, cap).map(function (w) { return { kind: kind, ws: [w], q: kind === "say" ? null : pickQ(w, kind) }; });
+  }
+  function beginSpeak(mode) {
+    stopRec();
+    var ws = spWords();
+    if (!ws.length) return;
+    var totalDue = ws.filter(isDue).length;
+    ss = { mode: mode, parts: mode === "session" ? ["say", "use", "recall"] : [mode], strict: mode === "session" && totalDue > 0, items: [], i: 0, results: [], before: snapshot(), done: {} };
+    if (mode === "session" && !ss.strict) { ss.parts = ["use", "recall"]; ss.caps = { use: 3, recall: 2 }; }
+    nextPart();
+  }
+  function nextPart() {
+    while (ss.parts.length) {
+      var kind = ss.parts.shift(), items = buildItems(kind);
+      if (items.length) { ss.items = items; ss.i = 0; show("speak"); askSpeak(); return; }
+    }
+    speakDone();
+  }
+  function qHTML(q) { var m = /^P([123]):\s*/i.exec(q || ""); return m ? '<span class="part">Part ' + m[1] + "</span>" + esc(q.slice(m[0].length)) : esc(q); }
+
+  function askSpeak() {
+    stopRec();
+    var it = ss.items[ss.i], w = it.ws[0], limit = limitFor(it.kind, it.q), h = "";
+    it.events = null;
+    $("sbar").style.width = (ss.i / ss.items.length * 100) + "%";
+    $("scnt").textContent = (ss.i + 1) + " / " + ss.items.length;
+    h += '<p class="qkind"><span class="dot" style="--c:var(--S)"></span>' + PARTNAME[it.kind] + (it.ws.length > 1 ? " · Roulette" : "") + (ss.mode === "session" ? " · Session" : "") + "</p>";
+    if (it.kind === "say") {
+      var parts = String(w.gap_sentence || "_____").split("_____");
+      h += '<p class="prompt">' + esc(parts[0]) + '<span class="gap" id="gapph">&nbsp;</span>' + esc(parts.slice(1).join("_____")) + "</p>";
+      h += '<p class="mute" style="margin:-6px 0 4px">' + esc(w.meaning) + "</p>";
+      h += '<div class="srow" style="margin-top:4px"><button class="chip" id="showph" type="button">Show phrase</button></div>';
+      h += '<p class="mute" style="margin:0 0 6px">Say the whole sentence out loud, with the missing phrase.</p>';
+    } else {
+      h += '<p class="sq">' + qHTML(it.q) + "</p>";
+      if (it.kind === "use") {
+        h += '<div class="targets">' + it.ws.map(function (x) { return '<span class="target">' + esc(x.word) + "<small>" + esc(x.meaning) + "</small></span>"; }).join("") + "</div>";
+        h += '<p class="mute" style="margin:-4px 0 6px">Answer out loud. Use ' + (it.ws.length > 1 ? "both phrases" : "the phrase") + " naturally, then keep talking.</p>";
+      } else h += '<p class="mute" style="margin:0 0 6px">Answer as in the exam. No phrases shown: bring in the ones you know.</p>';
+    }
+    h += '<div class="recbox"><button class="mic" id="mic" aria-label="Start speaking">' + MIC + '</button><div><div class="clock" id="clock">' + mmss(limit) + '</div><div class="clockbar"><i id="clockbar"></i></div><p class="mute" id="recmsg" style="margin:6px 0 0;font-size:15px">' + (SR ? "Tap the mic and speak" : "Type your answer below") + "</p></div></div>";
+    if (SR && it.kind === "recall" && partOf(it.q) === 2) h += '<div class="srow"><button class="chip" id="prep" type="button">Think first · 1 min</button></div>';
+    h += '<div class="live" id="live" hidden></div>';
+    h += '<div id="after"' + (SR ? " hidden" : "") + '><textarea class="tx" id="tx" placeholder="' + (SR ? "" : "Type what you would say") + '"></textarea>' + (SR ? '<p class="mute" style="font-size:15px;margin:4px 0 0">Fix only words the mic misheard.</p>' : "") + '<div class="srow"><button class="btn" id="check">Check</button>' + (SR ? '<button class="btn ghost" id="again">Record again</button>' : "") + "</div></div>";
+    h += '<div class="srow">' + (SR ? '<button class="chip" id="typeinstead" type="button">Type instead</button>' : "") + '<button class="chip" id="skip" type="button">Skip</button></div>';
+    h += '<div id="sfb"></div>';
+    $("sbody").innerHTML = h;
+    window.scrollTo(0, 0);
+    wireItem(it, limit);
+  }
+
+  function wireItem(it, limit) {
+    var R = null, prepTimer = null;
+    function showAfter(t) { $("after").hidden = false; if (t != null) $("tx").value = t; }
+    function setClock(left) { $("clock").textContent = mmss(left); $("clockbar").style.width = (left / limit * 100) + "%"; }
+    function startRec() {
+      clearInterval(prepTimer);
+      if ($("prep")) $("prep").hidden = true;
+      $("after").hidden = true; $("live").hidden = false; $("live").innerHTML = '<span class="interim">Listening…</span>';
+      setClock(limit);
+      R = recStart(limit, function (r) {
+        $("live").innerHTML = esc(r.final) + (r.interim ? ' <span class="interim">' + esc(r.interim) + "</span>" : "");
+      }, setClock, function (r) {
+        if (!$("mic")) return;
+        $("mic").classList.remove("live"); $("mic").setAttribute("aria-label", "Start speaking");
+        $("live").hidden = true;
+        if (r.err === "mic") { $("recmsg").textContent = "The microphone is blocked. Allow it for this site, or type instead."; showAfter($("tx").value); return; }
+        var t = r.final.trim();
+        $("recmsg").textContent = t ? "Done. Check it, or record again." : (r.err === "network" ? "Speech service unreachable. Type instead, or try again." : "Didn't catch anything. Try again, a bit closer to the mic.");
+        showAfter(t);
+      });
+      if (R) { $("mic").classList.add("live"); $("mic").setAttribute("aria-label", "Stop"); $("recmsg").textContent = "Listening. Tap to stop."; }
+      else { $("recmsg").textContent = "Couldn't start the mic. Type instead."; showAfter(); }
+    }
+    $("mic").onclick = function () { if (!SR) { $("tx").focus(); return; } if (R && R.on) R.stop(); else startRec(); };
+    if ($("again")) $("again").onclick = startRec;
+    if ($("typeinstead")) $("typeinstead").onclick = function () { if (R && R.on) R.stop(); $("live").hidden = true; showAfter(); $("tx").focus(); };
+    if ($("prep")) $("prep").onclick = function () {
+      var b = this, end = Date.now() + 60000;
+      b.disabled = true;
+      prepTimer = setInterval(function () {
+        var left = (end - Date.now()) / 1000;
+        if (!$("prep")) return clearInterval(prepTimer);
+        b.textContent = "Thinking · " + mmss(left) + " · tap mic to start now";
+        if (left <= 0) { clearInterval(prepTimer); startRec(); }
+      }, 250);
+    };
+    if ($("showph")) $("showph").onclick = function () { $("gapph").textContent = it.ws[0].gap_answer || it.ws[0].word; this.disabled = true; };
+    $("skip").onclick = function () { clearInterval(prepTimer); stopRec(); advance(false); };
+    $("check").onclick = function () {
+      var t = $("tx").value.replace(/\s+/g, " ").trim();
+      if (!t) { $("tx").focus(); return; }
+      clearInterval(prepTimer);
+      checkSpeak(it, t);
+    };
+  }
+
+  function nextBtnHTML() { var last = ss.i === ss.items.length - 1 && !ss.parts.length; return '<button class="btn next" id="snext">' + (last ? "See results" : "Next") + "</button>"; }
+  function wireNext() {
+    $("snext").onclick = function () { advance(true); };
+    setTimeout(function () { var f = $("sfb"); if (f) f.scrollIntoView({ behavior: "smooth", block: "start" }); }, 30);
+  }
+  function advance(commit) {
+    var it = ss.items[ss.i];
+    if (commit && it.events) {
+      logEvents(it.events);
+      ss.results.push({ it: it, ok: it.pass });
+      it.ws.forEach(function (w) { ss.done[it.kind + ":" + w.id] = 1; });
+    }
+    ss.i++;
+    if (ss.i >= ss.items.length) nextPart(); else askSpeak();
+  }
+
+  function checkSpeak(it, text) {
+    $("check").disabled = true;
+    if (it.kind === "say") {
+      var w = it.ws[0], hit = findIn(text, core(w, true));
+      it.pass = !!hit;
+      it.events = [{ id: +w.id, kind: "say", ok: !!hit }];
+      var h = '<div class="fb ' + (hit ? "good" : "bad") + '"><p class="verdict">' + (hit ? "You said it" : "Not heard yet") + "</p>";
+      h += "<p>" + markText(text, hit ? [hit] : []) + "</p>";
+      if (!hit) h += "<p>The phrase is <b>" + esc(w.gap_answer || w.word) + "</b>. Record again, or move on and it comes back next session.</p>";
+      h += '<p class="ex">“' + esc(w.example || "") + "”</p>";
+      h += '<p>' + (w.ipa ? '<span class="ipa">' + esc(w.ipa) + "</span> " : "") + (canSpeak ? '<button class="chip" data-say="' + esc(w.example || w.word) + '">Hear the sentence</button>' : "") + "</p>";
+      if (w.tip) h += '<p class="tip"><span class="lab">Tip</span>' + esc(w.tip) + "</p>";
+      h += "</div>" + nextBtnHTML();
+      $("sfb").innerHTML = h; wireNext();
+      $("check").disabled = false;
+      return;
+    }
+    var local = {}, hits = [];
+    allSpeaking().forEach(function (w) { var m = findIn(text, core(w)); if (m) { local[w.id] = m; hits.push(m); } });
+    $("sfb").innerHTML = '<div class="fb"><p class="verdict">Checking…</p><p>' + markText(text, hits) + '</p><p class="mute">The AI check takes about 10 seconds.</p></div>';
+    fetch(SPEAK_FN, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ code: load(CODE_KEY, ""), mode: it.kind === "recall" ? "recall" : "use", question: it.q, transcript: text, targets: it.ws.map(function (w) { return +w.id; }) }) })
+      .then(function (r) { return r.json().catch(function () { return { error: "ai" }; }).then(function (j) { if (!r.ok || j.error) throw new Error(j.error || "ai"); return j; }); })
+      .then(function (j) { renderVerdict(it, text, local, hits, j, null); })
+      .catch(function (e) { renderVerdict(it, text, local, hits, null, e); })
+      .then(function () { if ($("check")) $("check").disabled = false; });
+  }
+
+  var VLAB = { natural: "Natural", awkward: "Awkward", wrong: "Wrong", missing: "Not used", fit: "Fits" };
+  function vRow(v, w, text) { return '<div class="v"><span class="badge ' + v + '">' + VLAB[v] + "</span><div><b>" + esc(w ? w.word : "") + "</b>" + (text ? "<br>" + text : "") + "</div></div>"; }
+  function renderVerdict(it, text, local, hits, r, err) {
+    var byId = {};
+    state.words.forEach(function (w) { byId[w.id] = w; });
+    var used = {};
+    if (r) (r.used || []).forEach(function (u) { used[String(u.id)] = u; });
+    else Object.keys(local).forEach(function (id) { used[id] = { verdict: "natural", quote: "", comment: "" }; });
+    var targets = it.ws.map(function (w) { return String(w.id); });
+    var nat = function (id) { return used[id] && used[id].verdict === "natural"; };
+    var ev = [], q = it.q;
+    if (it.kind === "use") targets.forEach(function (id) { ev.push({ id: +id, kind: "use", ok: nat(id) }); });
+    else targets.forEach(function (id) { ev.push({ id: +id, kind: "recall", ok: nat(id), q: q }); });
+    var others = Object.keys(used).filter(function (id) { return targets.indexOf(id) < 0; });
+    others.forEach(function (id) { if (nat(id)) ev.push({ id: +id, kind: "recall", ok: true, q: q }); });
+    it.events = ev;
+    var good = targets.filter(nat).length;
+    it.pass = good === targets.length;
+    var title = it.kind === "recall"
+      ? (it.pass ? "You remembered it" : others.some(nat) ? "Good, but not the target" : "Not yet")
+      : (it.pass ? (targets.length > 1 ? "Both used well" : "Used well") : good ? "One of two" : "Not yet");
+    var h = '<div class="fb ' + (it.pass ? "good" : "bad") + '"><p class="verdict">' + title + "</p>";
+    h += '<p class="lab" style="margin-top:8px">' + (it.kind === "recall" ? "The target was" : "Target" + (targets.length > 1 ? "s" : "")) + "</p>";
+    targets.forEach(function (id) {
+      var u = used[id];
+      h += vRow(u ? u.verdict : "missing", byId[id], u ? (u.quote ? '<span class="ex">“' + esc(u.quote) + "”</span> " : "") + esc(u.comment || "") : esc(it.kind === "recall" ? "You didn't bring it in." : "It wasn't in your answer."));
+    });
+    if (others.length) {
+      h += '<p class="lab" style="margin-top:12px">Also used, unprompted</p>';
+      others.forEach(function (id) { var u = used[id]; h += vRow(u.verdict, byId[id], (u.quote ? '<span class="ex">“' + esc(u.quote) + "”</span> " : "") + esc(u.comment || "")); });
+    }
+    if (r && r.fits && r.fits.length) {
+      h += '<p class="lab" style="margin-top:12px">Could have fitted</p>';
+      r.fits.forEach(function (f) { h += vRow("fit", byId[f.id], '<span class="ex">' + esc(f.line) + "</span>"); });
+    }
+    if (r && r.better) h += '<p class="lab" style="margin-top:12px">Better version</p><p class="ex">' + esc(r.better) + "</p>" + (canSpeak ? '<p><button class="chip" data-say="' + esc(r.better) + '">Hear it</button></p>' : "");
+    if (r && r.overall) h += '<p class="tip"><span class="lab">Overall</span>' + esc(r.overall) + "</p>";
+    if (!r) {
+      var m = String(err && err.message || "");
+      h += '<p class="mute">' + (m === "limit" ? "Today's AI check limit is used up." : m === "code" ? "The access code was refused. Reload the page." : "The AI check isn't available right now.") + " Counted on phrase match only.</p>";
+    }
+    h += '<details class="heard"><summary>What the mic heard</summary><p>' + markText(text, hits) + "</p></details>";
+    h += "</div>" + nextBtnHTML();
+    $("sfb").innerHTML = h; wireNext();
+  }
+
+  function speakDone() {
+    stopRec();
+    var after = snapshot(), moved = [], byId = {};
+    allSpeaking().forEach(function (w) { byId[w.id] = w; });
+    Object.keys(after).forEach(function (id) { if (ss.before[id] != null && after[id] > ss.before[id]) moved.push(id); });
+    var n = ss.results.length, ok = ss.results.filter(function (x) { return x.ok; }).length, h = "";
+    if (!n) h += '<p class="score">0</p><p class="mute">Nothing checked this time.</p>';
+    else {
+      h += '<p class="score">' + ok + " / " + n + "</p><p class=\"mute\">" + (ok === n ? "Every answer passed." : (n - ok) + " to try again. They come back next session.") + "</p>";
+    }
+    if (moved.length) {
+      h += '<div class="missed list">' + moved.map(function (id) {
+        var w = byId[id];
+        return '<div class="item"><div class="mrow"><span class="dot" style="--c:var(--S)"></span><b>' + esc(w.word) + '</b><span class="mute">' + esc(STAGES[ss.before[id]]) + " → " + esc(STAGES[after[id]]) + "</span></div></div>";
+      }).join("") + "</div>";
+    }
+    var next = allSpeaking().map(function (w) { return sp(w).due; }).filter(function (d) { return d && Date.parse(d) > Date.now(); }).sort()[0];
+    var dueNow = allSpeaking().filter(isDue).length;
+    h += '<p class="mute">' + (dueNow ? dueNow + " still due today." : next ? "Next phrases due " + fmtDay(next) + "." : "") + "</p>";
+    h += '<div class="donebtns"><button class="btn ghost" id="home3">Back to words</button></div>';
+    $("dbody").innerHTML = h; show("done");
+    $("home3").onclick = function () { ss = null; renderHome(); show("home"); };
+  }
+  $("sclose").onclick = function () { stopRec(); ss = null; renderHome(); show("home"); };
 
   boot();
 })();
