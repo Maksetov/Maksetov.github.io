@@ -37,7 +37,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 <div class="wrap">
 <div class="brand"><a class="wm" href="https://www.multilevelmks.uz" target="_blank" rel="noopener">Multi Level <b>MKS</b></a><a class="site" href="https://www.multilevelmks.uz" target="_blank" rel="noopener">www.multilevelmks.uz ↗</a></div>
 <h1>Task 1 practice - International tourist arrivals</h1>
-<p>Paste the report you wrote · get your band · practise your own mistakes · rewrite it at a higher band</p>
+<p>Paste the report you wrote · get your band · practise only your own mistakes · rewrite it at a higher band</p>
 </div>
 </header>
 
@@ -177,7 +177,11 @@ function paintDiag(){
   if(!st.dg){$("repbox").hidden=false;$("repsent").hidden=true;return}
   $("repbox").hidden=true;$("repsent").hidden=false;$("reptext").textContent=st.rep;
   const d=st.dg;
-  $("diag").innerHTML=`<div class="diag"><p class="bands">Your report: ${bandLine(d.bands)}</p><p style="margin:0 0 8px">${esc(d.summary)}</p><p style="margin:0"><b>To reach the next band:</b></p><ol>${(d.priorities||[]).slice(0,3).map(p=>`<li>${esc(p)}</li>`).join("")}</ol></div>`;
+  const n=needs(),p=d.parts;
+  const partLine=p?`<p style="margin:0 0 8px;font-size:16px">Introduction ${band(p.intro)}${p.intro>=9?" ✓":""} · Overview ${band(p.overview)}${p.overview>=9?" ✓":""} · Body ${band(p.body)}${p.body>=9?" ✓":""} · Figures ${p.figures_ok?"✓":"✗"}</p>`:"";
+  const skipped=[n.intro?"":"introduction",n.ov?"":"overview",n.body?"":"body paragraphs",n.graph?"":"figures"].filter(Boolean);
+  const pr=(d.priorities||[]).slice(0,3);
+  $("diag").innerHTML=`<div class="diag"><p class="bands">Your report: ${bandLine(d.bands)}</p>${partLine}<p style="margin:0 0 8px">${esc(d.summary)}</p>${pr.length?`<p style="margin:0"><b>To reach the next band:</b></p><ol>${pr.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}${skipped.length&&!n.none?`<p class="mute" style="font-size:15px;margin:8px 0 0">Already band 9, so no practice: ${skipped.join(", ")}.</p>`:""}${n.none?`<p style="margin:8px 0 0"><b>Nothing to practise: your report is band 9.</b> Copy your result at the bottom and send it to your teacher.</p>`:""}</div>`;
 }
 $("send").addEventListener("click",async()=>{
   const raw=rep.value.trim(),b=$("send");
@@ -186,43 +190,57 @@ $("send").addEventListener("click",async()=>{
   b.disabled=true;b.textContent="Reading your report…";$("diag").innerHTML=`<p class="mute">An examiner is reading your report. This takes about half a minute.</p>`;
   const r=await ai({kind:"p-diagnose",text:raw},90000);
   b.disabled=false;b.textContent="Send my report";
-  if(r&&r.bands&&Array.isArray(r.sentences)){st.rep=raw;st.dg=r;save();paintDiag();buildAll();score();location.hash="";$("ex1").scrollIntoView({behavior:"smooth"});return}
+  if(r&&r.bands&&Array.isArray(r.sentences)){st.rep=raw;st.dg=r;save();paintDiag();buildAll();score();$("ex1").scrollIntoView({behavior:"smooth"});return}
   $("diag").innerHTML=`<p>${esc(errNote(r&&r.error))} Your report is still here, so nothing is lost.</p>`;
 });
 
 // ---------- the rest of the page, built from the diagnosis ----------
-let ITEMS=[],WRITES=[{key:"b1"},{key:"b2"},{key:"full"}];
+let ITEMS=[],WRITES=[];
+function needs(){
+  const d=st.dg,p=d&&d.parts;
+  if(!d)return {};
+  const n=p?{graph:!p.figures_ok,intro:p.intro<9,ov:p.overview<9,body:p.body<9,full:Number(d.bands.overall)<9}:{graph:true,intro:true,ov:true,body:true,full:true};
+  n.fix=(d.sentences||[]).length>0;n.drills=(d.drills||[]).filter(k=>P.drills[k]).length>0;
+  n.none=!(n.graph||n.intro||n.ov||n.body||n.full||n.fix||n.drills);
+  return n;
+}
 function buildItems(){
-  const d=st.dg;ITEMS=[];
+  const d=st.dg,n=needs();ITEMS=[];
+  WRITES=[...(n.body?[{key:"b1"},{key:"b2"}]:[]),...(n.full?[{key:"full"}]:[])];
   (d.sentences||[]).forEach((s,i)=>ITEMS.push({id:"f"+(i+1),sec:3,h:"Fix your sentences",d:"Rewrite your own sentence so it is accurate and band 9. Keep your idea.",g:s.text,tags:s.problems,q:`Problems found: ${s.problems}. Hint: ${s.hint}`,ans:s.model,x:s.hint}));
-  let dr=(d.drills||[]).filter(k=>P.drills[k]);if(!dr.length)dr=Object.keys(P.drills);
-  dr.forEach(k=>{const x=P.drills[k];ITEMS.push({id:"d-"+k,sec:4,h:"Practise your weak points",d:"Write one sentence about the graph.",qh:x.qh,q:x.q,g:x.g,ans:x.ans,x:x.x})});
-  ITEMS.push({id:"intro",sec:5,h:"The introduction",d:"Paraphrase the task in one sentence.",qh:P.intro.q,q:P.intro.q.replace(/\*/g,""),ans:P.intro.ans,x:P.intro.x});
-  ITEMS.push({id:"ov",sec:6,h:"The overview",d:"Two sentences, starting with Overall. No figures.",qh:P.overview.q,q:P.overview.q,ans:P.overview.ans,x:P.overview.x});
+  (d.drills||[]).filter(k=>P.drills[k]).forEach(k=>{const x=P.drills[k];ITEMS.push({id:"d-"+k,sec:4,h:"Practise your weak points",d:"Write one sentence about the graph.",qh:x.qh,q:x.q,g:x.g,ans:x.ans,x:x.x})});
+  if(n.intro)ITEMS.push({id:"intro",sec:5,h:"The introduction",d:"Paraphrase the task in one sentence.",qh:P.intro.q,q:P.intro.q.replace(/\*/g,""),ans:P.intro.ans,x:P.intro.x});
+  if(n.ov)ITEMS.push({id:"ov",sec:6,h:"The overview",d:"Two sentences, starting with Overall. No figures.",qh:P.overview.q,q:P.overview.q,ans:P.overview.ans,x:P.overview.x});
 }
 const itemHTML=it=>`<div class="it" data-id="${it.id}"><p class="q"><span class="n">${it.id.startsWith("f")?it.id.slice(1):"•"}</span>${it.qh?md(it.qh):""}</p>${it.g?`<p class="g">${esc(it.g)}</p>`:""}${it.tags?`<span class="tags">To fix: ${esc(it.tags)}</span>`:""}<div class="row"><textarea class="ans" rows="1" aria-label="Your answer" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done"></textarea><button class="btn chk" type="button">Check</button></div><p class="fb" aria-live="polite"></p><div class="mdl" hidden></div></div>`;
 const writeHTML=(k,label,minh)=>`<div class="it wrt" data-w="${k}"><label class="mute" style="font-size:15px" for="w-${k}">${label}</label><textarea id="w-${k}" class="wt" autocomplete="off" autocapitalize="sentences" spellcheck="false" style="min-height:${minh}px"></textarea><p class="wc"></p><div class="acts"><button class="btn wchk" type="button">Check with AI</button><button class="btn ghost wmod" type="button" hidden>Show model answer</button></div><div class="wfb" aria-live="polite"></div><div class="wmods" hidden></div></div>`;
 function buildAll(){
-  if(!st.dg){$("exs").innerHTML=`<section class="task locked"><h2>Exercises 2–9</h2><p>They appear here after you send your report.</p></section>`;return}
+  if(!st.dg){$("exs").innerHTML=`<section class="task locked"><h2>Your exercises</h2><p>They appear here after you send your report.</p></section>`;return}
   buildItems();
-  const sec=(n,h,p,body)=>`<section class="task" id="ex${n}"><h2>Exercise ${n} · ${esc(h)}</h2><p>${p}</p>${body}</section>`;
+  const n=needs();let num=1;
+  const sec=(h,p,body)=>{num++;return `<section class="task" id="ex-${h.toLowerCase().replace(/[^a-z0-9]+/g,"-")}"><h2>Exercise ${num} · ${esc(h)}</h2><p>${p}</p>${body}</section>`};
   const fixes=ITEMS.filter(i=>i.sec===3),drills=ITEMS.filter(i=>i.sec===4);
   const names=Object.keys(P.data);
-  $("exs").innerHTML=
-    sec(2,"Read the graph","Read every line at every year before you write. Within 2 million counts.",
-      `<div class="it" id="t1"><table class="dt"><thead><tr><th>Millions</th>${P.years.map(y=>`<th>${y}</th>`).join("")}</tr></thead><tbody>${names.map((k,r)=>`<tr><td>${esc(k)}</td>${P.years.map((y,c)=>`<td><input inputmode="numeric" maxlength="3" aria-label="${esc(k)} ${y}" data-k="${r}-${c}"></td>`).join("")}</tr>`).join("")}</tbody></table><div class="acts"><button class="btn" id="tchk" type="button">Check my readings</button></div><p class="fb" id="tfb" aria-live="polite"></p><div id="texact" hidden><p class="mute" style="font-size:15px;margin:6px 0 4px">Exact figures (also under the Graph button now):</p>${EXACT}</div></div>`)+
-    sec(3,"Fix your sentences",fixes.length?"These are your own sentences. Rewrite each one so it is accurate and band 9. Keep your idea; fix what the tag says.":"No sentences to fix: the AI found nothing below band 9.",fixes.map(itemHTML).join(""))+
-    sec(4,"Practise your weak points","One sentence each. The AI chose these skills from your report.",drills.map(itemHTML).join(""))+
-    sec(5,"The introduction","Paraphrase the task in one sentence.",ITEMS.filter(i=>i.sec===5).map(itemHTML).join(""))+
-    sec(6,"The overview","Two sentences, starting with Overall. No figures. Every region, and the features that stand out most.",ITEMS.filter(i=>i.sec===6).map(itemHTML).join(""))+
-    sec(7,"Body 1",`${esc(P.grouping.split(". Body 2")[0])}. Three or four sentences with figures. Checked sentence by sentence.`,writeHTML("b1","Your Body 1 (saved on this device)",150))+
-    sec(8,"Body 2",`${esc("Body 2"+P.grouping.split(". Body 2")[1])} Three or four sentences with figures.`,writeHTML("b2","Your Body 2 (saved on this device)",150))+
-    sec(9,"Rewrite the whole report","Write the full report again: introduction, overview, Body 1, Body 2. At least 150 words. Write it fresh, then compare your new band with your first one.",writeHTML("full","Your new report (saved on this device)",320)+`<div id="cmp"></div>`);
+  let html="";
+  if(n.graph)html+=sec("Read the graph","Some of your figures were wrong or invented. Read every line at every year before you write. Within 2 million counts.",
+      `<div class="it" id="t1"><table class="dt"><thead><tr><th>Millions</th>${P.years.map(y=>`<th>${y}</th>`).join("")}</tr></thead><tbody>${names.map((k,r)=>`<tr><td>${esc(k)}</td>${P.years.map((y,c)=>`<td><input inputmode="numeric" maxlength="3" aria-label="${esc(k)} ${y}" data-k="${r}-${c}"></td>`).join("")}</tr>`).join("")}</tbody></table><div class="acts"><button class="btn" id="tchk" type="button">Check my readings</button></div><p class="fb" id="tfb" aria-live="polite"></p><div id="texact" hidden><p class="mute" style="font-size:15px;margin:6px 0 4px">Exact figures (also under the Graph button now):</p>${EXACT}</div></div>`);
+  if(fixes.length)html+=sec("Fix your sentences","These are your own sentences. Rewrite each one so it is accurate and band 9. Keep your idea; fix what the tag says.",fixes.map(itemHTML).join(""));
+  if(drills.length)html+=sec("Practise your weak points","One sentence each. The AI chose these skills from your report.",drills.map(itemHTML).join(""));
+  if(n.intro)html+=sec("The introduction","Paraphrase the task in one sentence.",ITEMS.filter(i=>i.sec===5).map(itemHTML).join(""));
+  if(n.ov)html+=sec("The overview","Two sentences, starting with Overall. No figures. Every region, and the features that stand out most.",ITEMS.filter(i=>i.sec===6).map(itemHTML).join(""));
+  if(n.body){
+    html+=sec("Body 1",`${esc(P.grouping.split(". Body 2")[0])}. Three or four sentences with figures. Checked sentence by sentence.`,writeHTML("b1","Your Body 1 (saved on this device)",150));
+    html+=sec("Body 2",`${esc("Body 2"+P.grouping.split(". Body 2")[1])} Three or four sentences with figures.`,writeHTML("b2","Your Body 2 (saved on this device)",150));
+  }
+  if(n.full)html+=sec("Rewrite the whole report","Write the full report again: introduction, overview, Body 1, Body 2. At least 150 words. Write it fresh, then compare your new band with your first one.",writeHTML("full","Your new report (saved on this device)",320)+`<div id="cmp"></div>`);
+  if(n.none)html=`<section class="task"><h2>Nothing to practise</h2><p>Your report is already band 9 in every part. Copy your result below and send it to your teacher.</p></section>`;
+  $("exs").innerHTML=html;
   wire();
 }
 
 // ---------- wiring ----------
 function wire(){
+  if($("tchk")){
   const cells=[...document.querySelectorAll(".dt input")];
   const truth=k=>{const [r,c]=k.split("-").map(Number);return Object.values(P.data)[r][c]};
   cells.forEach(i=>{i.value=st.c[i.dataset.k]??"";i.addEventListener("input",()=>{i.value=i.value.replace(/[^\d]/g,"");st.c[i.dataset.k]=i.value;i.classList.remove("bad","good");save()})});
@@ -233,8 +251,9 @@ function wire(){
     if(!bad&&!empty){st.t="ok";paintT();score();save();return}
     $("tfb").innerHTML=`<span class="pen">✗</span>${empty?`${empty} empty. `:""}${bad?`${bad} reading${bad>1?"s are":" is"} more than 2 million off. Look again at where each point sits between the gridlines.`:""} <button class="link" id="tshow" type="button">Show exact figures</button>`;save();
   });
-  $("ex2").addEventListener("click",e=>{if(e.target.id==="tshow"){st.tm=true;paintT();save()}});
+  $("t1").addEventListener("click",e=>{if(e.target.id==="tshow"){st.tm=true;paintT();save()}});
   paintT();
+  }
   ITEMS.forEach(it=>{const d=el(it.id);d.querySelector(".ans").value=st.v[it.id]||"";paintI(it.id)});
   WRITES.forEach(w=>{const t=wEl(w.key).querySelector(".wt");t.value=st.w[w.key]||"";wcount(w.key);paintW(w.key)});
   fitAll();
@@ -300,12 +319,13 @@ exs.addEventListener("input",e=>{const t=e.target;
 // ---------- score and result ----------
 function score(){
   if(!st.dg){$("sc").textContent="0";$("tot").textContent="–";$("rs").textContent="–";$("rm").textContent="Send your report";$("rmsg").textContent="";setRes();return}
-  const total=1+ITEMS.length+WRITES.length;
-  const ok=(st.t==="ok"?1:0)+ITEMS.filter(i=>st.s[i.id]==="ok").length+WRITES.filter(w=>st.ws[w.key]==="ok").length;
+  const g=needs().graph?1:0,total=g+ITEMS.length+WRITES.length;
+  if(!total){$("sc").textContent="0";$("tot").textContent="0";$("mt").style.width="100%";$("rs").textContent="9.0";$("rm").textContent="Band 9 report";$("rmsg").textContent="Nothing to practise.";setRes();return}
+  const ok=(g&&st.t==="ok"?1:0)+ITEMS.filter(i=>st.s[i.id]==="ok").length+WRITES.filter(w=>st.ws[w.key]==="ok").length;
   $("sc").textContent=ok;$("tot").textContent=total;$("mt").style.width=`${Math.round(ok/total*100)}%`;$("rs").textContent=`${ok}/${total}`;
   $("rm").textContent=ok===total?"Band 9 work":ok>=total*.8?"Nearly there":ok>=total*.5?"Getting there":"Keep going";
   const nb=parseBands(st.wr.full&&st.wr.full.overall);
-  $("rmsg").textContent=`First report: ${Number(st.dg.bands.overall).toFixed(1)}.`+(nb?` Rewrite: ${nb.overall.toFixed(1)}.`:" Rewrite: not checked yet.")+" A point counts only when the AI marks it band 9.";
+  $("rmsg").textContent=`First report: ${Number(st.dg.bands.overall).toFixed(1)}.`+(WRITES.some(w=>w.key==="full")?(nb?` Rewrite: ${nb.overall.toFixed(1)}.`:" Rewrite: not checked yet."):"")+" A point counts only when the AI marks it band 9.";
   setRes();
 }
 function topProblems(){const c={};(st.dg&&st.dg.sentences||[]).forEach(s=>String(s.problems||"").split(",").map(x=>x.trim().toLowerCase()).filter(Boolean).forEach(x=>c[x]=(c[x]||0)+1));return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([k,v])=>v>1?`${k} ×${v}`:k).join(", ")}
@@ -313,7 +333,10 @@ function setRes(){
   const n=($("nm").value||"").trim();
   if(!st.dg){$("res").textContent=`${n?n+": ":""}report not sent yet · ${P.title}`;return}
   const b=st.dg.bands,nb=parseBands(st.wr.full&&st.wr.full.overall);
-  $("res").textContent=`${n?n+": ":""}${P.title} · first report ${Number(b.overall).toFixed(1)} (TA ${band(b.ta)} CC ${band(b.cc)} LR ${band(b.lr)} GRA ${band(b.gra)}) · rewrite ${nb?nb.overall.toFixed(1)+` (TA ${band(nb.ta)} CC ${band(nb.cc)} LR ${band(nb.lr)} GRA ${band(nb.gra)})`:"not done"} · exercises ${$("sc").textContent}/${$("tot").textContent}${topProblems()?" · main problems: "+topProblems():""}`;
+  const first=`${P.title} · first report ${Number(b.overall).toFixed(1)} (TA ${band(b.ta)} CC ${band(b.cc)} LR ${band(b.lr)} GRA ${band(b.gra)})`;
+  if(needs().none){$("res").textContent=`${n?n+": ":""}${first} · nothing to practise`;return}
+  const rw=WRITES.some(w=>w.key==="full")?` · rewrite ${nb?nb.overall.toFixed(1)+` (TA ${band(nb.ta)} CC ${band(nb.cc)} LR ${band(nb.lr)} GRA ${band(nb.gra)})`:"not done"}`:"";
+  $("res").textContent=`${n?n+": ":""}${first}${rw} · exercises ${$("sc").textContent}/${$("tot").textContent}${topProblems()?" · main problems: "+topProblems():""}`;
 }
 $("nm").value=st.n||"";
 $("nm").addEventListener("input",()=>{st.n=$("nm").value;save();setRes()});
