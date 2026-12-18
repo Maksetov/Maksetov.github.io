@@ -400,7 +400,7 @@ details.heard summary{cursor:pointer;color:var(--mute);font-size:15px}
     if (w.context) h += '<p><span class="lab">From the text</span>' + esc(w.context) + "</p>";
     if (w.forms) h += '<p><span class="lab">Forms</span>' + esc(w.forms) + "</p>";
     if (w.tip) h += '<p class="tip"><span class="lab">Tip</span>' + esc(w.tip) + "</p>";
-    if (w.translation) h += '<p><span class="lab">RU · UZ</span>' + esc(w.translation) + "</p>";
+    if (w.translation) h += '<p><span class="lab">RU</span>' + esc(w.translation) + "</p>";
     if (w.questions && w.questions.length) h += '<p style="margin-bottom:0"><span class="lab">Use it in</span></p><ul class="qs">' + w.questions.map(function (q) { return "<li>" + esc(q) + "</li>"; }).join("") + "</ul>";
     h += '<p class="tag"><span class="dot" style="--c:' + COLOR[w.skill] + '"></span>' + esc(w.skill.charAt(0).toUpperCase() + w.skill.slice(1)) + (w.source ? " · " + esc(w.source) : "") + "</p>";
     return h + "</div>";

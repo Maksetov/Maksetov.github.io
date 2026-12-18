@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Speaking club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script src="/gate.js"></script>
+<style>
+/* Speaking club: one topic per link. Sheets live in Supabase and are only sent after the access code is checked server-side.
+   House style of the lesson pages: white paper, ink #14171c, red pen #d7263d, Archivo + Atkinson Hyperlegible. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#14171c,#eceef1);--mute:light-dark(#5b636e,#9ba4af);--line:light-dark(#d6dae0,#2e333b);--soft:light-dark(#f3f5f7,#1a1e24);--red:light-dark(#d7263d,#ff5d70);--green:light-dark(#137a4b,#4cd498);--amber:light-dark(#9a6700,#e3b341);--band:light-dark(#14171c,#08090b);--S:light-dark(#0f766e,#4fd1c5)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+.mute{color:var(--mute)}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+[hidden]{display:none!important}
+.btn{min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--line)}
+.chip{min-height:38px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:none;font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip svg{width:16px;height:16px}
+
+.top{background:var(--band);color:#f4f5f7;padding:clamp(24px,5vw,44px) 0 clamp(20px,4vw,30px)}
+.top h1{font-size:clamp(30px,6vw,46px);font-weight:800}
+.top p{margin:8px 0 0;color:#b6bdc6;font-size:16px}
+.brand{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;margin:0 0 clamp(16px,3vw,24px)}
+.brand a{color:inherit;text-decoration:none}
+.wm{font:800 15px/1 Archivo,sans-serif;letter-spacing:.09em;text-transform:uppercase}.wm b{color:#ff5d70;font-weight:800}
+.brand .site{color:#b6bdc6;font-size:14px;border-bottom:1px solid #4a515b;padding-bottom:1px}
+.warn{margin-top:12px;display:inline-block;padding:6px 12px;border-radius:8px;background:#d7263d;color:#fff;font-weight:700;font-size:15px}
+
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.nav a{flex:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:inherit;font-size:15px;font-weight:700}
+
+section.block{margin:34px 0}
+section.block > h2{font-size:26px;font-weight:800;margin-bottom:6px}
+section.block > .lead{color:var(--mute);margin:0 0 16px}
+.lab{font:700 12px/1 Archivo,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-right:8px}
+
+.card{border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 12px}
+.card p{margin:6px 0}
+.phr{font:800 21px/1.25 Archivo,system-ui,sans-serif}
+.stress{font-size:15px;letter-spacing:.02em;color:var(--S);font-weight:700}
+.ipa{font-family:"Lucida Sans Unicode","DejaVu Sans","Segoe UI",system-ui,sans-serif;color:var(--mute);font-size:16px}
+.ex{font-style:italic}
+.ru{color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.said{font-size:15px;margin:8px 0 0!important}
+.said.ok{color:var(--green)}.said.no{color:var(--red)}
+
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.step{padding:4px 10px;border-radius:999px;background:var(--soft);font-size:15px;font-weight:700}
+.arrow{color:var(--mute)}
+.qbox{padding:10px 14px;border-left:3px solid var(--S);background:var(--soft);border-radius:0 8px 8px 0;margin:8px 0;font-weight:700}
+.model{white-space:pre-line}
+.part{display:inline-block;font:700 12px/1 Archivo,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:6px;background:var(--soft);margin-right:8px;vertical-align:3px}
+
+.ex-h{font-size:20px!important;font-weight:800;margin:26px 0 4px!important}
+.gapq{font-size:18px}
+.gapq .g{display:inline-block;min-width:90px;border-bottom:2px solid var(--ink)}
+.inp{width:100%;height:46px;padding:0 12px;border:1.5px solid var(--line);border-radius:8px;background:inherit;margin-top:8px}
+textarea.tx{width:100%;min-height:96px;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:inherit;resize:vertical;margin-top:8px}
+.inp:focus,textarea.tx:focus{border-color:var(--ink);outline:none}
+.res{font-weight:700;margin:8px 0 0!important}
+.res.ok{color:var(--green)}.res.no{color:var(--red)}
+.score{font-weight:700}
+
+.targets{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.target{padding:6px 12px;border-radius:10px;border:1.5px solid var(--S);font-weight:700}
+.recbox{display:flex;align-items:center;gap:16px;margin:14px 0 8px}
+.mic{width:76px;height:76px;border-radius:50%;border:0;background:var(--S);color:#fff;display:grid;place-items:center;flex:none}
+.mic svg{width:32px;height:32px}
+.mic.live{background:var(--red);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px color-mix(in srgb,var(--red) 22%,transparent)}}
+.clock{font:800 30px/1 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.live{min-height:2.8em;padding:10px 12px;border-radius:10px;background:var(--soft);line-height:1.5}
+.live .interim{color:var(--mute)}
+.fb{border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px}
+.fb.good{border-color:var(--green)}.fb.bad{border-color:var(--red)}
+.v{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.badge{flex:none;min-width:76px;text-align:center;font:700 12px/1 Archivo,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:6px;border-radius:6px;border:1.5px solid currentColor;margin-top:2px}
+.badge.natural{color:var(--green)}.badge.awkward{color:var(--amber)}.badge.wrong,.badge.missing{color:var(--red)}
+
+/* examiner */
+.qlist{list-style:none;padding:0;margin:8px 0}
+.qlist li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:18px}
+.qlist li button{flex:none;width:28px;height:28px;border-radius:6px;border:1.5px solid var(--line);background:none;margin-top:1px}
+.qlist li.done{color:var(--mute);text-decoration:line-through}
+.qlist li.done button{background:var(--ink);border-color:var(--ink)}
+.timer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+.timer .clock{min-width:84px}
+.cue{border:2px solid var(--ink);border-radius:14px;padding:18px 20px;margin:8px 0}
+.cue h3{font-size:22px;margin-bottom:8px}
+.cue ul{margin:6px 0;padding-left:22px}
+.cue p{margin:6px 0}
+.full{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
+.full .cue{max-width:640px;width:100%;font-size:21px}
+.full .cue h3{font-size:28px}
+.ticks{display:flex;flex-wrap:wrap;gap:6px}
+
+.foot{background:var(--band);color:#f4f5f7;padding:clamp(28px,5vw,44px) 0;margin-top:40px}
+.foot .wm{color:inherit;text-decoration:none;display:inline-block;margin-bottom:12px}
+.foot p{margin:4px 0;color:#b6bdc6;font-size:15px}.foot p a{color:#f4f5f7;text-underline-offset:3px}
+.center{min-height:50vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><a class="wm" href="https://www.multilevelmks.uz" target="_blank" rel="noopener">Multi Level <b>MKS</b></a><a class="site" href="https://www.multilevelmks.uz" target="_blank" rel="noopener">www.multilevelmks.uz ↗</a></div>
+  <h1 id="title">Speaking club</h1>
+  <p id="sub">IELTS Speaking practice</p>
+  <span class="warn" id="warn" hidden></span>
+</div></header>
+<nav class="nav" id="nav" hidden><div class="wrap" id="navin"></div></nav>
+<main class="wrap" id="app"><div class="center"><p class="mute">Loading…</p></div></main>
+<footer class="foot"><div class="wrap">
+  <a class="wm" href="https://www.multilevelmks.uz" target="_blank" rel="noopener">Multi Level <b>MKS</b></a>
+  <p>IELTS and CEFR exam preparation by Mukhammeddiyar&nbsp;Maksetov</p>
+  <p><a href="https://www.multilevelmks.uz" target="_blank" rel="noopener">www.multilevelmks.uz</a> · <a href="https://t.me/multilevelmks" target="_blank" rel="noopener">Telegram: @multilevelmks</a></p>
+</div></footer>
+
+<script>
+(function () {
+  "use strict";
+  var API = "https://sbrxhhtroqyzbyvmfkvo.supabase.co/functions/v1/speaking-club";
+  var qs = new URLSearchParams(location.search), TOPIC = (qs.get("t") || "").toLowerCase(), SHEET = (qs.get("s") || "prep").toLowerCase();
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function load(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function code() { return window.mksCode ? window.mksCode() : ""; }
+  function api(body) {
+    return fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(Object.assign({ code: code(), topic: TOPIC }, body)) })
+      .then(function (r) { return r.json().catch(function () { return { error: "server" }; }).then(function (j) { j._status = r.status; return j; }); });
+  }
+  var ICON = {
+    hear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+    mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'
+  };
+
+  /* ---------- text to speech ---------- */
+  var canSpeak = "speechSynthesis" in window, voice = null;
+  function pickVoice() {
+    if (!canSpeak) return;
+    var vs = speechSynthesis.getVoices();
+    voice = vs.filter(function (v) { return /en-GB/i.test(v.lang); })[0] || vs.filter(function (v) { return /^en/i.test(v.lang); })[0] || null;
+  }
+  if (canSpeak) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+  function say(text, rate) {
+    if (!canSpeak) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-GB"; if (voice) u.voice = voice; u.rate = rate || 1;
+    speechSynthesis.speak(u);
+  }
+  function hearBtns(text) {
+    if (!canSpeak) return "";
+    return '<button class="chip" data-say="' + esc(text) + '">' + ICON.hear + 'Hear</button><button class="chip" data-say="' + esc(text) + '" data-slow="1">Slow</button>';
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-say]");
+    if (b) say(b.getAttribute("data-say"), b.hasAttribute("data-slow") ? 0.7 : 1);
+  });
+
+  /* ---------- speech recognition + phrase matching ---------- */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var PRON = { i: 1, you: 1, we: 1, they: 1, he: 1, she: 1, people: 1, one: 1, someone: 1 };
+  var BE = { is: 1, am: 1, are: 1, was: 1, were: 1, be: 1, been: 1, being: 1 };
+  var IRR = { took: "take", taken: "take", taking: "take", takes: "take", thought: "think", went: "go", gone: "go", had: "have", has: "have", made: "make", got: "get", knew: "know", known: "know", gave: "give", given: "give", kept: "keep", raised: "raise", cut: "cut", cutting: "cut", outweighs: "outweigh", outweighed: "outweigh" };
+  function toks(s) {
+    s = String(s || "").toLowerCase().replace(/[‘’ʼ`]/g, "'").replace(/[‐-―-]/g, " ")
+      .replace(/n't\b/g, " not").replace(/'s\b/g, " is").replace(/'re\b/g, " are").replace(/'m\b/g, " am").replace(/'ve\b/g, " have").replace(/'ll\b/g, " will").replace(/'d\b/g, " would");
+    return s.replace(/[^a-z\s]/g, " ").split(/\s+/).filter(Boolean);
+  }
+  function canon(t) {
+    if (PRON[t]) return "@p";
+    if (BE[t]) return "@be";
+    t = IRR[t] || t;
+    if (t.length >= 4) t = /ies$/.test(t) ? t.slice(0, -3) + "y" : t.replace(/(ing|ed|es|s)$/, "");
+    if (t.length >= 4) t = t.replace(/e$/, "");
+    return t;
+  }
+  function core(s) {
+    var t = toks(String(s || "").replace(/\(.*?\)/g, " ").replace(/…/g, " "));
+    while (t.length > 1 && /^(a|an|the|be|it)$/.test(t[0])) t.shift();
+    return t.map(canon);
+  }
+  function found(text, phrase) {
+    var P = core(phrase), T = [];
+    toks(text).forEach(function (x) { T.push(canon(x)); });
+    if (!P.length) return false;
+    for (var s = 0; s < T.length; s++) {
+      if (T[s] !== P[0]) continue;
+      var j = 1, k = s + 1, gap = 0;
+      while (j < P.length && k < T.length) { if (T[k] === P[j]) { j++; gap = 0; } else if (++gap > 2) break; k++; }
+      if (j === P.length) return true;
+    }
+    return false;
+  }
+  var curRec = null;
+  function stopRec() { if (curRec) { curRec.silent = true; if (curRec.on) curRec.stop(); else curRec.fin(); } }
+  function recStart(limit, continuous, onText, onTick, onStop) {
+    if (!SR) return null;
+    stopRec();
+    var R = { on: true, final: "", interim: "", err: null, done: false, starts: [] }, t0 = Date.now(), timer;
+    function fin() {
+      if (R.done) return; R.done = true; clearInterval(timer);
+      if (R.interim) { R.final += (R.final ? " " : "") + R.interim; R.interim = ""; }
+      if (curRec === R) curRec = null;
+      if (!R.silent) onStop(R);
+    }
+    function mk() {
+      var sr = new SR();
+      sr.lang = "en-GB"; sr.continuous = continuous; sr.interimResults = true; sr.maxAlternatives = 1;
+      sr.onresult = function (ev) {
+        var interim = "";
+        for (var i = ev.resultIndex; i < ev.results.length; i++) {
+          var res = ev.results[i];
+          if (res.isFinal) R.final += (R.final ? " " : "") + res[0].transcript.trim(); else interim += res[0].transcript;
+        }
+        R.interim = interim.trim();
+        if (!R.silent) onText(R);
+      };
+      sr.onerror = function (ev) {
+        if (/not-allowed|service-not-allowed|audio-capture/.test(ev.error)) { R.err = "mic"; R.on = false; }
+        else if (ev.error === "network") R.err = "network";
+      };
+      sr.onend = function () {
+        if (R.interim) { R.final += (R.final ? " " : "") + R.interim; R.interim = ""; }
+        var n = Date.now(); R.starts = R.starts.filter(function (x) { return n - x < 4000; });
+        if (continuous && R.on && R.starts.length < 5) { try { R.starts.push(n); R.sr = mk(); R.sr.start(); return; } catch (e) { R.on = false; } }
+        fin();
+      };
+      return sr;
+    }
+    try { R.sr = mk(); R.starts.push(Date.now()); R.sr.start(); } catch (e) { return null; }
+    R.fin = fin;
+    R.stop = function () { R.on = false; try { R.sr.stop(); } catch (e) {} setTimeout(fin, 1500); };
+    timer = setInterval(function () { var left = Math.max(0, limit - (Date.now() - t0) / 1000); if (!R.silent && onTick) onTick(left); if (left <= 0 && R.on) R.stop(); }, 250);
+    curRec = R;
+    return R;
+  }
+  function mmss(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+
+  /* "Say it": one short phrase, checked only for whether the browser understood it */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-sayit]");
+    if (!b) return;
+    var phrase = b.getAttribute("data-sayit"), out = b.closest(".card").querySelector(".said");
+    if (!SR) { out.className = "said no"; out.textContent = "This browser can't hear you. Open the page in Chrome to use the mic."; return; }
+    if (b.classList.contains("on")) { if (curRec) curRec.stop(); return; }
+    document.querySelectorAll("[data-sayit].on").forEach(function (x) { x.classList.remove("on"); });
+    b.classList.add("on"); out.className = "said"; out.textContent = "Listening… say the phrase.";
+    var R = recStart(7, false, function (r) { out.textContent = "Heard: " + (r.final + " " + r.interim).trim(); }, null, function (r) {
+      b.classList.remove("on");
+      var t = r.final.trim();
+      if (r.err === "mic") { out.className = "said no"; out.textContent = "The microphone is blocked. Allow it for this site."; return; }
+      if (!t) { out.className = "said no"; out.textContent = "Didn't catch anything. Try again."; return; }
+      var ok = found(t, phrase);
+      out.className = "said " + (ok ? "ok" : "no");
+      out.textContent = ok ? "Clear. The mic understood: \u201c" + t + "\u201d" : "The mic heard: \u201c" + t + "\u201d. Listen and try again.";
+    });
+    if (!R) { b.classList.remove("on"); out.className = "said no"; out.textContent = "Couldn't start the mic."; }
+  });
+  function sayBtn(phrase) { return '<button class="chip" data-sayit="' + esc(phrase) + '">' + ICON.mic + "Say it</button>"; }
+
+  /* ---------- load ---------- */
+  function boot() {
+    if (!TOPIC) { $("app").innerHTML = '<div class="center"><p class="mute">Open the link you were sent.</p></div>'; return; }
+    if (!code()) { setTimeout(boot, 400); return; }
+    api({ sheet: SHEET }).then(function (r) {
+      if (r.error === "code") { window.mksGate && window.mksGate.lock("That code isn't right. Enter it again."); setTimeout(boot, 600); return; }
+      if (r.error === "not_found") { $("app").innerHTML = '<div class="center"><p class="mute">This link doesn\'t open a sheet. Check you copied all of it.</p></div>'; return; }
+      if (!r.ok) { $("app").innerHTML = '<div class="center"><p class="mute">Couldn\'t load the sheet. Check your internet and reload.</p></div>'; return; }
+      document.title = r.title + " · Speaking club";
+      $("title").textContent = r.title;
+      if (r.kind === "prep") renderPrep(r.content); else renderExaminer(r.content, r.phrases || [], r.title);
+    }).catch(function () { $("app").innerHTML = '<div class="center"><p class="mute">Couldn\'t load the sheet. Check your internet and reload.</p></div>'; });
+  }
+
+  /* ---------- prep sheet ---------- */
+  var PREP = null;
+  function nav(items) {
+    $("navin").innerHTML = items.map(function (x) { return '<a href="#' + x[0] + '">' + esc(x[1]) + "</a>"; }).join("");
+    $("nav").hidden = false;
+  }
+  function qHTML(q) { var m = /^P([123]):\s*/i.exec(q || ""); return m ? '<span class="part">Part ' + m[1] + "</span>" + esc(q.slice(m[0].length)) : esc(q); }
+  function renderPrep(c) {
+    PREP = c;
+    $("sub").textContent = "Prep sheet · read it today, practise tomorrow";
+    nav([["phrases", "Phrases"], ["structures", "Structures"], ["frames", "Answer frames"], ["pron", "Pronunciation"], ["ex", "Exercises"]]);
+    var h = "";
+    h += '<section class="block" id="phrases"><h2>Phrases</h2><p class="lead">Capitals show the stressed syllables. Tap Hear, then Say it.</p>';
+    c.phrases.forEach(function (p) {
+      h += '<div class="card"><div class="phr">' + esc(p.p) + '</div><div class="stress">' + esc(p.stress) + '</div><div class="ipa">' + esc(p.ipa) + "</div>" +
+        "<p>" + esc(p.m) + '</p><p class="ex">' + esc(p.ex) + '</p><p class="ru"><span class="lab">RU</span>' + esc(p.ru) + "</p>" +
+        '<div class="row">' + hearBtns(p.stress.toLowerCase()) + sayBtn(p.stress.toLowerCase()) + (canSpeak ? '<button class="chip" data-say="' + esc(p.ex) + '">Hear the example</button>' : "") + '</div><p class="said"></p></div>';
+    });
+    h += "</section>";
+    h += '<section class="block" id="structures"><h2>Structures</h2><p class="lead">Three patterns that lift grammar range. Use each once or twice, not in every answer.</p>';
+    c.structures.forEach(function (s) {
+      h += '<div class="card"><div class="phr">' + esc(s.name) + '</div><p class="mute">' + esc(s.form) + "</p>" + s.ex.map(function (x) { return '<p class="ex">' + esc(x) + (canSpeak ? ' <button class="chip" data-say="' + esc(x) + '">' + ICON.hear + "</button>" : "") + "</p>"; }).join("") + '<p><span class="lab">Tip</span>' + esc(s.tip) + "</p></div>";
+    });
+    h += "</section>";
+    h += '<section class="block" id="frames"><h2>Answer frames</h2><p class="lead">How to build each answer. The two sample questions show the style; the real questions stay hidden until practice.</p>';
+    ["p1", "p2", "p3"].forEach(function (k) {
+      var f = c.frames[k];
+      h += '<div class="card"><div class="phr">' + esc(f.title) + '</div><div class="steps">' + f.steps.map(function (s, i) { return (i ? '<span class="arrow">→</span>' : "") + '<span class="step">' + esc(s) + "</span>"; }).join("") + "</div>" +
+        '<div class="qbox">' + qHTML("P" + k.slice(1) + ": " + f.q) + '</div><p class="lab" style="margin-top:12px">Model</p><p class="model">' + esc(f.model) + '</p><div class="row">' + (k === "p2" ? "" : hearBtns(f.model)) + "</div></div>";
+    });
+    h += "</section>";
+    h += '<section class="block" id="pron"><h2>Pronunciation</h2><p class="lead">How the key chunks sound in fast, natural speech. The mic only checks that the browser understood you; it can\'t judge stress.</p>';
+    c.pron.forEach(function (p) {
+      h += '<div class="card"><div class="phr">' + esc(p.chunk) + '</div><div class="ipa">' + esc(p.ipa) + "</div><p>" + esc(p.note) + '</p><div class="row">' + hearBtns(p.chunk) + sayBtn(p.chunk) + '</div><p class="said"></p></div>';
+    });
+    h += "</section>";
+    h += '<section class="block" id="ex"><h2>Exercises</h2>';
+    h += '<p class="ex-h">1 · Gap-fill</p><p class="lead">Type the missing phrase. <span class="score" id="gscore"></span></p>';
+    c.gap.forEach(function (g, i) {
+      var parts = g.s.split("_____");
+      h += '<div class="card"><p class="gapq">' + esc(parts[0]) + '<span class="g">&nbsp;</span>' + esc(parts.slice(1).join("_____")) + '</p><input class="inp" id="gi' + i + '" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your answer"><div class="row"><button class="chip" data-gap="' + i + '">Check</button></div><p class="res" id="gr' + i + '"></p></div>';
+    });
+    h += '<p class="ex-h">2 · Upgrade it</p><p class="lead">Rewrite the plain sentence with a phrase or structure from this sheet, then compare with the model.</p>';
+    c.upgrade.forEach(function (u, i) {
+      h += '<div class="card"><p class="gapq">\u201c' + esc(u.plain) + '\u201d</p><div class="row"><button class="chip" data-uhint="' + i + '">Hint</button></div><p class="mute" id="uh' + i + '" hidden>Use: ' + esc(u.hint) + '</p><textarea class="tx" placeholder="Your version"></textarea><div class="row"><button class="chip" data-umodel="' + i + '">Show model</button></div><div id="um' + i + '" hidden><p class="ex">' + esc(u.model) + '</p><div class="row">' + hearBtns(u.model) + "</div></div></div>";
+    });
+    h += '<p class="ex-h">3 · Speak it</p><p class="lead">Answer out loud, use both phrases, follow the frame. The AI check takes about 10 seconds.</p>';
+    c.speak.forEach(function (s, i) {
+      var f = c.frames[s.frame];
+      h += '<div class="card" id="sk' + i + '"><div class="qbox">' + qHTML(s.q) + '</div><div class="targets">' + s.targets.map(function (t) { return '<span class="target">' + esc(c.phrases[t].p) + "</span>"; }).join("") + "</div>" +
+        (f ? '<div class="steps">' + f.steps.map(function (x, j) { return (j ? '<span class="arrow">→</span>' : "") + '<span class="step">' + esc(x) + "</span>"; }).join("") + "</div>" : "") +
+        '<div class="recbox"><button class="mic" data-rec="' + i + '" aria-label="Start speaking">' + ICON.mic + '</button><div><div class="clock" id="sc' + i + '">' + mmss(s.frame === "p1" ? 30 : 60) + '</div><p class="mute" id="sm' + i + '" style="margin:4px 0 0;font-size:15px">' + (SR ? "Tap the mic and answer" : "Type your answer below") + "</p></div></div>" +
+        '<div class="live" id="sl' + i + '" hidden></div><div id="sa' + i + '"' + (SR ? " hidden" : "") + '><textarea class="tx" id="st' + i + '" placeholder="' + (SR ? "" : "Type what you would say") + '"></textarea><div class="row"><button class="btn" data-check="' + i + '">Check</button>' + (SR ? '<button class="chip" data-type="' + i + '">Type instead</button>' : "") + '</div></div><div id="sf' + i + '"></div></div>';
+    });
+    h += "</section>";
+    $("app").innerHTML = h;
+    if (!SR) document.querySelectorAll("[data-type]").forEach(function (b) { b.hidden = true; });
+  }
+
+  function norm(s) { return String(s || "").toLowerCase().replace(/[‘’ʼ`]/g, "'").replace(/[‐-―-]/g, " ").replace(/[^a-z' ]/g, " ").replace(/\s+/g, " ").trim(); }
+  var gapDone = {};
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-gap]");
+    if (b) {
+      var i = +b.getAttribute("data-gap"), g = PREP.gap[i], v = norm($("gi" + i).value);
+      if (!v) { $("gi" + i).focus(); return; }
+      var ok = [g.a].concat(g.alt || []).some(function (a) { return norm(a) === v; });
+      var r = $("gr" + i);
+      r.className = "res " + (ok ? "ok" : "no");
+      r.textContent = ok ? "Right" : "Answer: " + g.a;
+      if (gapDone[i] == null) gapDone[i] = ok;
+      var n = Object.keys(gapDone).length, k = Object.keys(gapDone).filter(function (x) { return gapDone[x]; }).length;
+      $("gscore").textContent = "· " + k + " / " + n + " right on the first try";
+      return;
+    }
+    b = e.target.closest("[data-uhint]");
+    if (b) { $("uh" + b.getAttribute("data-uhint")).hidden = false; b.hidden = true; return; }
+    b = e.target.closest("[data-umodel]");
+    if (b) { $("um" + b.getAttribute("data-umodel")).hidden = false; b.hidden = true; return; }
+    b = e.target.closest("[data-rec]");
+    if (b) { toggleRec(+b.getAttribute("data-rec"), b); return; }
+    b = e.target.closest("[data-type]");
+    if (b) { var j = +b.getAttribute("data-type"); if (curRec) curRec.stop(); $("sl" + j).hidden = true; $("sa" + j).hidden = false; $("st" + j).focus(); return; }
+    b = e.target.closest("[data-check]");
+    if (b) { checkSpeak(+b.getAttribute("data-check"), b); return; }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && e.target.id && /^gi\d+$/.test(e.target.id)) { e.preventDefault(); document.querySelector('[data-gap="' + e.target.id.slice(2) + '"]').click(); }
+  });
+
+  function toggleRec(i, btn) {
+    if (!SR) { $("st" + i).focus(); return; }
+    if (btn.classList.contains("live")) { if (curRec) curRec.stop(); return; }
+    var limit = PREP.speak[i].frame === "p1" ? 30 : 60;
+    $("sa" + i).hidden = true; $("sl" + i).hidden = false; $("sl" + i).innerHTML = '<span class="interim">Listening…</span>';
+    var R = recStart(limit, true, function (r) {
+      $("sl" + i).innerHTML = esc(r.final) + (r.interim ? ' <span class="interim">' + esc(r.interim) + "</span>" : "");
+    }, function (left) { $("sc" + i).textContent = mmss(left); }, function (r) {
+      btn.classList.remove("live");
+      $("sl" + i).hidden = true; $("sa" + i).hidden = false;
+      var t = r.final.trim();
+      $("st" + i).value = t;
+      $("sm" + i).textContent = r.err === "mic" ? "The microphone is blocked. Allow it, or type instead." : t ? "Done. Fix any words the mic misheard, then Check." : "Didn't catch anything. Tap the mic and try again.";
+    });
+    if (R) { btn.classList.add("live"); $("sm" + i).textContent = "Listening. Tap to stop."; }
+    else { $("sm" + i).textContent = "Couldn't start the mic. Type instead."; $("sa" + i).hidden = false; }
+  }
+
+  var VMSG = { natural: "Natural", awkward: "Awkward", wrong: "Wrong", missing: "Not used" };
+  function checkSpeak(i, btn) {
+    var t = $("st" + i).value.replace(/\s+/g, " ").trim();
+    if (!t) { $("st" + i).focus(); return; }
+    btn.disabled = true;
+    var item = PREP.speak[i];
+    $("sf" + i).innerHTML = '<div class="fb"><p><b>Checking…</b></p></div>';
+    api({ action: "check", item: i, transcript: t }).then(function (r) {
+      btn.disabled = false;
+      if (r.error) {
+        var local = item.targets.filter(function (x) { return found(t, PREP.phrases[x].p); });
+        $("sf" + i).innerHTML = '<div class="fb"><p><b>' + (r.error === "limit" ? "Today's AI check limit is used up." : r.error === "code" ? "The access code was refused. Reload the page." : "The AI check isn't available right now.") + "</b></p><p>Phrases found: " + (local.length ? local.map(function (x) { return esc(PREP.phrases[x].p); }).join(", ") : "none") + "</p></div>";
+        return;
+      }
+      var used = {};
+      (r.used || []).forEach(function (u) { used[u.id] = u; });
+      var good = item.targets.filter(function (x) { return used[x] && used[x].verdict === "natural"; }).length;
+      var h = '<div class="fb ' + (good === item.targets.length ? "good" : "bad") + '">';
+      item.targets.forEach(function (x) {
+        var u = used[x], v = u ? u.verdict : "missing";
+        h += '<div class="v"><span class="badge ' + v + '">' + VMSG[v] + "</span><div><b>" + esc(PREP.phrases[x].p) + "</b><br>" + (u ? (u.quote ? '<span class="ex">\u201c' + esc(u.quote) + "\u201d</span> " : "") + esc(u.comment) : "It wasn't in your answer.") + "</div></div>";
+      });
+      Object.keys(used).forEach(function (x) {
+        if (item.targets.indexOf(+x) > -1) return;
+        var u = used[x];
+        h += '<div class="v"><span class="badge ' + u.verdict + '">' + VMSG[u.verdict] + "</span><div><b>" + esc(PREP.phrases[x].p) + '</b> <span class="mute">(extra)</span><br>' + esc(u.comment) + "</div></div>";
+      });
+      if (r.better) h += '<p class="lab" style="margin-top:12px">Better version</p><p class="ex">' + esc(r.better) + '</p><div class="row">' + hearBtns(r.better) + "</div>";
+      if (r.overall) h += '<p class="lab" style="margin-top:12px">Overall</p><p>' + esc(r.overall) + "</p>";
+      h += "</div>";
+      $("sf" + i).innerHTML = h;
+    }).catch(function () { btn.disabled = false; $("sf" + i).innerHTML = '<div class="fb"><p><b>Couldn\'t reach the checker. Check your internet.</b></p></div>'; });
+  }
+
+  /* ---------- examiner sheet ---------- */
+  var beepCtx = null;
+  function beep() {
+    try {
+      beepCtx = beepCtx || new (window.AudioContext || window.webkitAudioContext)();
+      var o = beepCtx.createOscillator(), g = beepCtx.createGain();
+      o.frequency.value = 880; o.connect(g); g.connect(beepCtx.destination);
+      g.gain.setValueAtTime(0.25, beepCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, beepCtx.currentTime + 0.6);
+      o.start(); o.stop(beepCtx.currentTime + 0.6);
+    } catch (e) {}
+  }
+  function stopwatch(id) {
+    var t = 0, h = null;
+    function show() { $(id + "c").textContent = mmss(t); }
+    $(id + "b").onclick = function () {
+      if (h) { clearInterval(h); h = null; this.textContent = "Start"; }
+      else { var s = Date.now() - t * 1000; h = setInterval(function () { t = (Date.now() - s) / 1000; show(); }, 250); this.textContent = "Pause"; }
+    };
+    $(id + "r").onclick = function () { clearInterval(h); h = null; t = 0; show(); $(id + "b").textContent = "Start"; };
+  }
+  function countdown(sec, el, onEnd) {
+    var end = Date.now() + sec * 1000, h;
+    function tick() { var left = (end - Date.now()) / 1000; el.textContent = mmss(left); if (left <= 0) { clearInterval(h); beep(); onEnd && onEnd(); } }
+    tick(); h = setInterval(tick, 250);
+    return function () { clearInterval(h); };
+  }
+  function renderExaminer(c, phrases, title) {
+    $("sub").textContent = "Examiner sheet " + c.label + " · you ask, your partner answers";
+    $("warn").textContent = "Don't show this screen to your partner"; $("warn").hidden = false;
+    nav([["e1", "Part 1"], ["e2", "Part 2"], ["e3", "Part 3"], ["notes", "Notes"]]);
+    var KEYN = "mks-club-notes-" + TOPIC + "-" + SHEET, saved = load(KEYN, { used: [], notes: "" });
+    var h = "";
+    h += '<section class="block" id="e1"><h2>Part 1 · 4–5 minutes</h2><p class="lead">Ask in order. Tick each one when it\'s answered.</p><div class="timer"><span class="clock" id="w1c">0:00</span><button class="chip" id="w1b">Start</button><button class="chip" id="w1r">Reset</button></div><ul class="qlist">' +
+      c.p1.map(function (q) { return '<li><button aria-label="Mark as asked"></button><span>' + esc(q) + "</span></li>"; }).join("") + "</ul></section>";
+    var card = '<div class="cue"><h3>' + esc(c.p2.card) + "</h3><p>You should say:</p><ul>" + c.p2.bullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul><p>" + esc(c.p2.explain) + "</p></div>";
+    h += '<section class="block" id="e2"><h2>Part 2 · cue card</h2><p class="lead">Show the card, give 1 minute to prepare, then up to 2 minutes to talk.</p>' + card +
+      '<div class="row"><button class="btn ghost" id="showcard">Show card to partner</button></div>' +
+      '<div class="timer" style="margin-top:14px"><span class="clock" id="p2c">1:00</span><button class="chip" id="p2prep">Start 1-minute prep</button><button class="chip" id="p2talk">Start 2-minute talk</button></div>' +
+      '<p><span class="lab">Then ask</span>' + esc(c.p2.followup) + "</p></section>";
+    h += '<section class="block" id="e3"><h2>Part 3 · 4–5 minutes</h2><p class="lead">Push for reasons and examples: "Why do you think that?" "Can you give an example?"</p><div class="timer"><span class="clock" id="w3c">0:00</span><button class="chip" id="w3b">Start</button><button class="chip" id="w3r">Reset</button></div><ul class="qlist">' +
+      c.p3.map(function (q) { return '<li><button aria-label="Mark as asked"></button><span>' + esc(q) + "</span></li>"; }).join("") + "</ul></section>";
+    h += '<section class="block" id="notes"><h2>Notes for your partner</h2><p class="lead">Tick the phrases from the prep sheet you heard them use, and note mistakes. Then copy and send.</p><div class="ticks">' +
+      phrases.map(function (p, i) { return '<button class="chip' + (saved.used.indexOf(i) > -1 ? " on" : "") + '" data-tick="' + i + '">' + esc(p) + "</button>"; }).join("") + "</div>" +
+      '<textarea class="tx" id="notetx" placeholder="Mistakes, long pauses, good moments…">' + esc(saved.notes) + '</textarea><div class="row"><button class="btn" id="copy">Copy notes</button><button class="chip" id="clear">Clear</button><span class="mute" id="copied"></span></div></section>';
+    $("app").innerHTML = h;
+    stopwatch("w1"); stopwatch("w3");
+    document.querySelectorAll(".qlist li button").forEach(function (b) { b.onclick = function () { b.parentNode.classList.toggle("done"); }; });
+    $("showcard").onclick = function () {
+      var o = document.createElement("div"); o.className = "full"; o.innerHTML = card + '<p class="mute" style="position:absolute;bottom:24px">Tap anywhere to close</p>';
+      o.onclick = function () { o.remove(); }; document.body.appendChild(o);
+    };
+    var stopT = null;
+    $("p2prep").onclick = function () { stopT && stopT(); stopT = countdown(60, $("p2c"), function () { $("p2talk").focus(); }); };
+    $("p2talk").onclick = function () { stopT && stopT(); stopT = countdown(120, $("p2c")); };
+    function save() { store(KEYN, saved); }
+    document.querySelectorAll("[data-tick]").forEach(function (b) {
+      b.onclick = function () {
+        var i = +b.getAttribute("data-tick"), k = saved.used.indexOf(i);
+        if (k > -1) saved.used.splice(k, 1); else saved.used.push(i);
+        b.classList.toggle("on", k < 0); save();
+      };
+    });
+    $("notetx").oninput = function () { saved.notes = this.value; save(); };
+    $("copy").onclick = function () {
+      var txt = title + " · sheet " + c.label + "\nUsed (" + saved.used.length + "/" + phrases.length + "): " + (saved.used.length ? saved.used.sort(function (a, b) { return a - b; }).map(function (i) { return phrases[i]; }).join(", ") : "none") + "\nNot used: " + phrases.filter(function (p, i) { return saved.used.indexOf(i) < 0; }).join(", ") + (saved.notes.trim() ? "\nNotes: " + saved.notes.trim() : "");
+      (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { $("copied").textContent = "Copied"; }, function () { $("notetx").value = txt; $("copied").textContent = "Select the text above and copy it"; });
+    };
+    $("clear").onclick = function () { saved = { used: [], notes: "" }; save(); renderExaminer(c, phrases, title); };
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
