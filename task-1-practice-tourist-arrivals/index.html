@@ -146,7 +146,9 @@ const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<
 const words=s=>(String(s||"").trim().match(/\S+/g)||[]).length;
 const API="https://sbrxhhtroqyzbyvmfkvo.supabase.co/functions/v1/check-answer",KEY="mks-practice-"+P.task+"-v1";
 let st={rep:"",dg:null,c:{},t:"",tm:false,v:{},s:{},f:{},m:{},w:{},wr:{},ws:{},n:""};
-try{const raw=localStorage.getItem(KEY);if(raw)st=Object.assign(st,JSON.parse(raw))}catch(e){}
+const RESET=(location.search.match(/[?&]reset=([A-Za-z0-9]+)/)||[])[1];
+if(RESET){crypto.subtle.digest("SHA-256",new TextEncoder().encode(RESET)).then(d=>{const x=[...new Uint8Array(d)].map(v=>v.toString(16).padStart(2,"0")).join("");if(x==="b5e55c395dc0eb40291d43d9fcdf90f4b2bb07b499d89798839273a92e09f0a4"){try{localStorage.removeItem(KEY)}catch(e){}}location.replace(location.pathname)})}
+else{try{const raw=localStorage.getItem(KEY);if(raw)st=Object.assign(st,JSON.parse(raw))}catch(e){}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 async function ai(body,ms){
   const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),ms||60000);
