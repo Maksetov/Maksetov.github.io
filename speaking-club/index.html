@@ -313,11 +313,11 @@ textarea.tx{width:100%;min-height:96px;padding:12px;border:1.5px solid var(--lin
       h += '<div class="card"><div class="phr">' + esc(s.name) + '</div><p class="mute">' + esc(s.form) + "</p>" + s.ex.map(function (x) { return '<p class="ex">' + esc(x) + (canSpeak ? ' <button class="chip" data-say="' + esc(x) + '">' + ICON.hear + "</button>" : "") + "</p>"; }).join("") + '<p><span class="lab">Tip</span>' + esc(s.tip) + "</p></div>";
     });
     h += "</section>";
-    h += '<section class="block" id="frames"><h2>Answer frames</h2><p class="lead">How to build each answer. The two sample questions show the style; the real questions stay hidden until practice.</p>';
+    h += '<section class="block" id="frames"><h2>Answer frames</h2><p class="lead">How to build each answer. The sample questions show the style; the real ones stay hidden until practice. Build your own answer with the frame.</p>';
     ["p1", "p2", "p3"].forEach(function (k) {
       var f = c.frames[k];
       h += '<div class="card"><div class="phr">' + esc(f.title) + '</div><div class="steps">' + f.steps.map(function (s, i) { return (i ? '<span class="arrow">→</span>' : "") + '<span class="step">' + esc(s) + "</span>"; }).join("") + "</div>" +
-        '<div class="qbox">' + qHTML("P" + k.slice(1) + ": " + f.q) + '</div><p class="lab" style="margin-top:12px">Model</p><p class="model">' + esc(f.model) + '</p><div class="row">' + (k === "p2" ? "" : hearBtns(f.model)) + "</div></div>";
+        '<div class="qbox">' + qHTML("P" + k.slice(1) + ": " + f.q) + "</div></div>";
     });
     h += "</section>";
     h += '<section class="block" id="pron"><h2>Pronunciation</h2><p class="lead">How the key chunks sound in fast, natural speech. The mic only checks that the browser understood you; it can\'t judge stress.</p>';
