@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Task 1 practice - Students studying abroad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clear homework sheet for IELTS learners
+   IDEA: a marked worksheet: typed answers, the teacher's red-pen ticks, crosses and margin notes
+   PICTURE: the tasks themselves, starting with task 1 under the title
+   COLOUR and TYPE: white paper, ink #14171c, red pen #d7263d; Archivo titles, Atkinson Hyperlegible body, Caveat pen marks
+   LAYOUT: dark title band, sticky score line, one 760px column, stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#14171c,#eceef1);--mute:light-dark(#5b636e,#9ba4af);--line:light-dark(#d6dae0,#2e333b);--soft:light-dark(#f3f5f7,#1a1e24);--red:light-dark(#d7263d,#ff5d70);--band:light-dark(#14171c,#08090b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+.pen{font-family:Caveat,cursive;color:var(--red);font-weight:700}
+.mute{color:var(--mute)}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:700;white-space:nowrap}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+.link{background:none;border:0;padding:0;min-height:44px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script src="/gate.js"></script>
+
+<header class="top">
+<style>.top{background:var(--band);color:#f4f5f7;padding:clamp(26px,5vw,52px) 0 clamp(22px,4vw,36px)}.top h1{font-size:clamp(30px,5.6vw,46px);font-weight:800}.top p{margin:10px 0 0;color:#b6bdc6;font-size:16px}.brand{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;margin:0 0 clamp(18px,3vw,26px)}.brand a{color:inherit;text-decoration:none}.wm{font:800 15px/1 Archivo,sans-serif;letter-spacing:.09em;text-transform:uppercase}.wm b{color:#ff5d70;font-weight:800}.brand .site{color:#b6bdc6;font-size:14px;border-bottom:1px solid #4a515b;padding-bottom:1px}.brand a:hover .site,.brand .site:hover{color:#f4f5f7;border-color:#f4f5f7}</style>
+<div class="wrap">
+<div class="brand"><a class="wm" href="https://www.multilevelmks.uz" target="_blank" rel="noopener">Multi Level <b>MKS</b></a><a class="site" href="https://www.multilevelmks.uz" target="_blank" rel="noopener">www.multilevelmks.uz ↗</a></div>
+<h1>Task 1 practice - Students studying abroad</h1>
+<p>Paste the report you wrote · get your band · practise only your own mistakes · rewrite it at a higher band</p>
+</div>
+</header>
+
+<div class="bar">
+<style>.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;font-size:15px}.bar b{font-family:Archivo,sans-serif;font-size:18px}.meter{flex:1;max-width:240px;height:6px;background:var(--soft);border-radius:3px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}</style>
+<div class="wrap"><span>Score <b id="sc">0</b> / <span id="tot"></span></span><span class="meter" aria-hidden="true"><i id="mt"></i></span><a href="#results" style="color:inherit">Results</a></div>
+</div>
+
+<main class="wrap">
+<section class="rules">
+<style>
+.rules{padding:22px 0 0}
+details{border:1.5px solid var(--line);border-radius:10px;padding:0 16px}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700}
+.rl{margin:0 0 14px;padding-left:1.2em}.rl li{margin-bottom:6px}
+.f{font-family:Archivo,sans-serif;font-weight:700}
+</style>
+<style>
+.pn{display:none}@media (max-width:520px){.pw{display:none}.pn{display:block}}
+.src{font-size:13px;margin:0 0 4px}
+.prompt{margin:0 0 10px;padding:12px 14px;border-left:3px solid var(--ink);background:var(--soft);border-radius:0 8px 8px 0}
+.dt{max-width:460px}.dt th,.dt td{padding:5px 3px;text-align:center}.dt th:first-child,.dt td:first-child{text-align:left;white-space:normal;padding-right:6px;font-size:15px}
+.dt input{width:56px;height:44px;text-align:center;font-size:17px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
+.dt input.bad{border-color:var(--red);background:light-dark(#fdecee,#3a1a1f)}.dt input.good{border-color:var(--ink);background:var(--soft)}
+table.ex{max-width:460px}
+.model{margin:10px 0 0;padding:12px 14px;border:1.5px dashed var(--line);border-radius:10px}
+.model p{margin:0 0 8px}
+.flag{margin-bottom:12px}
+.tags{display:inline-block;font-size:14px;padding:2px 8px;border-radius:999px;background:var(--soft);margin:2px 0 6px}
+.diag{margin:12px 0 0;padding:14px 16px;border:1.5px solid var(--ink);border-radius:12px}
+.diag .bands{font-size:18px;margin:0 0 6px}.diag .bands b{font-size:24px}
+.diag ol{margin:6px 0 0;padding-left:22px}.diag li{margin-bottom:6px}
+.locked{opacity:.55}
+.gbtn{position:fixed;right:max(16px,calc(50vw - 380px));bottom:18px;z-index:20;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+dialog#gd{width:min(680px,94vw);max-height:92vh;padding:14px 16px 18px;border:0;border-radius:12px;background:var(--bg);color:var(--ink)}
+dialog#gd::backdrop{background:rgba(10,12,15,.55)}
+dialog#gd .top2{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+#rep{min-height:260px}
+.hintp{margin:4px 0 0;font-size:15px}.hx{color:var(--mute,#666)}
+.it .g{white-space:pre-wrap}
+</style><p class="prompt">The bar chart below shows the number of students from one country who went to study at universities in five destination countries between 2016 and 2019. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.</p><div class="pw"><svg viewBox="0 0 640 424" role="img" aria-label="Bar chart, thousands: Canada: 46 in 2016, 43 in 2017, 55 in 2018, 48 in 2019; Germany: 37 in 2016, 38 in 2017, 34 in 2018, 29 in 2019; Japan: 26 in 2016, 25 in 2017, 23 in 2018, 22 in 2019; South Korea: 21 in 2016, 16 in 2017, 22 in 2018, 18 in 2019; Italy: 19 in 2016, 31 in 2017, 24 in 2018, 15 in 2019" style="width:100%;max-width:640px;display:block;margin:4px 0 4px;font-family:inherit"><rect x="0.5" y="0.5" width="639" height="423" rx="10" fill="#ffffff" stroke="#e3e6ea"/><text x="18" y="32" font-size="17" font-weight="700" fill="#14171c">Students from one country studying abroad</text><rect x="18" y="45" width="14" height="14" rx="3" fill="#257de0"/><text x="38" y="56" font-size="14" fill="#14171c">2016</text><rect x="110" y="45" width="14" height="14" rx="3" fill="#f47230"/><text x="130" y="56" font-size="14" fill="#14171c">2017</text><rect x="202" y="45" width="14" height="14" rx="3" fill="#00b894"/><text x="222" y="56" font-size="14" fill="#14171c">2018</text><rect x="294" y="45" width="14" height="14" rx="3" fill="#f2a600"/><text x="314" y="56" font-size="14" fill="#14171c">2019</text><line x1="58" y1="376.0" x2="626" y2="376.0" stroke="#dfe3e8"/><text x="51" y="380.0" font-size="13" fill="#5b636e" text-anchor="end">0</text><line x1="58" y1="351.0" x2="626" y2="351.0" stroke="#f0f2f5"/><line x1="58" y1="326.0" x2="626" y2="326.0" stroke="#dfe3e8"/><text x="51" y="330.0" font-size="13" fill="#5b636e" text-anchor="end">10</text><line x1="58" y1="301.0" x2="626" y2="301.0" stroke="#f0f2f5"/><line x1="58" y1="276.0" x2="626" y2="276.0" stroke="#dfe3e8"/><text x="51" y="280.0" font-size="13" fill="#5b636e" text-anchor="end">20</text><line x1="58" y1="251.0" x2="626" y2="251.0" stroke="#f0f2f5"/><line x1="58" y1="226.0" x2="626" y2="226.0" stroke="#dfe3e8"/><text x="51" y="230.0" font-size="13" fill="#5b636e" text-anchor="end">30</text><line x1="58" y1="201.0" x2="626" y2="201.0" stroke="#f0f2f5"/><line x1="58" y1="176.0" x2="626" y2="176.0" stroke="#dfe3e8"/><text x="51" y="180.0" font-size="13" fill="#5b636e" text-anchor="end">40</text><line x1="58" y1="151.0" x2="626" y2="151.0" stroke="#f0f2f5"/><line x1="58" y1="126.0" x2="626" y2="126.0" stroke="#dfe3e8"/><text x="51" y="130.0" font-size="13" fill="#5b636e" text-anchor="end">50</text><line x1="58" y1="101.0" x2="626" y2="101.0" stroke="#f0f2f5"/><line x1="58" y1="76.0" x2="626" y2="76.0" stroke="#dfe3e8"/><text x="51" y="80.0" font-size="13" fill="#5b636e" text-anchor="end">60</text><text x="13" y="226" font-size="12.5" fill="#5b636e" transform="rotate(-90 13 226)" text-anchor="middle">thousands</text><path d="M75.8,376 V149.0 Q75.8,146.0 78.8,146.0 H90.8 Q93.8,146.0 93.8,149.0 V376 Z" fill="#257de0"/><path d="M95.8,376 V164.0 Q95.8,161.0 98.8,161.0 H110.8 Q113.8,161.0 113.8,164.0 V376 Z" fill="#f47230"/><path d="M115.8,376 V104.0 Q115.8,101.0 118.8,101.0 H130.8 Q133.8,101.0 133.8,104.0 V376 Z" fill="#00b894"/><path d="M135.8,376 V139.0 Q135.8,136.0 138.8,136.0 H150.8 Q153.8,136.0 153.8,139.0 V376 Z" fill="#f2a600"/><text x="114.8" y="398" font-size="14" fill="#14171c" text-anchor="middle">Canada</text><path d="M189.4,376 V194.0 Q189.4,191.0 192.4,191.0 H204.4 Q207.4,191.0 207.4,194.0 V376 Z" fill="#257de0"/><path d="M209.4,376 V189.0 Q209.4,186.0 212.4,186.0 H224.4 Q227.4,186.0 227.4,189.0 V376 Z" fill="#f47230"/><path d="M229.4,376 V209.0 Q229.4,206.0 232.4,206.0 H244.4 Q247.4,206.0 247.4,209.0 V376 Z" fill="#00b894"/><path d="M249.4,376 V234.0 Q249.4,231.0 252.4,231.0 H264.4 Q267.4,231.0 267.4,234.0 V376 Z" fill="#f2a600"/><text x="228.4" y="398" font-size="14" fill="#14171c" text-anchor="middle">Germany</text><path d="M303.0,376 V249.0 Q303.0,246.0 306.0,246.0 H318.0 Q321.0,246.0 321.0,249.0 V376 Z" fill="#257de0"/><path d="M323.0,376 V254.0 Q323.0,251.0 326.0,251.0 H338.0 Q341.0,251.0 341.0,254.0 V376 Z" fill="#f47230"/><path d="M343.0,376 V264.0 Q343.0,261.0 346.0,261.0 H358.0 Q361.0,261.0 361.0,264.0 V376 Z" fill="#00b894"/><path d="M363.0,376 V269.0 Q363.0,266.0 366.0,266.0 H378.0 Q381.0,266.0 381.0,269.0 V376 Z" fill="#f2a600"/><text x="342.0" y="398" font-size="14" fill="#14171c" text-anchor="middle">Japan</text><path d="M416.6,376 V274.0 Q416.6,271.0 419.6,271.0 H431.6 Q434.6,271.0 434.6,274.0 V376 Z" fill="#257de0"/><path d="M436.6,376 V299.0 Q436.6,296.0 439.6,296.0 H451.6 Q454.6,296.0 454.6,299.0 V376 Z" fill="#f47230"/><path d="M456.6,376 V269.0 Q456.6,266.0 459.6,266.0 H471.6 Q474.6,266.0 474.6,269.0 V376 Z" fill="#00b894"/><path d="M476.6,376 V289.0 Q476.6,286.0 479.6,286.0 H491.6 Q494.6,286.0 494.6,289.0 V376 Z" fill="#f2a600"/><text x="455.6" y="398" font-size="14" fill="#14171c" text-anchor="middle">South Korea</text><path d="M530.2,376 V284.0 Q530.2,281.0 533.2,281.0 H545.2 Q548.2,281.0 548.2,284.0 V376 Z" fill="#257de0"/><path d="M550.2,376 V224.0 Q550.2,221.0 553.2,221.0 H565.2 Q568.2,221.0 568.2,224.0 V376 Z" fill="#f47230"/><path d="M570.2,376 V259.0 Q570.2,256.0 573.2,256.0 H585.2 Q588.2,256.0 588.2,259.0 V376 Z" fill="#00b894"/><path d="M590.2,376 V304.0 Q590.2,301.0 593.2,301.0 H605.2 Q608.2,301.0 608.2,304.0 V376 Z" fill="#f2a600"/><text x="569.2" y="398" font-size="14" fill="#14171c" text-anchor="middle">Italy</text><line x1="58" y1="376" x2="626" y2="376" stroke="#9aa3ad"/></svg></div><div class="pn"><svg viewBox="0 0 360 462" role="img" aria-label="Bar chart, thousands: Canada: 46 in 2016, 43 in 2017, 55 in 2018, 48 in 2019; Germany: 37 in 2016, 38 in 2017, 34 in 2018, 29 in 2019; Japan: 26 in 2016, 25 in 2017, 23 in 2018, 22 in 2019; South Korea: 21 in 2016, 16 in 2017, 22 in 2018, 18 in 2019; Italy: 19 in 2016, 31 in 2017, 24 in 2018, 15 in 2019" style="width:100%;max-width:360px;display:block;margin:4px 0 4px;font-family:inherit"><rect x="0.5" y="0.5" width="359" height="461" rx="10" fill="#ffffff" stroke="#e3e6ea"/><text x="18" y="32" font-size="15" font-weight="700" fill="#14171c">Students from one country studying abroad</text><rect x="18" y="47" width="14" height="14" rx="3" fill="#257de0"/><text x="38" y="58" font-size="14" fill="#14171c">2016</text><rect x="128" y="47" width="14" height="14" rx="3" fill="#f47230"/><text x="148" y="58" font-size="14" fill="#14171c">2017</text><rect x="18" y="69" width="14" height="14" rx="3" fill="#00b894"/><text x="38" y="80" font-size="14" fill="#14171c">2018</text><rect x="128" y="69" width="14" height="14" rx="3" fill="#f2a600"/><text x="148" y="80" font-size="14" fill="#14171c">2019</text><line x1="40" y1="400.0" x2="350" y2="400.0" stroke="#dfe3e8"/><text x="33" y="404.0" font-size="13" fill="#5b636e" text-anchor="end">0</text><line x1="40" y1="375.0" x2="350" y2="375.0" stroke="#f0f2f5"/><line x1="40" y1="350.0" x2="350" y2="350.0" stroke="#dfe3e8"/><text x="33" y="354.0" font-size="13" fill="#5b636e" text-anchor="end">10</text><line x1="40" y1="325.0" x2="350" y2="325.0" stroke="#f0f2f5"/><line x1="40" y1="300.0" x2="350" y2="300.0" stroke="#dfe3e8"/><text x="33" y="304.0" font-size="13" fill="#5b636e" text-anchor="end">20</text><line x1="40" y1="275.0" x2="350" y2="275.0" stroke="#f0f2f5"/><line x1="40" y1="250.0" x2="350" y2="250.0" stroke="#dfe3e8"/><text x="33" y="254.0" font-size="13" fill="#5b636e" text-anchor="end">30</text><line x1="40" y1="225.0" x2="350" y2="225.0" stroke="#f0f2f5"/><line x1="40" y1="200.0" x2="350" y2="200.0" stroke="#dfe3e8"/><text x="33" y="204.0" font-size="13" fill="#5b636e" text-anchor="end">40</text><line x1="40" y1="175.0" x2="350" y2="175.0" stroke="#f0f2f5"/><line x1="40" y1="150.0" x2="350" y2="150.0" stroke="#dfe3e8"/><text x="33" y="154.0" font-size="13" fill="#5b636e" text-anchor="end">50</text><line x1="40" y1="125.0" x2="350" y2="125.0" stroke="#f0f2f5"/><line x1="40" y1="100.0" x2="350" y2="100.0" stroke="#dfe3e8"/><text x="33" y="104.0" font-size="13" fill="#5b636e" text-anchor="end">60</text><text x="13" y="250" font-size="12.5" fill="#5b636e" transform="rotate(-90 13 250)" text-anchor="middle">thousands</text><path d="M46.0,400 V173.0 Q46.0,170.0 49.0,170.0 H54.0 Q57.0,170.0 57.0,173.0 V400 Z" fill="#257de0"/><path d="M59.0,400 V188.0 Q59.0,185.0 62.0,185.0 H67.0 Q70.0,185.0 70.0,188.0 V400 Z" fill="#f47230"/><path d="M72.0,400 V128.0 Q72.0,125.0 75.0,125.0 H80.0 Q83.0,125.0 83.0,128.0 V400 Z" fill="#00b894"/><path d="M85.0,400 V163.0 Q85.0,160.0 88.0,160.0 H93.0 Q96.0,160.0 96.0,163.0 V400 Z" fill="#f2a600"/><text x="71.0" y="422" font-size="12.5" fill="#14171c" text-anchor="middle">Canada</text><path d="M108.0,400 V218.0 Q108.0,215.0 111.0,215.0 H116.0 Q119.0,215.0 119.0,218.0 V400 Z" fill="#257de0"/><path d="M121.0,400 V213.0 Q121.0,210.0 124.0,210.0 H129.0 Q132.0,210.0 132.0,213.0 V400 Z" fill="#f47230"/><path d="M134.0,400 V233.0 Q134.0,230.0 137.0,230.0 H142.0 Q145.0,230.0 145.0,233.0 V400 Z" fill="#00b894"/><path d="M147.0,400 V258.0 Q147.0,255.0 150.0,255.0 H155.0 Q158.0,255.0 158.0,258.0 V400 Z" fill="#f2a600"/><text x="133.0" y="422" font-size="12.5" fill="#14171c" text-anchor="middle">Germany</text><path d="M170.0,400 V273.0 Q170.0,270.0 173.0,270.0 H178.0 Q181.0,270.0 181.0,273.0 V400 Z" fill="#257de0"/><path d="M183.0,400 V278.0 Q183.0,275.0 186.0,275.0 H191.0 Q194.0,275.0 194.0,278.0 V400 Z" fill="#f47230"/><path d="M196.0,400 V288.0 Q196.0,285.0 199.0,285.0 H204.0 Q207.0,285.0 207.0,288.0 V400 Z" fill="#00b894"/><path d="M209.0,400 V293.0 Q209.0,290.0 212.0,290.0 H217.0 Q220.0,290.0 220.0,293.0 V400 Z" fill="#f2a600"/><text x="195.0" y="422" font-size="12.5" fill="#14171c" text-anchor="middle">Japan</text><path d="M232.0,400 V298.0 Q232.0,295.0 235.0,295.0 H240.0 Q243.0,295.0 243.0,298.0 V400 Z" fill="#257de0"/><path d="M245.0,400 V323.0 Q245.0,320.0 248.0,320.0 H253.0 Q256.0,320.0 256.0,323.0 V400 Z" fill="#f47230"/><path d="M258.0,400 V293.0 Q258.0,290.0 261.0,290.0 H266.0 Q269.0,290.0 269.0,293.0 V400 Z" fill="#00b894"/><path d="M271.0,400 V313.0 Q271.0,310.0 274.0,310.0 H279.0 Q282.0,310.0 282.0,313.0 V400 Z" fill="#f2a600"/><text x="257.0" y="420" font-size="12.5" fill="#14171c" text-anchor="middle">South</text><text x="257.0" y="436" font-size="12.5" fill="#14171c" text-anchor="middle">Korea</text><path d="M294.0,400 V308.0 Q294.0,305.0 297.0,305.0 H302.0 Q305.0,305.0 305.0,308.0 V400 Z" fill="#257de0"/><path d="M307.0,400 V248.0 Q307.0,245.0 310.0,245.0 H315.0 Q318.0,245.0 318.0,248.0 V400 Z" fill="#f47230"/><path d="M320.0,400 V283.0 Q320.0,280.0 323.0,280.0 H328.0 Q331.0,280.0 331.0,283.0 V400 Z" fill="#00b894"/><path d="M333.0,400 V328.0 Q333.0,325.0 336.0,325.0 H341.0 Q344.0,325.0 344.0,328.0 V400 Z" fill="#f2a600"/><text x="319.0" y="422" font-size="12.5" fill="#14171c" text-anchor="middle">Italy</text><line x1="40" y1="400" x2="350" y2="400" stroke="#9aa3ad"/></svg></div><p class="mute" style="font-size:15px;margin:10px 0 0">Every exercise is checked by AI against band 9. After your first check of an exercise, its model answer unlocks. The <b>Graph</b> button opens the graph at any time.</p></section>
+<div id="tasks">
+<style>
+.task{padding:34px 0 6px}
+.task h2{font-size:clamp(22px,3.6vw,28px);font-weight:800}
+.task>p{margin:6px 0 16px;color:var(--mute)}
+.it{padding:16px 0;border-top:1px solid var(--line)}
+.q{margin:0 0 8px}.q .n{font-family:Archivo,sans-serif;font-weight:700;margin-right:8px}
+.g{margin:0 0 10px;padding:8px 12px;background:var(--soft);border-radius:8px;font-style:italic}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row{align-items:flex-start}
+.row .ans{flex:1 1 220px;display:block;min-height:48px;height:48px;padding:11px 14px;font-size:17px;line-height:1.45;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);resize:none;overflow:hidden;min-width:0}
+@media (max-width:520px){.row .ans{flex-basis:100%}}
+.it.ok .ans{border-color:var(--ink);background:var(--soft)}
+.it.shown .ans{text-decoration:line-through;text-decoration-color:var(--red)}
+.fb{margin:8px 0 0;min-height:0}.fb:empty{display:none}
+.fb .pen{font-size:24px;margin-right:6px}
+.fb .mute{display:block;font-size:15px}
+.vis{margin:6px 0 14px}.vis table{margin:4px 0 4px}.vis details.fx{margin:6px 0 0;max-width:560px}.vis details.fx table{margin:0 0 12px}
+.vis .pn{display:none}@media (max-width:520px){.vis .pw{display:none}.vis .pn{display:block}}
+</style>
+<style>
+table{border-collapse:collapse;width:100%;max-width:520px;margin:4px 0 16px;font-size:16px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+@media (max-width:480px){th,td{padding:7px 5px;font-size:14.5px}}
+th:first-child,td:first-child{text-align:left}
+thead th{border-bottom:1.5px solid var(--ink);font-family:Archivo,sans-serif}
+textarea{width:100%;min-height:170px;padding:12px 14px;font-size:17px;line-height:1.5;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);resize:none;overflow:hidden}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.flags{margin:6px 0 0;padding-left:1.2em}.flags li{margin-bottom:6px}
+.models{margin:8px 0 0;padding-left:1.2em}.models li{margin-bottom:6px}
+.wc{font-size:14px;color:var(--mute);margin:6px 0 0}
+</style></div>
+<section class="task" id="ex1"><h2>Exercise 1 · Your report</h2><p>Paste the report you already wrote and sent to your teacher, exactly as it is. You can send it <b>only once</b>. The AI gives it a band and builds the rest of this page from your own mistakes.</p><div id="repbox"><textarea id="rep" autocomplete="off" spellcheck="false" aria-label="Your report"></textarea><p class="wc" id="repwc"></p><div class="acts"><button class="btn" id="send" type="button">Send my report</button></div></div><div id="repsent" hidden><details><summary>Your report (sent)</summary><p id="reptext" style="white-space:pre-wrap"></p></details></div><div id="diag" aria-live="polite"></div></section>
+<div id="exs"></div>
+<section class="task" id="results">
+<style>
+.score{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px}
+.big{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(56px,12vw,84px);line-height:1}
+.score .pen{font-size:34px;display:inline-block;transform:rotate(-5deg)}
+#nm{width:100%;max-width:340px;height:48px;padding:0 14px;font-size:17px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);margin-top:6px}
+</style>
+<h2>Results</h2>
+<div class="score" style="margin-top:14px"><span class="big" id="rs"></span><span class="pen" id="rm"></span></div>
+<p id="rmsg"></p>
+<label for="nm" style="display:block;font-weight:700;margin-top:10px">Your name <span class="mute" style="font-weight:400">(optional, added to your result)</span></label>
+<input id="nm" type="text" autocomplete="name" maxlength="40">
+<div class="acts"><button class="btn" id="copy" type="button">Copy my result</button></div>
+<p id="res" class="mute" style="font-size:15px;margin:0 0 40px"></p>
+</section>
+</main>
+<button class="btn gbtn" id="gbtn" type="button" aria-haspopup="dialog">Graph</button><dialog id="gd" aria-label="The graph"><div class="top2"><b>The graph</b><button class="btn ghost" id="gclose" type="button">Close</button></div><div class="pw"><svg viewBox="0 0 640 424" role="img" aria-label="Bar chart, thousands: Canada: 46 in 2016, 43 in 2017, 55 in 2018, 48 in 2019; Germany: 37 in 2016, 38 in 2017, 34 in 2018, 29 in 2019; Japan: 26 in 2016, 25 in 2017, 23 in 2018, 22 in 2019; South Korea: 21 in 2016, 16 in 2017, 22 in 2018, 18 in 2019; Italy: 19 in 2016, 31 in 2017, 24 in 2018, 15 in 2019" style="width:100%;max-width:640px;display:block;margin:4px 0 4px;font-family:inherit"><rect x="0.5" y="0.5" width="639" height="423" rx="10" fill="#ffffff" stroke="#e3e6ea"/><text x="18" y="32" font-size="17" font-weight="700" fill="#14171c">Students from one country studying abroad</text><rect x="18" y="45" width="14" height="14" rx="3" fill="#257de0"/><text x="38" y="56" font-size="14" fill="#14171c">2016</text><rect x="110" y="45" width="14" height="14" rx="3" fill="#f47230"/><text x="130" y="56" font-size="14" fill="#14171c">2017</text><rect x="202" y="45" width="14" height="14" rx="3" fill="#00b894"/><text x="222" y="56" font-size="14" fill="#14171c">2018</text><rect x="294" y="45" width="14" height="14" rx="3" fill="#f2a600"/><text x="314" y="56" font-size="14" fill="#14171c">2019</text><line x1="58" y1="376.0" x2="626" y2="376.0" stroke="#dfe3e8"/><text x="51" y="380.0" font-size="13" fill="#5b636e" text-anchor="end">0</text><line x1="58" y1="351.0" x2="626" y2="351.0" stroke="#f0f2f5"/><line x1="58" y1="326.0" x2="626" y2="326.0" stroke="#dfe3e8"/><text x="51" y="330.0" font-size="13" fill="#5b636e" text-anchor="end">10</text><line x1="58" y1="301.0" x2="626" y2="301.0" stroke="#f0f2f5"/><line x1="58" y1="276.0" x2="626" y2="276.0" stroke="#dfe3e8"/><text x="51" y="280.0" font-size="13" fill="#5b636e" text-anchor="end">20</text><line x1="58" y1="251.0" x2="626" y2="251.0" stroke="#f0f2f5"/><line x1="58" y1="226.0" x2="626" y2="226.0" stroke="#dfe3e8"/><text x="51" y="230.0" font-size="13" fill="#5b636e" text-anchor="end">30</text><line x1="58" y1="201.0" x2="626" y2="201.0" stroke="#f0f2f5"/><line x1="58" y1="176.0" x2="626" y2="176.0" stroke="#dfe3e8"/><text x="51" y="180.0" font-size="13" fill="#5b636e" text-anchor="end">40</text><line x1="58" y1="151.0" x2="626" y2="151.0" stroke="#f0f2f5"/><line x1="58" y1="126.0" x2="626" y2="126.0" stroke="#dfe3e8"/><text x="51" y="130.0" font-size="13" fill="#5b636e" text-anchor="end">50</text><line x1="58" y1="101.0" x2="626" y2="101.0" stroke="#f0f2f5"/><line x1="58" y1="76.0" x2="626" y2="76.0" stroke="#dfe3e8"/><text x="51" y="80.0" font-size="13" fill="#5b636e" text-anchor="end">60</text><text x="13" y="226" font-size="12.5" fill="#5b636e" transform="rotate(-90 13 226)" text-anchor="middle">thousands</text><path d="M75.8,376 V149.0 Q75.8,146.0 78.8,146.0 H90.8 Q93.8,146.0 93.8,149.0 V376 Z" fill="#257de0"/><path d="M95.8,376 V164.0 Q95.8,161.0 98.8,161.0 H110.8 Q113.8,161.0 113.8,164.0 V376 Z" fill="#f47230"/><path d="M115.8,376 V104.0 Q115.8,101.0 118.8,101.0 H130.8 Q133.8,101.0 133.8,104.0 V376 Z" fill="#00b894"/><path d="M135.8,376 V139.0 Q135.8,136.0 138.8,136.0 H150.8 Q153.8,136.0 153.8,139.0 V376 Z" fill="#f2a600"/><text x="114.8" y="398" font-size="14" fill="#14171c" text-anchor="middle">Canada</text><path d="M189.4,376 V194.0 Q189.4,191.0 192.4,191.0 H204.4 Q207.4,191.0 207.4,194.0 V376 Z" fill="#257de0"/><path d="M209.4,376 V189.0 Q209.4,186.0 212.4,186.0 H224.4 Q227.4,186.0 227.4,189.0 V376 Z" fill="#f47230"/><path d="M229.4,376 V209.0 Q229.4,206.0 232.4,206.0 H244.4 Q247.4,206.0 247.4,209.0 V376 Z" fill="#00b894"/><path d="M249.4,376 V234.0 Q249.4,231.0 252.4,231.0 H264.4 Q267.4,231.0 267.4,234.0 V376 Z" fill="#f2a600"/><text x="228.4" y="398" font-size="14" fill="#14171c" text-anchor="middle">Germany</text><path d="M303.0,376 V249.0 Q303.0,246.0 306.0,246.0 H318.0 Q321.0,246.0 321.0,249.0 V376 Z" fill="#257de0"/><path d="M323.0,376 V254.0 Q323.0,251.0 326.0,251.0 H338.0 Q341.0,251.0 341.0,254.0 V376 Z" fill="#f47230"/><path d="M343.0,376 V264.0 Q343.0,261.0 346.0,261.0 H358.0 Q361.0,261.0 361.0,264.0 V376 Z" fill="#00b894"/><path d="M363.0,376 V269.0 Q363.0,266.0 366.0,266.0 H378.0 Q381.0,266.0 381.0,269.0 V376 Z" fill="#f2a600"/><text x="342.0" y="398" font-size="14" fill="#14171c" text-anchor="middle">Japan</text><path d="M416.6,376 V274.0 Q416.6,271.0 419.6,271.0 H431.6 Q434.6,271.0 434.6,274.0 V376 Z" fill="#257de0"/><path d="M436.6,376 V299.0 Q436.6,296.0 439.6,296.0 H451.6 Q454.6,296.0 454.6,299.0 V376 Z" fill="#f47230"/><path d="M456.6,376 V269.0 Q456.6,266.0 459.6,266.0 H471.6 Q474.6,266.0 474.6,269.0 V376 Z" fill="#00b894"/><path d="M476.6,376 V289.0 Q476.6,286.0 479.6,286.0 H491.6 Q494.6,286.0 494.6,289.0 V376 Z" fill="#f2a600"/><text x="455.6" y="398" font-size="14" fill="#14171c" text-anchor="middle">South Korea</text><path d="M530.2,376 V284.0 Q530.2,281.0 533.2,281.0 H545.2 Q548.2,281.0 548.2,284.0 V376 Z" fill="#257de0"/><path d="M550.2,376 V224.0 Q550.2,221.0 553.2,221.0 H565.2 Q568.2,221.0 568.2,224.0 V376 Z" fill="#f47230"/><path d="M570.2,376 V259.0 Q570.2,256.0 573.2,256.0 H585.2 Q588.2,256.0 588.2,259.0 V376 Z" fill="#00b894"/><path d="M590.2,376 V304.0 Q590.2,301.0 593.2,301.0 H605.2 Q608.2,301.0 608.2,304.0 V376 Z" fill="#f2a600"/><text x="569.2" y="398" font-size="14" fill="#14171c" text-anchor="middle">Italy</text><line x1="58" y1="376" x2="626" y2="376" stroke="#9aa3ad"/></svg></div><div class="pn"><svg viewBox="0 0 360 462" role="img" aria-label="Bar chart, thousands: Canada: 46 in 2016, 43 in 2017, 55 in 2018, 48 in 2019; Germany: 37 in 2016, 38 in 2017, 34 in 2018, 29 in 2019; Japan: 26 in 2016, 25 in 2017, 23 in 2018, 22 in 2019; South Korea: 21 in 2016, 16 in 2017, 22 in 2018, 18 in 2019; Italy: 19 in 2016, 31 in 2017, 24 in 2018, 15 in 2019" style="width:100%;max-width:360px;display:block;margin:4px 0 4px;font-family:inherit"><rect x="0.5" y="0.5" width="359" height="461" rx="10" fill="#ffffff" stroke="#e3e6ea"/><text x="18" y="32" font-size="15" font-weight="700" fill="#14171c">Students from one country studying abroad</text><rect x="18" y="47" width="14" height="14" rx="3" fill="#257de0"/><text x="38" y="58" font-size="14" fill="#14171c">2016</text><rect x="128" y="47" width="14" height="14" rx="3" fill="#f47230"/><text x="148" y="58" font-size="14" fill="#14171c">2017</text><rect x="18" y="69" width="14" height="14" rx="3" fill="#00b894"/><text x="38" y="80" font-size="14" fill="#14171c">2018</text><rect x="128" y="69" width="14" height="14" rx="3" fill="#f2a600"/><text x="148" y="80" font-size="14" fill="#14171c">2019</text><line x1="40" y1="400.0" x2="350" y2="400.0" stroke="#dfe3e8"/><text x="33" y="404.0" font-size="13" fill="#5b636e" text-anchor="end">0</text><line x1="40" y1="375.0" x2="350" y2="375.0" stroke="#f0f2f5"/><line x1="40" y1="350.0" x2="350" y2="350.0" stroke="#dfe3e8"/><text x="33" y="354.0" font-size="13" fill="#5b636e" text-anchor="end">10</text><line x1="40" y1="325.0" x2="350" y2="325.0" stroke="#f0f2f5"/><line x1="40" y1="300.0" x2="350" y2="300.0" stroke="#dfe3e8"/><text x="33" y="304.0" font-size="13" fill="#5b636e" text-anchor="end">20</text><line x1="40" y1="275.0" x2="350" y2="275.0" stroke="#f0f2f5"/><line x1="40" y1="250.0" x2="350" y2="250.0" stroke="#dfe3e8"/><text x="33" y="254.0" font-size="13" fill="#5b636e" text-anchor="end">30</text><line x1="40" y1="225.0" x2="350" y2="225.0" stroke="#f0f2f5"/><line x1="40" y1="200.0" x2="350" y2="200.0" stroke="#dfe3e8"/><text x="33" y="204.0" font-size="13" fill="#5b636e" text-anchor="end">40</text><line x1="40" y1="175.0" x2="350" y2="175.0" stroke="#f0f2f5"/><line x1="40" y1="150.0" x2="350" y2="150.0" stroke="#dfe3e8"/><text x="33" y="154.0" font-size="13" fill="#5b636e" text-anchor="end">50</text><line x1="40" y1="125.0" x2="350" y2="125.0" stroke="#f0f2f5"/><line x1="40" y1="100.0" x2="350" y2="100.0" stroke="#dfe3e8"/><text x="33" y="104.0" font-size="13" fill="#5b636e" text-anchor="end">60</text><text x="13" y="250" font-size="12.5" fill="#5b636e" transform="rotate(-90 13 250)" text-anchor="middle">thousands</text><path d="M46.0,400 V173.0 Q46.0,170.0 49.0,170.0 H54.0 Q57.0,170.0 57.0,173.0 V400 Z" fill="#257de0"/><path d="M59.0,400 V188.0 Q59.0,185.0 62.0,185.0 H67.0 Q70.0,185.0 70.0,188.0 V400 Z" fill="#f47230"/><path d="M72.0,400 V128.0 Q72.0,125.0 75.0,125.0 H80.0 Q83.0,125.0 83.0,128.0 V400 Z" fill="#00b894"/><path d="M85.0,400 V163.0 Q85.0,160.0 88.0,160.0 H93.0 Q96.0,160.0 96.0,163.0 V400 Z" fill="#f2a600"/><text x="71.0" y="422" font-size="12.5" fill="#14171c" text-anchor="middle">Canada</text><path d="M108.0,400 V218.0 Q108.0,215.0 111.0,215.0 H116.0 Q119.0,215.0 119.0,218.0 V400 Z" fill="#257de0"/><path d="M121.0,400 V213.0 Q121.0,210.0 124.0,210.0 H129.0 Q132.0,210.0 132.0,213.0 V400 Z" fill="#f47230"/><path d="M134.0,400 V233.0 Q134.0,230.0 137.0,230.0 H142.0 Q145.0,230.0 145.0,233.0 V400 Z" fill="#00b894"/><path d="M147.0,400 V258.0 Q147.0,255.0 150.0,255.0 H155.0 Q158.0,255.0 158.0,258.0 V400 Z" fill="#f2a600"/><text x="133.0" y="422" font-size="12.5" fill="#14171c" text-anchor="middle">Germany</text><path d="M170.0,400 V273.0 Q170.0,270.0 173.0,270.0 H178.0 Q181.0,270.0 181.0,273.0 V400 Z" fill="#257de0"/><path d="M183.0,400 V278.0 Q183.0,275.0 186.0,275.0 H191.0 Q194.0,275.0 194.0,278.0 V400 Z" fill="#f47230"/><path d="M196.0,400 V288.0 Q196.0,285.0 199.0,285.0 H204.0 Q207.0,285.0 207.0,288.0 V400 Z" fill="#00b894"/><path d="M209.0,400 V293.0 Q209.0,290.0 212.0,290.0 H217.0 Q220.0,290.0 220.0,293.0 V400 Z" fill="#f2a600"/><text x="195.0" y="422" font-size="12.5" fill="#14171c" text-anchor="middle">Japan</text><path d="M232.0,400 V298.0 Q232.0,295.0 235.0,295.0 H240.0 Q243.0,295.0 243.0,298.0 V400 Z" fill="#257de0"/><path d="M245.0,400 V323.0 Q245.0,320.0 248.0,320.0 H253.0 Q256.0,320.0 256.0,323.0 V400 Z" fill="#f47230"/><path d="M258.0,400 V293.0 Q258.0,290.0 261.0,290.0 H266.0 Q269.0,290.0 269.0,293.0 V400 Z" fill="#00b894"/><path d="M271.0,400 V313.0 Q271.0,310.0 274.0,310.0 H279.0 Q282.0,310.0 282.0,313.0 V400 Z" fill="#f2a600"/><text x="257.0" y="420" font-size="12.5" fill="#14171c" text-anchor="middle">South</text><text x="257.0" y="436" font-size="12.5" fill="#14171c" text-anchor="middle">Korea</text><path d="M294.0,400 V308.0 Q294.0,305.0 297.0,305.0 H302.0 Q305.0,305.0 305.0,308.0 V400 Z" fill="#257de0"/><path d="M307.0,400 V248.0 Q307.0,245.0 310.0,245.0 H315.0 Q318.0,245.0 318.0,248.0 V400 Z" fill="#f47230"/><path d="M320.0,400 V283.0 Q320.0,280.0 323.0,280.0 H328.0 Q331.0,280.0 331.0,283.0 V400 Z" fill="#00b894"/><path d="M333.0,400 V328.0 Q333.0,325.0 336.0,325.0 H341.0 Q344.0,325.0 344.0,328.0 V400 Z" fill="#f2a600"/><text x="319.0" y="422" font-size="12.5" fill="#14171c" text-anchor="middle">Italy</text><line x1="40" y1="400" x2="350" y2="400" stroke="#9aa3ad"/></svg></div><p class="mute" id="glock" style="font-size:15px;margin:6px 0 0">The exact figures appear here after you check your rewrite.</p><div id="gtab"></div></dialog>
+<footer class="foot">
+<style>.foot{background:var(--band);color:#f4f5f7;padding:clamp(28px,5vw,44px) 0;margin-top:24px}.foot .wm{color:inherit;text-decoration:none;display:inline-block;margin-bottom:12px}.foot p{margin:4px 0;color:#b6bdc6;font-size:15px}.foot p a{color:#f4f5f7;text-underline-offset:3px}</style>
+<div class="wrap">
+<a class="wm" href="https://www.multilevelmks.uz" target="_blank" rel="noopener">Multi Level <b>MKS</b></a>
+<p>IELTS and CEFR exam preparation by Mukhammeddiyar&nbsp;Maksetov</p>
+<p><a href="https://www.multilevelmks.uz" target="_blank" rel="noopener">www.multilevelmks.uz</a> · <a href="https://t.me/multilevelmks" target="_blank" rel="noopener">Telegram: @multilevelmks</a></p>
+</div>
+</footer>
+<script>
+{
+const P={"task": "students-abroad", "title": "Task 1 practice - Students studying abroad", "years": [2016, 2017, 2018, 2019], "data": {"Canada": [46, 43, 55, 48], "Germany": [37, 38, 34, 29], "Japan": [26, 25, 23, 22], "South Korea": [21, 16, 22, 18], "Italy": [19, 31, 24, 15]}, "model": {"intro": "The bar chart compares how many students from one country, in thousands, went to study at universities in Canada, Germany, Japan, South Korea and Italy from 2016 to 2019.", "overview": "Overall, Canada was the most popular destination in every year and the only one to attract more students in 2019 than in 2016, whereas the other four all ended the period with fewer. Italy saw the most dramatic changes, with a sharp rise followed by an even larger decline that left it the least popular destination by the end.", "b1": "In 2016, 46,000 students went to Canada, well ahead of the 37,000 who chose Germany. After a dip to 43,000 in 2017, the figure for Canada peaked at 55,000 in 2018, before dropping back to 48,000 in 2019. The number going to Germany, by contrast, was almost unchanged in the first two years, at 37,000 and 38,000, but then fell to 34,000 in 2018 and just 29,000 in 2019. As a result, the gap between the two destinations widened from 9,000 to 19,000.", "b2": "The remaining three destinations attracted fewer students in every year. The figure for Italy jumped from 19,000 to 31,000 in 2017, lifting it from last place to third, but then fell sharply to 24,000 in 2018 and 15,000 in 2019, the lowest figure on the chart. The number of students choosing Japan, meanwhile, declined slightly but steadily, from 26,000 to 22,000, while that for South Korea fluctuated, dropping from 21,000 in 2016 to 16,000 in 2017, recovering to 22,000 in 2018 and ending at 18,000."}, "why": {"full": "Why it works: the overview names the one destination that grew and Italy's rise and fall; each body paragraph groups destinations that belong together, gives middle-year figures, and makes the number of students, not the country, the subject of the trend verbs."}};
+const EXACT="<table class=\"ex\"><thead><tr><th>Thousands</th><th>2016</th><th>2017</th><th>2018</th><th>2019</th></tr></thead><tbody><tr><td>Canada</td><td>46</td><td>43</td><td>55</td><td>48</td></tr><tr><td>Germany</td><td>37</td><td>38</td><td>34</td><td>29</td></tr><tr><td>Japan</td><td>26</td><td>25</td><td>23</td><td>22</td></tr><tr><td>South Korea</td><td>21</td><td>16</td><td>22</td><td>18</td></tr><tr><td>Italy</td><td>19</td><td>31</td><td>24</td><td>15</td></tr></tbody></table>";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const words=s=>(String(s||"").trim().match(/\S+/g)||[]).length;
+const same=(a,b)=>String(a||"").replace(/\s+/g," ").trim()===String(b||"").replace(/\s+/g," ").trim();
+const API="https://sbrxhhtroqyzbyvmfkvo.supabase.co/functions/v1/check-answer",KEY="mks-practice-"+P.task+"-v2";
+let st={rep:"",dg:null,v:{},s:{},f:{},m:{},h:{},w:{},wr:{},ws:{},n:""};
+const RESET=(location.search.match(/[?&]reset=([A-Za-z0-9]+)/)||[])[1];
+if(RESET){crypto.subtle.digest("SHA-256",new TextEncoder().encode(RESET)).then(d=>{const x=[...new Uint8Array(d)].map(v=>v.toString(16).padStart(2,"0")).join("");if(x==="b5e55c395dc0eb40291d43d9fcdf90f4b2bb07b499d89798839273a92e09f0a4"){try{localStorage.removeItem(KEY)}catch(e){}}location.replace(location.pathname)})}
+else{try{const raw=localStorage.getItem(KEY);if(raw)st=Object.assign(st,JSON.parse(raw))}catch(e){}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+async function ai(body,ms){
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),ms||60000);
+  try{const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(Object.assign({code:window.mksCode?window.mksCode():"",task:P.task},body)),signal:ctl.signal});
+    const j=await r.json().catch(()=>null);if(r.status===401&&window.mksGate)window.mksGate.lock();return r.ok&&j?j:{error:(j&&j.error)||"http"}}
+  catch(e){return {error:"network"}}finally{clearTimeout(t)}
+}
+const errNote=e=>e==="code"?"Enter the access code first.":e==="limit"?"Today's AI checks are used up. Try again tomorrow.":"The AI checker isn't available right now. Try again in a minute.";
+const fit=t=>{if(!t)return;t.style.height="auto";t.style.height=(t.scrollHeight+3)+"px"};
+const fitAll=()=>document.querySelectorAll("textarea").forEach(fit);
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fitAll,120)});
+const band=n=>Number(n).toFixed(Number(n)%1?1:0);
+const bandLine=b=>`TA ${band(b.ta)} · CC ${band(b.cc)} · LR ${band(b.lr)} · GRA ${band(b.gra)} → <b>${Number(b.overall).toFixed(1)}</b>`;
+const CHECK={TA:"TA check",LR:"LR check",OTHER:"Other"};
+
+// ---------- what the diagnosis asks for ----------
+let ITEMS=[],WRITES=[];
+function needs(){
+  const d=st.dg;if(!d)return {};
+  const items=(d.groups||[]).reduce((a,g)=>a+(g.items||[]).length,0),full=Number(d.bands.overall)<9;
+  return {items,full,none:!items&&!full};
+}
+
+// ---------- graph dialog ----------
+$("gtab").innerHTML=EXACT;
+const syncG=()=>{const open=!!(st.m["w:full"]||(st.dg&&needs().none));$("gtab").hidden=!open;$("glock").hidden=open};
+$("gbtn").addEventListener("click",()=>{syncG();$("gd").showModal()});
+$("gclose").addEventListener("click",()=>$("gd").close());
+$("gd").addEventListener("click",e=>{if(e.target===$("gd"))$("gd").close()});
+
+// ---------- exercise 1: the report ----------
+const rep=$("rep");
+rep.value=st.rep||"";
+const repwc=()=>{const n=words(rep.value);$("repwc").textContent=`${n} word${n===1?"":"s"}${n&&n<150?" · under 150":""}`};
+rep.addEventListener("input",()=>{if(st.dg)return;st.rep=rep.value;save();repwc();fit(rep)});
+function paintDiag(){
+  if(!st.dg){$("repbox").hidden=false;$("repsent").hidden=true;return}
+  $("repbox").hidden=true;$("repsent").hidden=false;$("reptext").textContent=st.rep;
+  const d=st.dg,n=needs(),gs=d.groups||[],wc=d.words||words(st.rep),good=d.good||[];
+  $("diag").innerHTML=`<div class="diag"><p class="bands">Your report: ${bandLine(d.bands)}</p>`
+    +`<p class="mute" style="margin:0 0 8px;font-size:15px">${wc} words${wc<150?" · under 150, so it loses Task Achievement marks":""}</p>`
+    +`<p style="margin:0 0 8px">${esc(d.summary)}</p>`
+    +(good.length?`<p style="margin:0 0 8px"><b>What already works:</b> ${good.map(x=>`<i>${esc(x)}</i>`).join(" · ")}</p>`:"")
+    +(gs.length?`<p style="margin:0"><b>Your mistakes, most important first:</b></p><ol>${gs.map(g=>`<li>${esc(g.title)}${(g.items||[]).length?` <span class="mute">(${g.items.length} to fix)</span>`:""}</li>`).join("")}</ol>`:"")
+    +(n.none?`<p style="margin:8px 0 0"><b>Nothing to practise: your report is band 9.</b> Copy your result at the bottom and send it to your teacher.</p>`:"")+`</div>`;
+}
+$("send").addEventListener("click",async()=>{
+  const raw=rep.value.trim(),b=$("send");
+  if(words(raw)<40){$("diag").innerHTML=`<p class="mute">Paste your whole report first.</p>`;return}
+  if(!confirm("You can send your report only once. Send it now?"))return;
+  b.disabled=true;b.textContent="Reading your report…";$("diag").innerHTML=`<p class="mute">An examiner is reading your report and finding your mistakes. This takes about a minute. Keep this page open.</p>`;
+  const r=await ai({kind:"p-diagnose",text:raw},160000);
+  b.disabled=false;b.textContent="Send my report";
+  if(r&&r.bands&&Array.isArray(r.groups)){st.rep=raw;st.dg=r;save();paintDiag();buildAll();score();syncG();$("ex1").scrollIntoView({behavior:"smooth"});return}
+  $("diag").innerHTML=`<p>${esc(errNote(r&&r.error))} Your report is still here, so nothing is lost.</p>`;
+});
+
+// ---------- one section per mistake ----------
+function buildItems(){
+  ITEMS=[];
+  (st.dg.groups||[]).forEach((g,gi)=>(g.items||[]).forEach((it,ii)=>ITEMS.push({id:`g${gi+1}-${ii+1}`,gi,h:g.title,d:it.task,q:it.task,g:it.text,ans:it.model,hint:it.hint,x:`${g.explain} Hint: ${it.hint}`})));
+  WRITES=needs().full?[{key:"full"}]:[];
+}
+const itemHTML=(it,k)=>`<div class="it" data-id="${it.id}"><p class="q"><span class="n">${k}</span>${esc(it.q)}</p><p class="g"><span class="mute" style="font-size:14px">You wrote:</span><br>${esc(it.g)}</p><div class="row"><textarea class="ans" rows="2" aria-label="Your corrected version" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done"></textarea><button class="btn chk" type="button">Check</button></div><p class="hintp"><button class="link hbtn" type="button">Show a hint</button><span class="hx" hidden>Hint: ${esc(it.hint)}</span></p><p class="fb" aria-live="polite"></p><div class="mdl" hidden></div></div>`;
+const writeHTML=(k,label,minh)=>`<div class="it wrt" data-w="${k}"><label class="mute" style="font-size:15px" for="w-${k}">${label}</label><textarea id="w-${k}" class="wt" autocomplete="off" autocapitalize="sentences" spellcheck="false" style="min-height:${minh}px"></textarea><p class="wc"></p><div class="acts"><button class="btn wchk" type="button">Check with AI</button><button class="btn ghost wmod" type="button" hidden>Show model answer</button></div><div class="wfb" aria-live="polite"></div><div class="wmods" hidden></div></div>`;
+function buildAll(){
+  if(!st.dg){$("exs").innerHTML=`<section class="task locked"><h2>Your exercises</h2><p>They appear here after you send your report, built from your own mistakes.</p></section>`;return}
+  buildItems();
+  const n=needs();let num=1,html="";
+  (st.dg.groups||[]).forEach((g,gi)=>{
+    const its=ITEMS.filter(i=>i.gi===gi),tag=`<span class="tags">${esc(CHECK[g.check]||g.check||"")}</span>`;
+    if(its.length){num++;html+=`<section class="task" id="ex-${num}"><h2>Exercise ${num} · ${esc(g.title)}</h2>${tag}<p>${esc(g.explain)}</p><p class="mute" style="font-size:15px;margin-top:-4px">Your own words are already in each box. Correct them, then press Check.</p>${its.map((it,i)=>itemHTML(it,i+1)).join("")}</section>`}
+    else html+=`<section class="task"><h2>Also: ${esc(g.title)}</h2>${tag}<p style="margin-bottom:0">${esc(g.explain)}</p></section>`;
+  });
+  if(n.full){num++;html+=`<section class="task" id="ex-rewrite"><h2>Exercise ${num} · Rewrite your report</h2><p>Your report is in the box below. Fix it using everything you practised above, and add what was missing. At least 150 words. Then check it and compare your new band with your first one.</p>${writeHTML("full","Your new report (saved on this device)",320)}<div id="cmp"></div></section>`}
+  if(n.none)html=`<section class="task"><h2>Nothing to practise</h2><p>Your report is already band 9. Copy your result below and send it to your teacher.</p></section>`;
+  $("exs").innerHTML=html;
+  wire();
+}
+
+// ---------- wiring ----------
+function wire(){
+  ITEMS.forEach(it=>{const d=el(it.id);d.querySelector(".ans").value=st.v[it.id]??it.g;if(st.h[it.id]){d.querySelector(".hx").hidden=false;d.querySelector(".hbtn").hidden=true}paintI(it.id)});
+  WRITES.forEach(w=>{const t=wEl(w.key).querySelector(".wt");t.value=st.w[w.key]??st.rep;wcount(w.key);paintW(w.key)});
+  fitAll();
+}
+const byId=id=>ITEMS.find(x=>x.id===id);
+const el=id=>document.querySelector(`.it[data-id="${id}"]`);
+const modelHTML=it=>`<p class="pen" style="font-size:22px;margin:0">Band 9 version</p><p style="margin:2px 0 6px"><b>${esc(it.ans)}</b></p>`;
+function paintI(id){
+  const it=byId(id),d=el(id);if(!d)return;
+  const inp=d.querySelector(".ans"),b=d.querySelector(".chk"),fb=d.querySelector(".fb"),mdl=d.querySelector(".mdl"),f=st.f[id];
+  d.classList.toggle("ok",st.s[id]==="ok");inp.readOnly=st.s[id]==="ok";b.hidden=inp.readOnly;
+  if(st.s[id]==="ok"){fb.innerHTML=`<span class="pen">✓</span>${esc(f&&f[0]||"Band 9.")}${f&&f[1]?`<span class="mute">Even better: ${esc(f[1])}</span>`:""}`;mdl.innerHTML=modelHTML(it);mdl.hidden=false;return}
+  if(f&&f[0])fb.innerHTML=`<span class="pen">${f[2]==="almost"?"Almost":f[2]==="err"||f[2]==="same"?"!":"✗"}</span>${esc(f[0])}${st.m[id]?` <button class="link mshow" type="button">${mdl.hidden?"Show":"Hide"} the band 9 version</button>`:""}`;
+}
+async function checkI(id){
+  const it=byId(id),d=el(id),inp=d.querySelector(".ans"),b=d.querySelector(".chk"),fb=d.querySelector(".fb"),raw=inp.value.trim();
+  if(st.s[id]||d.dataset.busy)return;st.v[id]=inp.value;
+  if(!raw){fb.innerHTML=`<span class="mute">Type your answer first.</span>`;return}
+  if(same(raw,it.g)){st.f[id]=["You haven't changed anything yet. Correct your own words in the box, then check.","","same"];paintI(id);save();return}
+  d.dataset.busy="1";b.disabled=true;b.textContent="Checking…";fb.innerHTML=`<span class="mute">Checking against band 9…</span>`;
+  const r=await ai({kind:"p-item",h:it.h,d:it.d,q:it.q,g:it.g,ans:it.ans,x:it.x,answer:raw});
+  delete d.dataset.busy;b.disabled=false;b.textContent="Check";
+  if(r&&r.verdict){st.m[id]=true;
+    if(r.verdict==="correct"){st.s[id]="ok";st.f[id]=[r.feedback||"",r.better||""];paintI(id);score();save();return}
+    st.f[id]=[r.feedback||"Not band 9 yet. Try again.","",r.verdict];paintI(id);save();return}
+  st.f[id]=[errNote(r&&r.error),"","err"];paintI(id);save();
+}
+const wEl=k=>document.querySelector(`.it[data-w="${k}"]`);
+const wText=k=>{const w=wEl(k);return w?w.querySelector(".wt").value:""};
+const wcount=k=>{const n=words(wText(k));wEl(k).querySelector(".wc").textContent=`${n} word${n===1?"":"s"}${n?(n<150?" · under 150":" · long enough"):""}`};
+const MODELS={full:[P.model.intro,P.model.overview,P.model.b1,P.model.b2]};
+const modelW=k=>{const ps=MODELS[k],n=ps.reduce((a,p)=>a+words(p),0);return `<div class="model"><p class="pen" style="margin:0;font-size:22px">Band 9 model (${n} words)</p>${ps.map(p=>`<p>${esc(p)}</p>`).join("")}${P.why[k]?`<p class="mute" style="font-size:15px">${esc(P.why[k])}</p>`:""}</div>`};
+const parseBands=s=>{const m=String(s||"").match(/TA\s*(\d(?:\.5)?)\s*·\s*CC\s*(\d(?:\.5)?)\s*·\s*LR\s*(\d(?:\.5)?)\s*·\s*GRA\s*(\d(?:\.5)?)\s*→\s*overall\s*(\d(?:\.\d)?)/i);return m?{ta:+m[1],cc:+m[2],lr:+m[3],gra:+m[4],overall:+m[5]}:null};
+function paintW(k){
+  const w=wEl(k);if(!w)return;const r=st.wr[k],fb=w.querySelector(".wfb");
+  w.classList.toggle("ok",st.ws[k]==="ok");w.querySelector(".wmods").innerHTML=modelW(k);w.querySelector(".wmod").hidden=!st.m["w:"+k];
+  if(!r)return;
+  if(r.err){fb.innerHTML=`<p>${esc(r.err)}</p>`;return}
+  fb.innerHTML=`<ul class="flags" style="list-style:none;padding:0">${(r.sentences||[]).map(x=>`<li class="flag"><span class="pen" style="font-size:24px;margin-right:6px">${x.verdict==="good"?"✓":"✗"}</span><i>${esc(x.text)}</i><br>${esc(x.comment)}</li>`).join("")}</ul>${r.task?`<p style="margin:6px 0">${esc(r.task)}</p>`:""}${r.overall?`<p class="pen" style="font-size:24px;margin:6px 0">${esc(r.overall)}</p>`:""}`;
+  if(k==="full"){const nb=parseBands(r.overall);$("cmp").innerHTML=nb&&st.dg?`<div class="diag"><p class="bands" style="margin:0">First report: ${bandLine(st.dg.bands)}</p><p class="bands" style="margin:6px 0 0">Rewrite: ${bandLine(nb)}</p></div>`:""}
+}
+async function checkW(k){
+  const w=wEl(k),btn=w.querySelector(".wchk"),raw=wText(k).trim(),fb=w.querySelector(".wfb");
+  if(!raw){fb.innerHTML=`<p class="mute">Write first.</p>`;return}
+  if(same(raw,st.rep)){fb.innerHTML=`<p class="mute">This is still your first report. Fix it first, then check.</p>`;return}
+  if(btn.disabled)return;btn.disabled=true;btn.textContent="Checking…";fb.innerHTML=`<p class="mute">An examiner is reading it… about half a minute.</p>`;
+  const r=await ai({kind:"p-write",part:k,text:raw},120000);
+  btn.disabled=false;btn.textContent="Check with AI";
+  if(r&&Array.isArray(r.sentences)){st.m["w:"+k]=true;st.wr[k]=r;st.ws[k]=r.sentences.length&&r.sentences.every(x=>x.verdict==="good")?"ok":""}
+  else st.wr[k]={err:errNote(r&&r.error)};
+  paintW(k);score();syncG();save();
+}
+const exs=$("exs");
+exs.addEventListener("click",e=>{
+  const d=e.target.closest(".it[data-id]");
+  if(d){const id=d.dataset.id;
+    if(e.target.closest(".chk"))checkI(id);
+    else if(e.target.closest(".hbtn")){st.h[id]=true;d.querySelector(".hx").hidden=false;e.target.hidden=true;save()}
+    else if(e.target.closest(".mshow")){const m=d.querySelector(".mdl");if(m.hidden)m.innerHTML=modelHTML(byId(id));m.hidden=!m.hidden;paintI(id)}
+    return}
+  const w=e.target.closest(".it[data-w]");
+  if(w){if(e.target.closest(".wchk"))checkW(w.dataset.w);else if(e.target.closest(".wmod")){const m=w.querySelector(".wmods");m.hidden=!m.hidden;e.target.textContent=m.hidden?"Show model answer":"Hide model answer"}}
+});
+exs.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList.contains("ans")){e.preventDefault();checkI(e.target.closest(".it").dataset.id)}});
+exs.addEventListener("input",e=>{const t=e.target;
+  if(t.classList.contains("ans")){if(/\n/.test(t.value))t.value=t.value.replace(/\s*\n\s*/g," ");fit(t);const id=t.closest(".it").dataset.id;if(!st.s[id]){st.v[id]=t.value;save()}}
+  if(t.classList.contains("wt")){const k=t.closest(".it").dataset.w;st.w[k]=t.value;save();fit(t);wcount(k)}
+});
+
+// ---------- score and result ----------
+function score(){
+  if(!st.dg){$("sc").textContent="0";$("tot").textContent="–";$("rs").textContent="–";$("rm").textContent="Send your report";$("rmsg").textContent="";setRes();return}
+  const total=ITEMS.length+WRITES.length;
+  if(!total){$("sc").textContent="0";$("tot").textContent="0";$("mt").style.width="100%";$("rs").textContent="9.0";$("rm").textContent="Band 9 report";$("rmsg").textContent="Nothing to practise.";setRes();return}
+  const ok=ITEMS.filter(i=>st.s[i.id]==="ok").length+WRITES.filter(w=>st.ws[w.key]==="ok").length;
+  $("sc").textContent=ok;$("tot").textContent=total;$("mt").style.width=`${Math.round(ok/total*100)}%`;$("rs").textContent=`${ok}/${total}`;
+  $("rm").textContent=ok===total?"Band 9 work":ok>=total*.8?"Nearly there":ok>=total*.5?"Getting there":"Keep going";
+  const nb=parseBands(st.wr.full&&st.wr.full.overall);
+  $("rmsg").textContent=`First report: ${Number(st.dg.bands.overall).toFixed(1)}.`+(WRITES.length?(nb?` Rewrite: ${nb.overall.toFixed(1)}.`:" Rewrite: not checked yet."):"")+" A point counts only when the AI marks it band 9.";
+  setRes();
+}
+const topProblems=()=>(st.dg&&st.dg.groups||[]).filter(g=>(g.items||[]).length).slice(0,5).map(g=>g.title).join("; ");
+function setRes(){
+  const n=($("nm").value||"").trim();
+  if(!st.dg){$("res").textContent=`${n?n+": ":""}report not sent yet · ${P.title}`;return}
+  const b=st.dg.bands,nb=parseBands(st.wr.full&&st.wr.full.overall);
+  const first=`${P.title} · first report ${Number(b.overall).toFixed(1)} (TA ${band(b.ta)} CC ${band(b.cc)} LR ${band(b.lr)} GRA ${band(b.gra)})`;
+  if(needs().none){$("res").textContent=`${n?n+": ":""}${first} · nothing to practise`;return}
+  const rw=WRITES.length?` · rewrite ${nb?nb.overall.toFixed(1)+` (TA ${band(nb.ta)} CC ${band(nb.cc)} LR ${band(nb.lr)} GRA ${band(nb.gra)})`:"not done"}`:"";
+  $("res").textContent=`${n?n+": ":""}${first}${rw} · exercises ${$("sc").textContent}/${$("tot").textContent}${topProblems()?" · worked on: "+topProblems():""}`;
+}
+$("nm").value=st.n||"";
+$("nm").addEventListener("input",()=>{st.n=$("nm").value;save();setRes()});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("res").textContent);$("copy").textContent="Copied: send it to your teacher"}catch(e){$("copy").textContent="Select the line below"}setTimeout(()=>$("copy").textContent="Copy my result",2200)});
+paintDiag();buildAll();repwc();syncG();score();fitAll();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
+}
+</script>
+</body>
+</html>
