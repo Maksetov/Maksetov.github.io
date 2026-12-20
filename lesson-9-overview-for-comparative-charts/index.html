@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lesson 9 - Overview for comparative charts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clear homework sheet for IELTS learners
+   IDEA: a marked worksheet: typed answers, the teacher's red-pen ticks, crosses and margin notes
+   PICTURE: the tasks themselves, starting with task 1 under the title
+   COLOUR and TYPE: white paper, ink #14171c, red pen #d7263d; Archivo titles, Atkinson Hyperlegible body, Caveat pen marks
+   LAYOUT: dark title band, sticky score line, one 760px column, stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#14171c,#eceef1);--mute:light-dark(#5b636e,#9ba4af);--line:light-dark(#d6dae0,#2e333b);--soft:light-dark(#f3f5f7,#1a1e24);--red:light-dark(#d7263d,#ff5d70);--band:light-dark(#14171c,#08090b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+.pen{font-family:Caveat,cursive;color:var(--red);font-weight:700}
+.mute{color:var(--mute)}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:700;white-space:nowrap}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+.link{background:none;border:0;padding:0;min-height:44px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script src="/gate.js"></script>
+
+<header class="top">
+<style>.top{background:var(--band);color:#f4f5f7;padding:clamp(26px,5vw,52px) 0 clamp(22px,4vw,36px)}.top h1{font-size:clamp(30px,5.6vw,46px);font-weight:800}.top p{margin:10px 0 0;color:#b6bdc6;font-size:16px}.brand{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;margin:0 0 clamp(18px,3vw,26px)}.brand a{color:inherit;text-decoration:none}.wm{font:800 15px/1 Archivo,sans-serif;letter-spacing:.09em;text-transform:uppercase}.wm b{color:#ff5d70;font-weight:800}.brand .site{color:#b6bdc6;font-size:14px;border-bottom:1px solid #4a515b;padding-bottom:1px}.brand a:hover .site,.brand .site:hover{color:#f4f5f7;border-color:#f4f5f7}</style>
+<div class="wrap">
+<div class="brand"><a class="wm" href="https://www.multilevelmks.uz" target="_blank" rel="noopener">Multi Level <b>MKS</b></a><a class="site" href="https://www.multilevelmks.uz" target="_blank" rel="noopener">www.multilevelmks.uz ↗</a></div>
+<h1>Lesson 9 - Overview for comparative charts</h1>
+<p>Comparative charts · writing the overview · 4 tasks · about 30 minutes</p>
+</div>
+</header>
+
+<div class="bar">
+<style>.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;font-size:15px}.bar b{font-family:Archivo,sans-serif;font-size:18px}.meter{flex:1;max-width:240px;height:6px;background:var(--soft);border-radius:3px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}</style>
+<div class="wrap"><span>Score <b id="sc">0</b> / <span id="tot"></span></span><span class="meter" aria-hidden="true"><i id="mt"></i></span><a href="#results" style="color:inherit">Results</a></div>
+</div>
+
+<main class="wrap">
+
+<section class="rules">
+<style>
+.rules{padding:22px 0 0}
+details{border:1.5px solid var(--line);border-radius:10px;padding:0 16px}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700}
+.rl{margin:0 0 14px;padding-left:1.2em}.rl li{margin-bottom:6px}
+.f{font-family:Archivo,sans-serif;font-weight:700}
+</style>
+<details>
+<summary>Rules from the lesson (open if you get stuck)</summary>
+<ul class="rl">
+<li><span class="f">1. Two sentences.</span> The first gives the bigger picture (the pattern). The second adds a complementary detail. One sentence is not enough. Start with Overall, and use no numbers.</li>
+<li><span class="f">2. Look for a pattern:</span> something that repeats across the categories. Overall, male graduates out-earned their female counterparts in every subject.</li>
+<li><span class="f">3. A pattern can have an exception:</span> Overall, production was higher than consumption in every region, with the exception of the East, where the reverse was true. Not: where a reversal pattern can be observed.</li>
+<li><span class="f">4. A split pattern? Group it with while:</span> Overall, while city children had higher participation rates in art, music and especially coding, their rural counterparts exhibited higher figures in football and scouting.</li>
+<li><span class="f">5. Listing (mostly pie charts):</span> from biggest to smallest. Overall, the bus was the most common way of getting to campus, followed by walking and cycling.</li>
+<li><span class="f">6. Complementary detail: the biggest and the smallest.</span> While medicine graduates earned the highest salaries, the reverse was true for arts graduates, regardless of gender.</li>
+<li><span class="f">7. Complementary detail: differences between categories.</span> Moreover, the North and the South exhibited considerably higher figures than the other regions.</li>
+<li><span class="f">8. Useful words:</span> out-earn (= earn more than), counterparts, regardless of (= no matter), exhibit higher figures, when it comes to. Outnumber is only for numbers of people or things, never for percentages.</li>
+</ul>
+</details>
+<p class="mute" style="font-size:15px;margin:10px 0 0">Exact answers are marked straight away. Anything else is checked by AI against the lesson rules, so other correct wordings count too.</p>
+</section>
+
+<div id="tasks">
+<style>
+.task{padding:34px 0 6px}
+.task h2{font-size:clamp(22px,3.6vw,28px);font-weight:800}
+.task>p{margin:6px 0 16px;color:var(--mute)}
+.it{padding:16px 0;border-top:1px solid var(--line)}
+.q{margin:0 0 8px}.q .n{font-family:Archivo,sans-serif;font-weight:700;margin-right:8px}
+.g{margin:0 0 10px;padding:8px 12px;background:var(--soft);border-radius:8px;font-style:italic}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row{align-items:flex-start}
+.row .ans{flex:1 1 220px;display:block;min-height:48px;height:48px;padding:11px 14px;font-size:17px;line-height:1.45;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);resize:none;overflow:hidden;min-width:0}
+@media (max-width:520px){.row .ans{flex-basis:100%}}
+.it.ok .ans{border-color:var(--ink);background:var(--soft)}
+.it.shown .ans{text-decoration:line-through;text-decoration-color:var(--red)}
+.fb{margin:8px 0 0;min-height:0}.fb:empty{display:none}
+.fb .pen{font-size:24px;margin-right:6px}
+.fb .mute{display:block;font-size:15px}
+</style>
+</div>
+
+<section class="task" id="write">
+<style>
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 16px}.tw table{margin:0;max-width:640px}
+table{border-collapse:collapse;width:100%;max-width:520px;margin:4px 0 16px;font-size:16px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+@media (max-width:480px){th,td{padding:7px 5px;font-size:14.5px}}
+th:first-child,td:first-child{text-align:left}
+thead th{border-bottom:1.5px solid var(--ink);font-family:Archivo,sans-serif}
+.tw th{white-space:normal;vertical-align:bottom;line-height:1.25}
+textarea{width:100%;min-height:170px;padding:12px 14px;font-size:17px;line-height:1.5;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);resize:none;overflow:hidden}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.flags{margin:6px 0 0;padding-left:1.2em}.flags li{margin-bottom:6px}
+.models{margin:8px 0 0;padding-left:1.2em}.models li{margin-bottom:6px}
+.wc{font-size:14px;color:var(--mute);margin:6px 0 0}
+</style>
+<h2>Task 4 · Write your own</h2>
+<p>The bar chart shows the average number of hours teenagers and adults spent on five activities each week. Write the <b>overview</b> only: two sentences, no numbers. Sentence 1: the pattern (and its exception). Sentence 2: one complementary detail.</p>
+<svg viewBox="0 0 440 358" role="img" aria-label="Bar chart, hours per week: Social media: teenagers 14, adults 7; Video streaming: teenagers 10, adults 9; Seeing friends: teenagers 8, adults 5; Sport: teenagers 6, adults 3; Reading: teenagers 2, adults 4" style="width:100%;max-width:520px;display:block;margin:4px 0 8px;font-family:inherit"><rect x="0.5" y="0.5" width="439" height="357" rx="10" fill="#ffffff" stroke="#e3e6ea"/><text x="14" y="26" font-size="15" font-weight="700" fill="#14171c">Average hours per week spent on five activities</text><rect x="14" y="38" width="12" height="12" rx="2" fill="#257de0"/><text x="32" y="48" font-size="13" fill="#14171c">Teenagers (13–17)</text><rect x="164" y="38" width="12" height="12" rx="2" fill="#f47230"/><text x="182" y="48" font-size="13" fill="#14171c">Adults (25–40)</text><line x1="124.0" y1="60" x2="124.0" y2="330" stroke="#e8ebef"/><text x="124.0" y="346" font-size="12" fill="#5f6670" text-anchor="middle">0</text><line x1="195.5" y1="60" x2="195.5" y2="330" stroke="#e8ebef"/><text x="195.5" y="346" font-size="12" fill="#5f6670" text-anchor="middle">4</text><line x1="267.0" y1="60" x2="267.0" y2="330" stroke="#e8ebef"/><text x="267.0" y="346" font-size="12" fill="#5f6670" text-anchor="middle">8</text><line x1="338.5" y1="60" x2="338.5" y2="330" stroke="#e8ebef"/><text x="338.5" y="346" font-size="12" fill="#5f6670" text-anchor="middle">12</text><line x1="410.0" y1="60" x2="410.0" y2="330" stroke="#e8ebef"/><text x="410.0" y="346" font-size="12" fill="#5f6670" text-anchor="middle">16</text><text x="116" y="90.5" font-size="13.5" fill="#14171c" text-anchor="end">Social media</text><path d="M124,73.5 H371.2 Q374.2,73.5 374.2,76.5 V85.5 Q374.2,88.5 371.2,88.5 H124 Z" fill="#257de0"/><text x="379.2" y="85.0" font-size="12" fill="#14171c">14</text><path d="M124,91.5 H246.1 Q249.1,91.5 249.1,94.5 V103.5 Q249.1,106.5 246.1,106.5 H124 Z" fill="#f47230"/><text x="254.1" y="103.0" font-size="12" fill="#14171c">7</text><text x="116" y="142.5" font-size="13.5" fill="#14171c" text-anchor="end">Video streaming</text><path d="M124,125.5 H299.8 Q302.8,125.5 302.8,128.5 V137.5 Q302.8,140.5 299.8,140.5 H124 Z" fill="#257de0"/><text x="307.8" y="137.0" font-size="12" fill="#14171c">10</text><path d="M124,143.5 H281.9 Q284.9,143.5 284.9,146.5 V155.5 Q284.9,158.5 281.9,158.5 H124 Z" fill="#f47230"/><text x="289.9" y="155.0" font-size="12" fill="#14171c">9</text><text x="116" y="194.5" font-size="13.5" fill="#14171c" text-anchor="end">Seeing friends</text><path d="M124,177.5 H264.0 Q267.0,177.5 267.0,180.5 V189.5 Q267.0,192.5 264.0,192.5 H124 Z" fill="#257de0"/><text x="272.0" y="189.0" font-size="12" fill="#14171c">8</text><path d="M124,195.5 H210.4 Q213.4,195.5 213.4,198.5 V207.5 Q213.4,210.5 210.4,210.5 H124 Z" fill="#f47230"/><text x="218.4" y="207.0" font-size="12" fill="#14171c">5</text><text x="116" y="246.5" font-size="13.5" fill="#14171c" text-anchor="end">Sport</text><path d="M124,229.5 H228.2 Q231.2,229.5 231.2,232.5 V241.5 Q231.2,244.5 228.2,244.5 H124 Z" fill="#257de0"/><text x="236.2" y="241.0" font-size="12" fill="#14171c">6</text><path d="M124,247.5 H174.6 Q177.6,247.5 177.6,250.5 V259.5 Q177.6,262.5 174.6,262.5 H124 Z" fill="#f47230"/><text x="182.6" y="259.0" font-size="12" fill="#14171c">3</text><text x="116" y="298.5" font-size="13.5" fill="#14171c" text-anchor="end">Reading</text><path d="M124,281.5 H156.8 Q159.8,281.5 159.8,284.5 V293.5 Q159.8,296.5 156.8,296.5 H124 Z" fill="#257de0"/><text x="164.8" y="293.0" font-size="12" fill="#14171c">2</text><path d="M124,299.5 H192.5 Q195.5,299.5 195.5,302.5 V311.5 Q195.5,314.5 192.5,314.5 H124 Z" fill="#f47230"/><text x="200.5" y="311.0" font-size="12" fill="#14171c">4</text><line x1="124" y1="60" x2="124" y2="330" stroke="#9aa3ad"/><text x="267" y="346" font-size="12" fill="#5f6670" text-anchor="middle"></text></svg>
+<details style="margin:0 0 16px"><summary>Exact figures</summary>
+<table>
+<thead><tr><th>Hours per week</th><th>Teenagers</th><th>Adults</th></tr></thead>
+<tbody><tr><td>Social media</td><td>14</td><td>7</td></tr><tr><td>Video streaming</td><td>10</td><td>9</td></tr><tr><td>Seeing friends</td><td>8</td><td>5</td></tr><tr><td>Sport</td><td>6</td><td>3</td></tr><tr><td>Reading</td><td>2</td><td>4</td></tr></tbody>
+</table></details>
+<label for="wt" class="mute" style="font-size:15px">Your overview (saved on this device)</label>
+<textarea id="wt" autocomplete="off" autocapitalize="sentences" spellcheck="false" style="min-height:150px"></textarea>
+<p class="wc" id="wc"></p>
+<div class="acts"><button class="btn" id="wchk" type="button">Check with AI</button><button class="btn ghost" id="wmod" type="button">Show the model overview</button><button class="btn ghost" id="wcopy" type="button">Copy my overview</button></div>
+<div id="wfb" aria-live="polite"></div>
+<div id="wmods" hidden>
+<p class="pen" style="font-size:24px;margin:12px 0 0">Model overview</p>
+<ul class="models">
+<li>Overall, teenagers spent more time than adults on every activity except reading, where the reverse was true. Moreover, social media took up by far the most time for teenagers, while adults spent the most hours streaming videos.</li>
+</ul>
+<p class="mute" style="font-size:15px">Yours can be different. Check that the pattern names its exception and that there are no numbers.</p>
+</div>
+</section>
+
+<section class="task" id="results">
+<style>
+.score{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px}
+.big{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(56px,12vw,84px);line-height:1}
+.score .pen{font-size:34px;display:inline-block;transform:rotate(-5deg)}
+#nm{width:100%;max-width:340px;height:48px;padding:0 14px;font-size:17px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);margin-top:6px}
+</style>
+<h2>Results</h2>
+<div class="score" style="margin-top:14px"><span class="big" id="rs"></span><span class="pen" id="rm"></span></div>
+<p id="rmsg"></p>
+<label for="nm" style="display:block;font-weight:700;margin-top:10px">Your name <span class="mute" style="font-weight:400">(optional, added to your result)</span></label>
+<input id="nm" type="text" autocomplete="name" maxlength="40">
+<div class="acts"><button class="btn" id="copy" type="button">Copy my result</button><button class="btn ghost" id="reset" type="button">Start again</button></div>
+<p id="res" class="mute" style="font-size:15px;margin:0 0 40px"></p>
+</section>
+
+</main>
+<footer class="foot">
+<style>.foot{background:var(--band);color:#f4f5f7;padding:clamp(28px,5vw,44px) 0;margin-top:24px}.foot .wm{color:inherit;text-decoration:none;display:inline-block;margin-bottom:12px}.foot p{margin:4px 0;color:#b6bdc6;font-size:15px}.foot p a{color:#f4f5f7;text-underline-offset:3px}</style>
+<div class="wrap">
+<a class="wm" href="https://www.multilevelmks.uz" target="_blank" rel="noopener">Multi Level <b>MKS</b></a>
+<p>IELTS and CEFR exam preparation by Mukhammeddiyar&nbsp;Maksetov</p>
+<p><a href="https://www.multilevelmks.uz" target="_blank" rel="noopener">www.multilevelmks.uz</a> · <a href="https://t.me/multilevelmks" target="_blank" rel="noopener">Telegram: @multilevelmks</a></p>
+</div>
+</footer>
+
+<script>
+{
+const ADVS={dramatically:"dramatic",significantly:"significant",considerably:"considerable",noticeably:"noticeable",markedly:"marked",slightly:"slight",minimally:"minimal",negligibly:"negligible",marginally:"marginal",gradually:"gradual",steadily:"steady",consistently:"consistent",wildly:"wild",mildly:"mild"};
+const ADV=Object.keys(ADVS).join("|"),ADJ=Object.values(ADVS).join("|");
+const BIGV="dramatically|significantly|considerably|noticeably|markedly|notably|sharply|substantially",SMALLV="slightly|minimally|negligibly|marginally",RATEV="gradually|steadily|consistently";
+const BIGA="dramatic|significant|considerable|noticeable|marked|sharp|substantial",SMALLA="slight|minimal|negligible|marginal";
+const NOUN="increase|rise|growth|improvement|decrease|fall|drop|decline|reduction|fluctuation|recovery";
+const SEE="(?:saw|witnessed|underwent|experienced|sees|witnesses|undergoes|experiences|has seen|has witnessed|has undergone|has experienced)";
+const A=(s,a,n,t="")=>`^${s} ${SEE} an? ${a} (?:${n})${t}$`;
+const B=(s,a,n,t="")=>`^there (?:was|is|has been) an? ${a} (?:${n}) in ${s}${t}$`;
+const C=(s,a,n,t="")=>`^an? ${a} (?:${n}) (?:was|is|has been) (?:seen|observed) in ${s}${t}$`;
+const W="(?:\\w+ly )?";
+const UP="(?:rose|increased|grew|climbed|saw an? (?:rise|increase))";
+const DN="(?:fell|dropped|declined|decreased|saw an? (?:slight )?(?:fall|drop|decline|decrease))";
+const GAP="(?:disparity|discrepancy|gap|difference)";
+const SLT="(?:slight|small|marginal|minimal)";
+const T=[
+{h:"Task 1 · Fill the gap",d:"Type one word.",items:[
+{"q": "Overall, male graduates out-____ their female counterparts in every subject.", "ans": "earned", "x": "Out-earn = earn more than.", "acc": ["^earned$"], "near": [["^(?:earn|earns|earning)$", "Use the past tense."]]},
+{"q": "Overall, male graduates out-earned their female ____ in every subject.", "ans": "counterparts", "x": "Counterparts = people in the same position in the other group.", "acc": ["^counterparts$"], "near": [["^counterpart$", "There are many of them: plural."]]},
+{"q": "Medicine graduates earned the highest starting salaries, regardless ____ gender.", "ans": "of", "x": "Regardless of = no matter.", "acc": ["^of$"]},
+{"q": "Production was higher than consumption in every region, with the ____ of the East, where the reverse was true.", "ans": "exception", "acc": ["^exception$"]},
+{"q": "Production was higher than consumption in every region except the East, where the ____ was true.", "ans": "reverse", "x": "Also correct: the opposite. Never a reversal pattern.", "acc": ["^(?:reverse|opposite)$"], "near": [["^reversal$", "Reversal is a noun for a turnaround. The phrase is where the reverse was true."]]},
+{"q": "The first sentence of an overview gives the bigger picture: the ____ that repeats across the chart.", "ans": "pattern", "acc": ["^pattern$"]},
+{"q": "Overall, while city children had higher participation rates in art and music, their rural counterparts exhibited higher ____ in football.", "ans": "figures", "x": "Also correct: proportions, rates.", "acc": ["^(?:figures|proportions|rates|percentages)$"]},
+{"q": "Moreover, football was the most popular activity, ____ of where the children lived.", "ans": "regardless", "acc": ["^regardless$"]},
+{"q": "Overall, the bus was the most common way of getting to campus, ____ by walking and cycling.", "ans": "followed", "acc": ["^followed$"]},
+{"q": "Moreover, the North and the South produced ____ more electricity than the other three regions. (a big difference)", "ans": "considerably", "x": "Also correct: noticeably, significantly, much, far.", "acc": ["^(?:considerably|noticeably|significantly|much|far|substantially|markedly)$"], "near": [["^(?:slightly|marginally)$", "The question says the difference is big."]]},
+{"q": "Football: 48% of rural children, 35% of city children. Rural children ____ higher figures in football. (not outnumbered: these are percentages)", "ans": "exhibited", "x": "Also correct: showed, had. Outnumber is only for numbers of people or things.", "acc": ["^(?:showed|exhibited|had|recorded)$"], "near": [["^outnumbered$", "These are percentages, not numbers of children."]]}
+]},
+{h:"Task 2 · Fix the overview",d:"Each overview breaks one rule from the lesson. Type the whole overview correctly.",items:[
+{"g": "Overall, male graduates out-earned their female counterparts in every subject, from $33,000 to $62,000.", "ans": "Overall, male graduates out-earned their female counterparts in every subject.", "x": "An overview has no numbers.", "s": 1, "acc": ["^overall (?:male graduates|men|male students) out-?earned their female counterparts in (?:every|all five|all|each) subjects?$"]},
+{"q": "Electricity produced and used in five regions: production was higher everywhere except the East.", "g": "Overall, production was higher than consumption in every region except the East, where a reversal pattern can be observed.", "ans": "Overall, production was higher than consumption in every region except the East, where the reverse was true.", "x": "Reversal is a noun: say where the reverse was true.", "s": 1, "acc": ["^overall production was higher than consumption in (?:every|each|all) regions? (?:except|with the exception of) the east where the (?:reverse|opposite) was true$"]},
+{"q": "Electricity (billion kWh). Produced / used: North 48 / 40, South 36 / 30, East 29 / 34, West 22 / 18, Central 15 / 12.", "g": "Overall, production was higher than consumption in every region except the North, where the reverse was true.", "ans": "Overall, production was higher than consumption in every region except the East, where the reverse was true.", "x": "Check the data: only the East used more than it produced (34 against 29).", "s": 1, "acc": ["^overall production was higher than consumption in (?:every|each|all) regions? (?:except|with the exception of) the east where the (?:reverse|opposite) was true$"]},
+{"g": "While medicine graduates earned the highest salaries, the reverse was true for arts graduates, regardless their gender.", "ans": "While medicine graduates earned the highest salaries, the reverse was true for arts graduates, regardless of their gender.", "x": "Regardless of, with of.", "s": 1, "acc": ["^while medicine graduates earned the highest (?:starting )?salaries the (?:reverse|opposite) was true for arts graduates regardless of (?:their )?genders?$"]},
+{"q": "Football: city 35%, rural 48%. Scouting: city 9%, rural 21%.", "g": "Overall, rural children outnumbered their city counterparts in football and scouting.", "ans": "Overall, rural children exhibited higher figures than their city counterparts in football and scouting.", "x": "Outnumber is for numbers of people. With percentages, say exhibited (showed) higher figures.", "s": 1, "acc": ["^overall rural children (?:exhibited|showed|had|recorded) higher (?:figures|proportions|participation rates|rates|percentages) (?:than their city counterparts )?(?:in|for|when it comes to) football and scouting(?: than their city counterparts)?$"]},
+{"g": "Overall, medicine graduates generated the highest salaries, regardless of gender.", "ans": "Overall, medicine graduates earned the highest salaries, regardless of gender.", "x": "People earn salaries. Companies generate profits.", "s": 1, "acc": ["^overall medicine graduates (?:earned|received|were paid|had) the highest (?:starting )?salaries regardless of (?:their )?genders?$"]},
+{"q": "How students travelled to campus: bus 38%, walking 24%, bicycle 18%, car 12%, train 8%.", "g": "Overall, walking was the most common way of getting to campus, followed by the bus and cycling.", "ans": "Overall, the bus was the most common way of getting to campus, followed by walking and cycling.", "x": "List from biggest to smallest: bus (38%), then walking (24%) and cycling (18%).", "s": 1, "acc": ["^overall the bus was the most common way of getting to campus followed by walking and cycling$", "^overall (?:the )?bus was the most (?:common|popular) way of (?:getting|travelling|traveling) to campus followed by walking and cycling$"]},
+{"q": "Starting salaries: men higher than women in all five subjects.", "g": "Overall, female graduates out-earned their male counterparts in every subject.", "ans": "Overall, male graduates out-earned their female counterparts in every subject.", "x": "Check the pattern: men earned more in every subject.", "s": 1, "acc": ["^overall (?:male graduates|men|male students) out-?earned their female counterparts in (?:every|all five|all|each) subjects?$"]},
+{"q": "Football was the most popular activity for both city and rural children.", "g": "Moreover, football was the most popular activity for rural children.", "ans": "Moreover, football was the most popular activity regardless of where the children lived.", "x": "It was the most popular for both groups, so say regardless of where the children lived.", "s": 1, "acc": ["^moreover football was the most popular activity regardless of where (?:the )?children lived$", "^moreover football was the most popular activity (?:for|among) both city and rural children$", "^moreover football was the most popular activity among children regardless of where they lived$"]}
+]},
+{h:"Task 3 · Write the overview sentence",d:"Turn the notes into one sentence. Use the phrase given. No numbers.",items:[
+{"q": "Use: out-earned … counterparts.", "g": "Starting salaries of graduates: men higher than women in all five subjects.", "ans": "Overall, male graduates out-earned their female counterparts in all five subjects.", "s": 1, "acc": ["^overall (?:male graduates|men|male students) out-?earned their female counterparts in (?:every|all five|all|each) subjects?$"]},
+{"q": "Use: While X …, the reverse was true for Y, regardless of gender.", "g": "Medicine: the highest salaries for both men and women. Arts: the lowest for both.", "ans": "While medicine graduates earned the highest salaries, the reverse was true for arts graduates, regardless of gender.", "s": 1, "acc": ["^(?:moreover )?while medicine graduates earned the highest (?:starting )?salaries the (?:reverse|opposite) was true for arts graduates regardless of (?:their )?genders?$"]},
+{"q": "Use: … with the exception of …, where the reverse was true.", "g": "Electricity in five regions: production higher than consumption everywhere except the East.", "ans": "Overall, production was higher than consumption in every region, with the exception of the East, where the reverse was true.", "s": 1, "acc": ["^overall production was higher than consumption in (?:every|each|all|all five) regions? with the exception of the east where the (?:reverse|opposite) was true$", "^overall (?:the )?(?:amount of electricity produced|electricity production) was higher than (?:the amount (?:consumed|used)|consumption) in (?:every|each|all|all five) regions? with the exception of the east where the (?:reverse|opposite) was true$"]},
+{"q": "Use: Moreover, … considerably higher figures … compared to …", "g": "The North and the South produced and used far more electricity than the other three regions.", "ans": "Moreover, the North and the South exhibited considerably higher figures for producing and consuming electricity compared to the other regions.", "s": 1, "acc": ["^moreover the north and the south (?:exhibited|showed|had) (?:considerably|noticeably|significantly|much|far|substantially|markedly) higher figures for (?:producing and consuming|production and consumption of) electricity compared (?:to|with) the other (?:three )?regions$"]},
+{"q": "Use: While …, their rural counterparts exhibited higher figures in …", "g": "City children higher: art, music and coding (coding the biggest gap). Rural children higher: football and scouting.", "ans": "Overall, while city children had higher participation rates in art, music and especially coding, their rural counterparts exhibited higher figures in football and scouting.", "s": 1, "acc": ["^overall while city children had higher participation rates in art music and (?:especially )?coding their rural counterparts exhibited higher figures in football and scouting$", "^overall while (?:the )?participation rates of city children were higher in art music and (?:especially )?coding their rural counterparts exhibited higher figures in football and scouting$"]},
+{"q": "Use: Moreover, … the most popular … regardless of …", "g": "Football was the most popular activity for both city and rural children.", "ans": "Moreover, football was the most popular activity regardless of where the children lived.", "s": 1, "acc": ["^moreover football was the most popular activity regardless of where (?:the )?children lived$", "^moreover football was the most popular activity among children regardless of where they lived$"]},
+{"q": "Use: … followed by …", "g": "How students travelled to campus: bus (the most), then walking, then cycling; car and train the least.", "ans": "Overall, the bus was the most common way of getting to campus, followed by walking and cycling, while the car and the train were the least common.", "s": 1, "acc": ["^overall the bus was the most common way of getting to campus followed by walking and cycling(?: while the car and the train were the least common)?$", "^overall (?:the )?bus was the most (?:common|popular) way of (?:getting|travelling|traveling) to campus followed by walking and cycling(?: while (?:the )?car and (?:the )?train were the least (?:common|popular))?$"]}
+]}
+];
+
+const norm=s=>s.toLowerCase().replace(/[‘’`´]/g,"'").replace(/[“”]/g,'"').replace(/\$/g,"").replace(/\bdollars?\b/g,"").replace(/,/g,"").replace(/[.!?;:]+\s*$/,"").replace(/\s+/g," ").trim();
+const DET=[
+[new RegExp(`\\b(${ADV}) (${NOUN})\\b`),m=>`Before a noun, use the adjective: "${ADVS[m[1]]}", not "${m[1]}".`],
+[new RegExp(`\\b(?:saw|witnessed|underwent|experienced|sees|witnesses|undergoes|experiences|there was|there is) (?:${ADJ}) (?:${NOUN})\\b`),()=>"Add the article: a/an + adjective + noun."],
+[new RegExp(`(?:^|[.!?] )(?:${ADJ}) (?:${NOUN}) (?:was|is) (?:seen|observed)`),()=>"Start with the article: A/An + adjective + noun."],
+[new RegExp(`\\b(${NOUN}) (${ADJ})\\b`),m=>`Put the adjective before the noun: "a ${m[2]} ${m[1]}".`],
+[/\b(?:doubled|halved|doubles|halves|double|halve) (?:\w+ly)\b/,()=>"Don't use adverbs with double or halve."],
+[/\b(?:a|an) (remain stable|level off|levelling off|leveling off|go up|go down|going up|going down)\b/,m=>`"${m[1]}" isn't used as a noun. Say "a period of stability", or use it as a verb.`],
+[/\ba (increase|improvement)\b/,m=>`Use "an" before a vowel sound: "an ${m[1]}".`],
+[new RegExp(`\\ban (?:${ADJ}|rise|fall|drop|decline|growth|fluctuation|recovery|reduction|decrease|period)\\b`),()=>`Use "a" before a consonant sound.`]
+];
+const ING={visited:"visiting",studied:"studying",travelled:"travelling",traveled:"traveling",worked:"working",used:"using",lived:"living"};
+const cap=w=>w.replace(/\b\w/g,c=>c.toUpperCase());
+DET.unshift(
+[/(?<!\b(?:in|by|from|of|for|than|and) )\b(argentina|australia|thailand|city [abc])(?:'s)? (?:increased|rose|decreased|fell|declined|dropped|grew|went up|went down|doubled|halved|fluctuated)\b(?! (?:its|their|car|more|fewer))/,m=>`${cap(m[1])} didn't change by itself. Say what changed, for example: the number of cars made in ${cap(m[1])}.`],
+[/\bthe number of (water|oil|sugar|coffee|electricity|money|rice|food|meat|energy|gas)\b/,m=>`${cap(m[1])} is uncountable: the amount of ${m[1]}.`],
+[/\bthe amount of (cars|people|tourists|students|conferences|visitors|books|houses|workers|men|women)\b/,m=>`${cap(m[1])} are countable: the number of ${m[1]}.`],
+[/\b(people|students|tourists|visitors|workers|men|women|children) which\b/,m=>`Use who for people: ${m[1]} who.`],
+[/\b(?:which|that) (manufactured|produced|held|eaten|allocated|exported|imported|sold|built)\b/,m=>`This is passive, so it needs was/were: which were ${m[1]}.`],
+[/\bcars (?:which|that) was\b/,()=>"Cars are plural: which were."],
+[/\b(?:visited|visiting|in|at|to) museum\b/,()=>"Add an article: the museum (or a museum)."],
+[/\bbetween years\b/,()=>"Say between 2000 and 2001, or between the years 2000 and 2001."],
+[/\bwater (?:which|that) were\b/,()=>"Water is uncountable: which was."],
+[/\bthe number of (people|students|tourists|visitors|workers) (visited|studied|travelled|traveled|worked|used|lived)\b/,m=>`People do this action, so the short form uses -ing: ${m[1]} ${ING[m[2]]}.`],
+[/\bthe (?:number|amount) of (?:\w+ )?(?:women|men|students|people)? ?(?:\w+ )?(?:rose|fell|increased|decreased) from \d+% /,()=>"With percentages use the proportion of or the percentage of."]
+);
+DET.unshift(
+[/\bafter which (?:rose|fell|increased|decreased|dropped|improved|declined|grew|saw|was|reached)\b/,()=>"After which needs a full clause with its own subject: after which it…"],
+[/\b(?:after|before|despite) (?:rose|fell|increased|decreased|dropped|declined|grew|climbed|rise|fall|increase|decrease)\b/,()=>"After, before and despite need an -ing form or adjective + noun: after rising, after a rise."],
+[/\bthe figure that then\b/,()=>"Use a figure that then…, not the figure."],
+[/\bthis was followed by (?:rose|fell|increased|decreased|dropped|declined)\b/,()=>"After followed by you need a noun: this was followed by a rise."]
+);
+DET.unshift(
+[/\bshowed increases (?!in\b)/,()=>"Say showed increases in their …"],
+[/\bmore pronounce\b/,()=>"The word is pronounced."],
+[/\bit's (?:trajectory|peak)\b/,()=>"Its (no apostrophe) means belonging to it: its trajectory."],
+[/\d \d{3}\b/,()=>"No space inside a number: 245,264."],
+[/\bmore than (argentina|thailand|australia|portugal|spain|peru|kenya)\b/,m=>`Compare like with like: more than those produced in ${m[1].replace(/\b\w/,c=>c.toUpperCase())}, not more than the country.`],
+[/\bstaggering \d{1,3}(?: |$)(?!(?:million|billion|thousand))/,()=>"Staggering is only for very big numbers."]
+);
+DET.unshift(
+[/\bthe (?:city|cities) [a-c]\b/,()=>"Named places take no the: City A, Cities A and B."],
+[/\breversal changes?\b/,()=>"Reversal is a noun and can't describe changes. Say opposite trends."],
+[/\bnoticeably (?:small|low) (?:numbers|figures)\b/,()=>"You're comparing, so use the comparative: noticeably smaller."],
+[/\bbuck(?:ed|s)? a trend\b/,()=>"The phrase is bucked the trend."],
+[/\bincreases in figure\b/,()=>"Say increases in figures."],
+[/\bshowed increase in\b/,()=>"Say showed increases in figures."]
+);
+DET.unshift(
+[/\bwhat stands out\b/,()=>"Don't open with What stands out from the graph is that. Start with Overall."],
+[/\bvarious degrees?\b|\bvarying degree\b/,()=>"The phrase is of varying degrees."],
+[/\balbeit (?!at )/,()=>"The phrase is albeit at varying rates."],
+[/\bfollowed (?:a )?similar (?:upward|downward)(?! (?:patterns?|trends?))/,()=>"Finish the phrase: followed similar upward/downward patterns."],
+[/\bin books sales\b/,()=>"Say book sales, not books sales."],
+[/\binteresting\b/,()=>"An overview doesn't need interesting details, just the general trends."]
+);
+DET.unshift(
+[/\bmore (?:cheaper|higher|lower|bigger|smaller|larger|greater)\b/,()=>"Don't put more before a comparative that already ends in -er."],
+[/\btwice (?:more|much more) (\w+) than\b/,()=>"Use twice as \u2026 as: twice as expensive as."],
+[/\bnot as (\w+) than\b/,()=>"As \u2026 as, never as \u2026 than."],
+[/\bwith respectively\b/,()=>"Before figures, use the adjective: with respective figures of."],
+[/\bcompared (?!to\b|with\b)/,()=>"Say compared to or compared with."],
+[/\bas opposite to\b/,()=>"The phrase is as opposed to."],
+[/\bfollowed (?:close|distant) by\b/,()=>"Use the adverb: followed closely by / followed distantly by."],
+[/\b(\d+)% (men|women|students|people|commuters|households|workers)\b/,()=>"Say 25% of men, with of."],
+[/\b(\d+) ?(?:mln|millions)\b/,()=>"Write 2 million (or $2 million), never mln or millions after a number."],
+[/\bconsiderably (expensive|popular|cheap)\b/,()=>"Add the comparative: considerably more expensive, considerably cheaper."]
+);
+DET.unshift(
+[/\d/,()=>"An overview has no numbers. Describe the pattern instead."],
+[/\breversal pattern\b/,()=>"Reversal is a noun: say where the reverse was true."],
+[/\bregardless (?!of\b)/,()=>"Regardless of, with of."],
+[/\boutnumber(?:ed|s)?\b/,()=>"Outnumber is for numbers of people. With percentages, say showed higher figures."],
+[/\bgenerated (?:the )?(?:highest |lowest )?salar/,()=>"People earn salaries: earned the highest salaries."],
+[/\bwith the exception (?!of\b)/,()=>"The phrase is with the exception of."],
+[/\bout earned\b/,()=>"Write out-earned (one word with a hyphen)."],
+[/\bfemale counterpart\b(?!s)|\bmale counterpart\b(?!s)/,()=>"Counterparts, plural."]
+);
+const detect=(n,all)=>{const out=[];for(const [re,f] of DET){const g=new RegExp(re.source,"g");let m;while((m=g.exec(n))){const s=f(m);if(!out.includes(s))out.push(s);if(!all)return out}}return out};
+
+const items=[];T.forEach((t,ti)=>t.items.forEach((it,ii)=>{it.id=`${ti+1}.${ii+1}`;it.re=it.acc.map(r=>new RegExp(r));it.nr=(it.near||[]).map(([r,m])=>[new RegExp(r),m]);items.push(it)}));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/\\"/g,'"').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+$("tot").textContent=items.length;
+$("tasks").insertAdjacentHTML("beforeend",T.map(t=>`<section class="task"><h2>${esc(t.h)}</h2><p>${esc(t.d)}</p>${t.items.map(it=>`<div class="it" data-id="${it.id}">${it.q?`<p class="q"><span class="n">${it.id}</span>${md(it.q)}</p>`:`<p class="q"><span class="n">${it.id}</span></p>`}${it.g?`<p class="g">${esc(it.g)}</p>`:""}<div class="row"><textarea class="ans" rows="1" aria-label="Answer ${it.id}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></textarea><button class="btn chk" type="button">Check</button></div><p class="fb" aria-live="polite"></p></div>`).join("")}</section>`).join(""));
+
+const KEY="mks-l9-overview-comparative-v1";
+let st={v:{},s:{},f:{},w:"",n:""};
+try{const raw=localStorage.getItem(KEY);if(raw)st=Object.assign(st,JSON.parse(raw))}catch(e){}
+st.f=st.f||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const byId=id=>items.find(x=>x.id===id);
+const el=id=>document.querySelector(`.it[data-id="${id}"]`);
+
+function paint(id){
+  const it=byId(id),d=el(id),inp=d.querySelector(".ans"),b=d.querySelector(".chk"),fb=d.querySelector(".fb"),s=st.s[id];
+  d.classList.toggle("ok",s==="ok");d.classList.toggle("shown",s==="shown");
+  inp.readOnly=s==="ok"||s==="shown";b.hidden=inp.readOnly;
+  if(s==="ok"){const f=st.f[id],same=!it.g||norm(st.v[id]||"")===norm(it.ans);fb.innerHTML=`<span class="pen">✓</span>${f&&f[0]&&/^\W*(?:\w+\W+){0,4}?(?:correct|well done|right|good|great|yes|exactly)\b/i.test(f[0])?esc(f[0]):"Correct."+(f&&f[0]?" "+esc(f[0]):"")}${f&&f[1]?`<span class="mute">More natural: ${esc(f[1])}</span>`:same?"":`<span class="mute">Model answer: ${esc(it.ans)}</span>`}${it.x?`<span class="mute">${esc(it.x)}</span>`:""}`}
+  else if(s==="shown"){fb.innerHTML=`<span class="pen">✗</span>Answer: <b>${esc(it.ans)}</b>${it.x?`<span class="mute">${esc(it.x)}</span>`:""}`}
+}
+const API="https://sbrxhhtroqyzbyvmfkvo.supabase.co/functions/v1/check-answer",LESSON="l9";
+async function ai(body){
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),25000);
+  try{const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(Object.assign({code:window.mksCode?window.mksCode():""},body)),signal:ctl.signal});
+    const j=await r.json().catch(()=>null);if(r.status===401&&window.mksGate)window.mksGate.lock();return r.ok&&j?j:{error:(j&&j.error)||"http"}}
+  catch(e){return {error:"network"}}finally{clearTimeout(t)}
+}
+const offNote=e=>e==="code"?"Enter the access code to use AI checking.":e==="limit"?"Today's AI checks are used up, so this was checked offline.":"The AI checker isn't available right now, so this was checked offline.";
+async function check(id){
+  const it=byId(id),d=el(id),inp=d.querySelector(".ans"),b=d.querySelector(".chk"),fb=d.querySelector(".fb"),raw=inp.value,n=norm(raw);
+  if(st.s[id]||d.dataset.busy)return;
+  st.v[id]=raw;
+  if(!n){fb.innerHTML=`<span class="mute">Type your answer first.</span>`;return}
+  if(it.re.some(r=>r.test(n))){st.s[id]="ok";delete st.f[id];paint(id);score();save();return}
+  d.dataset.busy="1";b.disabled=true;b.textContent="Checking…";fb.innerHTML=`<span class="mute">Checking your answer…</span>`;
+  const r=await ai({lesson:LESSON,id,answer:raw});
+  delete d.dataset.busy;b.disabled=false;b.textContent="Check";
+  if(r&&r.verdict){
+    if(r.verdict==="correct"){st.s[id]="ok";st.f[id]=[r.feedback||"",r.better||""];paint(id);score();save();return}
+    fb.innerHTML=`<span class="pen">${r.verdict==="almost"?"Almost":"✗"}</span>${esc(r.feedback||"Not quite. Try again.")} <button class="link show" type="button">Show the answer</button>`;
+    save();return}
+  let msg="";for(const [rr,m] of it.nr)if(rr.test(n)){msg=m;break}
+  if(!msg&&(it.g||it.s))msg=detect(n,false)[0]||"";
+  fb.innerHTML=`<span class="pen">${msg?"Almost":"✗"}</span>${msg?esc(msg):"Not quite. Try again, or show the answer."} <button class="link show" type="button">Show the answer</button><span class="mute">${esc(offNote(r&&r.error))}</span>`;
+  save();
+}
+function score(){
+  const ok=items.filter(it=>st.s[it.id]==="ok").length,done=items.filter(it=>st.s[it.id]).length;
+  $("sc").textContent=ok;$("mt").style.width=`${Math.round(ok/items.length*100)}%`;
+  $("rs").textContent=`${ok}/${items.length}`;
+  $("rm").textContent=done<items.length?"In progress":ok===items.length?"Full marks!":ok>=items.length*.8?"Well done":ok>=items.length*.5?"Good start":"Keep going";
+  $("rmsg").textContent=done<items.length?`${items.length-done} question${items.length-done===1?"":"s"} still to answer. Answers you reveal don't count.`:ok>=items.length*.8?"Strong result. Look again at the answers you revealed, then do the writing task.":"Open the rules at the top, then press Start again and try once more.";
+  setRes();
+}
+function setRes(){const n=($("nm").value||"").trim();$("res").textContent=`${n?n+": ":""}${$("sc").textContent}/${items.length} on Lesson 9 - Overview for comparative charts`}
+
+$("tasks").addEventListener("click",e=>{const d=e.target.closest(".it");if(!d)return;const id=d.dataset.id;
+  if(e.target.closest(".chk"))check(id);
+  else if(e.target.closest(".show")){st.v[id]=d.querySelector(".ans").value;st.s[id]="shown";paint(id);score();save()}});
+$("tasks").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList.contains("ans")){e.preventDefault();check(e.target.closest(".it").dataset.id)}});
+$("tasks").addEventListener("input",e=>{if(e.target.classList.contains("ans")){const t=e.target;if(/\n/.test(t.value))t.value=t.value.replace(/\s*\n\s*/g," ");fit(t);const id=t.closest(".it").dataset.id;if(!st.s[id]){st.v[id]=e.target.value;save()}}});
+
+const wt=$("wt");
+// answer boxes grow with the text instead of scrolling sideways
+const fit=t=>{if(!t)return;t.style.height="auto";t.style.height=(t.scrollHeight+3)+"px"};
+const fitAll=()=>{document.querySelectorAll(".ans").forEach(fit);fit(wt)};
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fitAll,120)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
+const wc=()=>{const w=(wt.value.trim().match(/\S+/g)||[]).length;$("wc").textContent=`${w} word${w===1?"":"s"}`};
+wt.addEventListener("input",()=>{st.w=wt.value;save();wc();fit(wt)});
+$("wchk").addEventListener("click",async()=>{const raw=wt.value.trim(),n=norm(raw.replace(/\n/g," ")),btn=$("wchk");
+  if(!n){$("wfb").innerHTML=`<p class="mute">Write your overview first.</p>`;return}
+  if(btn.disabled)return;btn.disabled=true;btn.textContent="Checking…";$("wfb").innerHTML=`<p class="mute">Checking your overview…</p>`;
+  const r=await ai({lesson:LESSON,kind:"writing",text:raw});
+  btn.disabled=false;btn.textContent="Check with AI";
+  if(r&&Array.isArray(r.sentences)){
+    $("wfb").innerHTML=`<ul class="flags" style="list-style:none;padding:0">${r.sentences.map(x=>`<li style="margin-bottom:12px"><span class="pen" style="font-size:24px;margin-right:6px">${x.verdict==="good"?"✓":"✗"}</span><i>${esc(x.text||"")}</i><br>${esc(x.comment||"")}</li>`).join("")}</ul>${r.task?`<p style="margin:6px 0">${esc(r.task)}</p>`:""}${r.overall?`<p class="pen" style="font-size:24px;margin:6px 0">${esc(r.overall)}</p>`:""}`;return}
+  const f=detect(n,true);
+  $("wfb").innerHTML=(f.length?`<p class="pen" style="font-size:24px;margin:8px 0 0">Check these</p><ul class="flags">${f.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<p><span class="pen" style="font-size:24px">✓</span>No common mistakes found. Now compare with the model answers.</p>`)+`<p class="mute" style="font-size:15px">${esc(offNote(r&&r.error))}</p>`});
+$("wmod").addEventListener("click",()=>{$("wmods").hidden=!$("wmods").hidden;$("wmod").textContent=$("wmods").hidden?"Show the model overview":"Hide the model overview"});
+async function copyText(t,b,label){try{await navigator.clipboard.writeText(t);b.textContent="Copied"}catch(e){b.textContent="Copy blocked: select it by hand"}setTimeout(()=>{b.textContent=label},2200)}
+$("wcopy").addEventListener("click",()=>{const n=($("nm").value||"").trim();copyText(`${n?n+", ":""}Lesson 9 - Task 4:\n${wt.value.trim()}`,$("wcopy"),"Copy my overview")});
+$("copy").addEventListener("click",()=>copyText($("res").textContent,$("copy"),"Copy my result"));
+$("nm").addEventListener("input",()=>{st.n=$("nm").value;save();setRes()});
+$("reset").addEventListener("click",()=>{st={v:{},s:{},f:{},w:st.w,n:st.n};save();load();scrollTo(0,0)});
+
+function load(){
+  for(const it of items){const d=el(it.id);d.querySelector(".ans").value=st.v[it.id]||"";d.querySelector(".fb").innerHTML="";paint(it.id)}
+  wt.value=st.w||"";fitAll();$("nm").value=st.n||"";wc();score();
+}
+load();
+}
+</script>
+</body>
+</html>
