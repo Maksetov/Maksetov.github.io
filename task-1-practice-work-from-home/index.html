@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Task 1 practice - Working from home or in the office</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clear homework sheet for IELTS learners
+   IDEA: a marked worksheet: typed answers, the teacher's red-pen ticks, crosses and margin notes
+   PICTURE: the tasks themselves, starting with task 1 under the title
+   COLOUR and TYPE: white paper, ink #14171c, red pen #d7263d; Archivo titles, Atkinson Hyperlegible body, Caveat pen marks
+   LAYOUT: dark title band, sticky score line, one 760px column, stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#14171c,#eceef1);--mute:light-dark(#5b636e,#9ba4af);--line:light-dark(#d6dae0,#2e333b);--soft:light-dark(#f3f5f7,#1a1e24);--red:light-dark(#d7263d,#ff5d70);--band:light-dark(#14171c,#08090b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+.pen{font-family:Caveat,cursive;color:var(--red);font-weight:700}
+.mute{color:var(--mute)}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:700;white-space:nowrap}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+.link{background:none;border:0;padding:0;min-height:44px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script src="/gate.js"></script>
+
+<header class="top">
+<style>.top{background:var(--band);color:#f4f5f7;padding:clamp(26px,5vw,52px) 0 clamp(22px,4vw,36px)}.top h1{font-size:clamp(30px,5.6vw,46px);font-weight:800}.top p{margin:10px 0 0;color:#b6bdc6;font-size:16px}.brand{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;margin:0 0 clamp(18px,3vw,26px)}.brand a{color:inherit;text-decoration:none}.wm{font:800 15px/1 Archivo,sans-serif;letter-spacing:.09em;text-transform:uppercase}.wm b{color:#ff5d70;font-weight:800}.brand .site{color:#b6bdc6;font-size:14px;border-bottom:1px solid #4a515b;padding-bottom:1px}.brand a:hover .site,.brand .site:hover{color:#f4f5f7;border-color:#f4f5f7}</style>
+<div class="wrap">
+<div class="brand"><a class="wm" href="https://www.multilevelmks.uz" target="_blank" rel="noopener">Multi Level <b>MKS</b></a><a class="site" href="https://www.multilevelmks.uz" target="_blank" rel="noopener">www.multilevelmks.uz ↗</a></div>
+<h1>Task 1 practice - Working from home or in the office</h1>
+<p>Paste the report you wrote · get your band · practise only your own mistakes · rewrite it at a higher band</p>
+</div>
+</header>
+
+<div class="bar">
+<style>.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;font-size:15px}.bar b{font-family:Archivo,sans-serif;font-size:18px}.meter{flex:1;max-width:240px;height:6px;background:var(--soft);border-radius:3px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}</style>
+<div class="wrap"><span>Score <b id="sc">0</b> / <span id="tot"></span></span><span class="meter" aria-hidden="true"><i id="mt"></i></span><a href="#results" style="color:inherit">Results</a></div>
+</div>
+
+<main class="wrap">
+<section class="rules">
+<style>
+.rules{padding:22px 0 0}
+details{border:1.5px solid var(--line);border-radius:10px;padding:0 16px}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700}
+.rl{margin:0 0 14px;padding-left:1.2em}.rl li{margin-bottom:6px}
+.f{font-family:Archivo,sans-serif;font-weight:700}
+</style>
+<style>
+.pn{display:none}@media (max-width:520px){.pw{display:none}.pn{display:block}}
+.src{font-size:13px;margin:0 0 4px}
+.prompt{margin:0 0 10px;padding:12px 14px;border-left:3px solid var(--ink);background:var(--soft);border-radius:0 8px 8px 0}
+.dt{max-width:460px}.dt th,.dt td{padding:5px 3px;text-align:center}.dt th:first-child,.dt td:first-child{text-align:left;white-space:normal;padding-right:6px;font-size:15px}
+.dt input{width:56px;height:44px;text-align:center;font-size:17px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
+.dt input.bad{border-color:var(--red);background:light-dark(#fdecee,#3a1a1f)}.dt input.good{border-color:var(--ink);background:var(--soft)}
+table.ex{max-width:460px}
+.model{margin:10px 0 0;padding:12px 14px;border:1.5px dashed var(--line);border-radius:10px}
+.model p{margin:0 0 8px}
+.flag{margin-bottom:12px}
+.tags{display:inline-block;font-size:14px;padding:2px 8px;border-radius:999px;background:var(--soft);margin:2px 0 6px}
+.diag{margin:12px 0 0;padding:14px 16px;border:1.5px solid var(--ink);border-radius:12px}
+.diag .bands{font-size:18px;margin:0 0 6px}.diag .bands b{font-size:24px}
+.diag ol{margin:6px 0 0;padding-left:22px}.diag li{margin-bottom:6px}
+.locked{opacity:.55}
+.gbtn{position:fixed;right:max(16px,calc(50vw - 380px));bottom:18px;z-index:20;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+dialog#gd{width:min(680px,94vw);max-height:92vh;padding:14px 16px 18px;border:0;border-radius:12px;background:var(--bg);color:var(--ink)}
+dialog#gd::backdrop{background:rgba(10,12,15,.55)}
+dialog#gd .top2{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+#rep{min-height:260px}
+.rhead{border-top:3px solid var(--ink,#14171c);padding-top:14px}
+.hintp{margin:4px 0 0;font-size:15px}.hx{color:var(--mute,#666)}
+.it .g{white-space:pre-wrap}
+</style><p class="prompt">The pie charts below show the main reasons why employees in one country chose to work from home or in the office in 2024. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.</p><div class="pw"><svg viewBox="0 0 640 452" role="img" aria-label="Two pie charts, main reasons for choosing a place of work in 2024, percentages. Working from home: No commuting 38%, Flexible working hours 24%, Lower costs 16%, Fewer distractions 12%, More time with family 10%. Working in the office: Working with colleagues 29%, Separating work and home life 29%, Better equipment 18%, Social contact 14%, Easier access to managers 10%." style="width:100%;max-width:640px;display:block;margin:4px 0 4px;font-family:inherit"><rect x="0.5" y="0.5" width="639" height="451" rx="10" fill="#ffffff" stroke="#e3e6ea"/><text x="18" y="32" font-size="17" font-weight="700" fill="#14171c">Main reasons for choosing a place of work, 2024</text><text x="165" y="66" font-size="15" font-weight="700" fill="#14171c" text-anchor="middle">Working from home</text><path d="M165,192 L165.0,106.0 A86,86 0 0 1 223.9,254.7 Z" fill="#2B7DE1" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="255.9" y="159.8" font-size="14" font-weight="700" fill="#14171c" text-anchor="start">38%</text><path d="M165,192 L223.9,254.7 A86,86 0 0 1 106.1,254.7 Z" fill="#F07431" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="165.0" y="298.0" font-size="14" font-weight="700" fill="#14171c" text-anchor="middle">24%</text><path d="M165,192 L106.1,254.7 A86,86 0 0 1 80.5,175.9 Z" fill="#00B894" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="71.9" y="228.2" font-size="14" font-weight="700" fill="#14171c" text-anchor="end">16%</text><path d="M165,192 L80.5,175.9 A86,86 0 0 1 114.5,122.4 Z" fill="#F2A900" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="82.7" y="142.9" font-size="14" font-weight="700" fill="#14171c" text-anchor="end">12%</text><path d="M165,192 L114.5,122.4 A86,86 0 0 1 165.0,106.0 Z" fill="#8B5CF6" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="133.8" y="100.9" font-size="14" font-weight="700" fill="#14171c" text-anchor="middle">10%</text><rect x="60" y="318" width="12" height="12" rx="3" fill="#2B7DE1"/><text x="79" y="329" font-size="14" fill="#14171c">No commuting</text><rect x="60" y="340" width="12" height="12" rx="3" fill="#F07431"/><text x="79" y="351" font-size="14" fill="#14171c">Flexible working hours</text><rect x="60" y="362" width="12" height="12" rx="3" fill="#00B894"/><text x="79" y="373" font-size="14" fill="#14171c">Lower costs</text><rect x="60" y="384" width="12" height="12" rx="3" fill="#F2A900"/><text x="79" y="395" font-size="14" fill="#14171c">Fewer distractions</text><rect x="60" y="406" width="12" height="12" rx="3" fill="#8B5CF6"/><text x="79" y="417" font-size="14" fill="#14171c">More time with family</text><text x="475" y="66" font-size="15" font-weight="700" fill="#14171c" text-anchor="middle">Working in the office</text><path d="M475,192 L475.0,106.0 A86,86 0 0 1 558.3,213.4 Z" fill="#2B7DE1" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="551.8" y="135.1" font-size="14" font-weight="700" fill="#14171c" text-anchor="start">29%</text><path d="M475,192 L558.3,213.4 A86,86 0 0 1 433.6,267.4 Z" fill="#F07431" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="512.1" y="289.7" font-size="14" font-weight="700" fill="#14171c" text-anchor="start">29%</text><path d="M475,192 L433.6,267.4 A86,86 0 0 1 389.2,186.6 Z" fill="#00B894" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="389.5" y="245.7" font-size="14" font-weight="700" fill="#14171c" text-anchor="end">18%</text><path d="M475,192 L389.2,186.6 A86,86 0 0 1 424.5,122.4 Z" fill="#F2A900" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="389.5" y="148.3" font-size="14" font-weight="700" fill="#14171c" text-anchor="end">14%</text><path d="M475,192 L424.5,122.4 A86,86 0 0 1 475.0,106.0 Z" fill="#8B5CF6" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="443.8" y="100.9" font-size="14" font-weight="700" fill="#14171c" text-anchor="middle">10%</text><rect x="370" y="318" width="12" height="12" rx="3" fill="#2B7DE1"/><text x="389" y="329" font-size="14" fill="#14171c">Working with colleagues</text><rect x="370" y="340" width="12" height="12" rx="3" fill="#F07431"/><text x="389" y="351" font-size="14" fill="#14171c">Separating work and home life</text><rect x="370" y="362" width="12" height="12" rx="3" fill="#00B894"/><text x="389" y="373" font-size="14" fill="#14171c">Better equipment</text><rect x="370" y="384" width="12" height="12" rx="3" fill="#F2A900"/><text x="389" y="395" font-size="14" fill="#14171c">Social contact</text><rect x="370" y="406" width="12" height="12" rx="3" fill="#8B5CF6"/><text x="389" y="417" font-size="14" fill="#14171c">Easier access to managers</text></svg></div><div class="pn"><svg viewBox="0 0 340 878" role="img" aria-label="Two pie charts, main reasons for choosing a place of work in 2024, percentages. Working from home: No commuting 38%, Flexible working hours 24%, Lower costs 16%, Fewer distractions 12%, More time with family 10%. Working in the office: Working with colleagues 29%, Separating work and home life 29%, Better equipment 18%, Social contact 14%, Easier access to managers 10%." style="width:100%;max-width:340px;display:block;margin:4px 0 4px;font-family:inherit"><rect x="0.5" y="0.5" width="339" height="877" rx="10" fill="#ffffff" stroke="#e3e6ea"/><text x="18" y="32" font-size="16" font-weight="700" fill="#14171c">Main reasons for choosing</text><text x="18" y="53" font-size="16" font-weight="700" fill="#14171c">a place of work, 2024</text><text x="170" y="92" font-size="15" font-weight="700" fill="#14171c" text-anchor="middle">Working from home</text><path d="M170,216 L170.0,132.0 A84,84 0 0 1 227.5,277.2 Z" fill="#2B7DE1" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="259.0" y="184.6" font-size="14" font-weight="700" fill="#14171c" text-anchor="start">38%</text><path d="M170,216 L227.5,277.2 A84,84 0 0 1 112.5,277.2 Z" fill="#F07431" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="170.0" y="320.0" font-size="14" font-weight="700" fill="#14171c" text-anchor="middle">24%</text><path d="M170,216 L112.5,277.2 A84,84 0 0 1 87.5,200.3 Z" fill="#00B894" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="78.8" y="251.6" font-size="14" font-weight="700" fill="#14171c" text-anchor="end">16%</text><path d="M170,216 L87.5,200.3 A84,84 0 0 1 120.6,148.0 Z" fill="#F2A900" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="89.4" y="168.0" font-size="14" font-weight="700" fill="#14171c" text-anchor="end">12%</text><path d="M170,216 L120.6,148.0 A84,84 0 0 1 170.0,132.0 Z" fill="#8B5CF6" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="139.4" y="126.8" font-size="14" font-weight="700" fill="#14171c" text-anchor="middle">10%</text><rect x="62" y="340" width="12" height="12" rx="3" fill="#2B7DE1"/><text x="81" y="351" font-size="14" fill="#14171c">No commuting</text><rect x="62" y="362" width="12" height="12" rx="3" fill="#F07431"/><text x="81" y="373" font-size="14" fill="#14171c">Flexible working hours</text><rect x="62" y="384" width="12" height="12" rx="3" fill="#00B894"/><text x="81" y="395" font-size="14" fill="#14171c">Lower costs</text><rect x="62" y="406" width="12" height="12" rx="3" fill="#F2A900"/><text x="81" y="417" font-size="14" fill="#14171c">Fewer distractions</text><rect x="62" y="428" width="12" height="12" rx="3" fill="#8B5CF6"/><text x="81" y="439" font-size="14" fill="#14171c">More time with family</text><text x="170" y="490" font-size="15" font-weight="700" fill="#14171c" text-anchor="middle">Working in the office</text><path d="M170,614 L170.0,530.0 A84,84 0 0 1 251.4,634.9 Z" fill="#2B7DE1" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="245.2" y="558.3" font-size="14" font-weight="700" fill="#14171c" text-anchor="start">29%</text><path d="M170,614 L251.4,634.9 A84,84 0 0 1 129.5,687.6 Z" fill="#F07431" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="206.3" y="709.9" font-size="14" font-weight="700" fill="#14171c" text-anchor="start">29%</text><path d="M170,614 L129.5,687.6 A84,84 0 0 1 86.2,608.7 Z" fill="#00B894" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="86.2" y="666.7" font-size="14" font-weight="700" fill="#14171c" text-anchor="end">18%</text><path d="M170,614 L86.2,608.7 A84,84 0 0 1 120.6,546.0 Z" fill="#F2A900" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="86.2" y="571.3" font-size="14" font-weight="700" fill="#14171c" text-anchor="end">14%</text><path d="M170,614 L120.6,546.0 A84,84 0 0 1 170.0,530.0 Z" fill="#8B5CF6" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="139.4" y="524.8" font-size="14" font-weight="700" fill="#14171c" text-anchor="middle">10%</text><rect x="62" y="738" width="12" height="12" rx="3" fill="#2B7DE1"/><text x="81" y="749" font-size="14" fill="#14171c">Working with colleagues</text><rect x="62" y="760" width="12" height="12" rx="3" fill="#F07431"/><text x="81" y="771" font-size="14" fill="#14171c">Separating work and home life</text><rect x="62" y="782" width="12" height="12" rx="3" fill="#00B894"/><text x="81" y="793" font-size="14" fill="#14171c">Better equipment</text><rect x="62" y="804" width="12" height="12" rx="3" fill="#F2A900"/><text x="81" y="815" font-size="14" fill="#14171c">Social contact</text><rect x="62" y="826" width="12" height="12" rx="3" fill="#8B5CF6"/><text x="81" y="837" font-size="14" fill="#14171c">Easier access to managers</text></svg></div><p class="mute" style="font-size:15px;margin:10px 0 0">Every exercise is checked by AI against band 9. After your first check of an exercise, its band 9 version unlocks. Your rewrite has to reach your target band, and you have up to three rewrites. The <b>Graph</b> button opens the graph at any time.</p></section>
+<div id="tasks">
+<style>
+.task{padding:34px 0 6px}
+.task h2{font-size:clamp(22px,3.6vw,28px);font-weight:800}
+.task>p{margin:6px 0 16px;color:var(--mute)}
+.it{padding:16px 0;border-top:1px solid var(--line)}
+.q{margin:0 0 8px}.q .n{font-family:Archivo,sans-serif;font-weight:700;margin-right:8px}
+.g{margin:0 0 10px;padding:8px 12px;background:var(--soft);border-radius:8px;font-style:italic}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row{align-items:flex-start}
+.row .ans{flex:1 1 220px;display:block;min-height:48px;height:48px;padding:11px 14px;font-size:17px;line-height:1.45;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);resize:none;overflow:hidden;min-width:0}
+@media (max-width:520px){.row .ans{flex-basis:100%}}
+.it.ok .ans{border-color:var(--ink);background:var(--soft)}
+.it.shown .ans{text-decoration:line-through;text-decoration-color:var(--red)}
+.fb{margin:8px 0 0;min-height:0}.fb:empty{display:none}
+.fb .pen{font-size:24px;margin-right:6px}
+.fb .mute{display:block;font-size:15px}
+.vis{margin:6px 0 14px}.vis table{margin:4px 0 4px}.vis details.fx{margin:6px 0 0;max-width:560px}.vis details.fx table{margin:0 0 12px}
+.vis .pn{display:none}@media (max-width:520px){.vis .pw{display:none}.vis .pn{display:block}}
+</style>
+<style>
+table{border-collapse:collapse;width:100%;max-width:520px;margin:4px 0 16px;font-size:16px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+@media (max-width:480px){th,td{padding:7px 5px;font-size:14.5px}}
+th:first-child,td:first-child{text-align:left}
+thead th{border-bottom:1.5px solid var(--ink);font-family:Archivo,sans-serif}
+textarea{width:100%;min-height:170px;padding:12px 14px;font-size:17px;line-height:1.5;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);resize:none;overflow:hidden}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.flags{margin:6px 0 0;padding-left:1.2em}.flags li{margin-bottom:6px}
+.models{margin:8px 0 0;padding-left:1.2em}.models li{margin-bottom:6px}
+.wc{font-size:14px;color:var(--mute);margin:6px 0 0}
+</style></div>
+<section class="task" id="ex1"><h2>Exercise 1 · Your report</h2><p>Paste the report you already wrote and sent to your teacher, exactly as it is. You can send it <b>only once</b>. The AI gives it a band and builds the rest of this page from your own mistakes.</p><div id="repbox"><textarea id="rep" autocomplete="off" spellcheck="false" aria-label="Your report"></textarea><p class="wc" id="repwc"></p><div class="acts"><button class="btn" id="send" type="button">Send my report</button></div></div><div id="repsent" hidden><details><summary>Your report (sent)</summary><p id="reptext" style="white-space:pre-wrap"></p></details></div><div id="diag" aria-live="polite"></div></section>
+<div id="exs"></div>
+<section class="task" id="results">
+<style>
+.score{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px}
+.big{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(56px,12vw,84px);line-height:1}
+.score .pen{font-size:34px;display:inline-block;transform:rotate(-5deg)}
+#nm{width:100%;max-width:340px;height:48px;padding:0 14px;font-size:17px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);margin-top:6px}
+</style>
+<h2>Results</h2>
+<div class="score" style="margin-top:14px"><span class="big" id="rs"></span><span class="pen" id="rm"></span></div>
+<p id="rmsg"></p>
+<label for="nm" style="display:block;font-weight:700;margin-top:10px">Your name <span class="mute" style="font-weight:400">(optional, added to your result)</span></label>
+<input id="nm" type="text" autocomplete="name" maxlength="40">
+<div class="acts"><button class="btn" id="copy" type="button">Copy my result</button></div>
+<p id="res" class="mute" style="font-size:15px;margin:0 0 40px"></p>
+</section>
+</main>
+<button class="btn gbtn" id="gbtn" type="button" aria-haspopup="dialog">Graph</button><dialog id="gd" aria-label="The graph"><div class="top2"><b>The graph</b><button class="btn ghost" id="gclose" type="button">Close</button></div><div class="pw"><svg viewBox="0 0 640 452" role="img" aria-label="Two pie charts, main reasons for choosing a place of work in 2024, percentages. Working from home: No commuting 38%, Flexible working hours 24%, Lower costs 16%, Fewer distractions 12%, More time with family 10%. Working in the office: Working with colleagues 29%, Separating work and home life 29%, Better equipment 18%, Social contact 14%, Easier access to managers 10%." style="width:100%;max-width:640px;display:block;margin:4px 0 4px;font-family:inherit"><rect x="0.5" y="0.5" width="639" height="451" rx="10" fill="#ffffff" stroke="#e3e6ea"/><text x="18" y="32" font-size="17" font-weight="700" fill="#14171c">Main reasons for choosing a place of work, 2024</text><text x="165" y="66" font-size="15" font-weight="700" fill="#14171c" text-anchor="middle">Working from home</text><path d="M165,192 L165.0,106.0 A86,86 0 0 1 223.9,254.7 Z" fill="#2B7DE1" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="255.9" y="159.8" font-size="14" font-weight="700" fill="#14171c" text-anchor="start">38%</text><path d="M165,192 L223.9,254.7 A86,86 0 0 1 106.1,254.7 Z" fill="#F07431" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="165.0" y="298.0" font-size="14" font-weight="700" fill="#14171c" text-anchor="middle">24%</text><path d="M165,192 L106.1,254.7 A86,86 0 0 1 80.5,175.9 Z" fill="#00B894" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="71.9" y="228.2" font-size="14" font-weight="700" fill="#14171c" text-anchor="end">16%</text><path d="M165,192 L80.5,175.9 A86,86 0 0 1 114.5,122.4 Z" fill="#F2A900" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="82.7" y="142.9" font-size="14" font-weight="700" fill="#14171c" text-anchor="end">12%</text><path d="M165,192 L114.5,122.4 A86,86 0 0 1 165.0,106.0 Z" fill="#8B5CF6" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="133.8" y="100.9" font-size="14" font-weight="700" fill="#14171c" text-anchor="middle">10%</text><rect x="60" y="318" width="12" height="12" rx="3" fill="#2B7DE1"/><text x="79" y="329" font-size="14" fill="#14171c">No commuting</text><rect x="60" y="340" width="12" height="12" rx="3" fill="#F07431"/><text x="79" y="351" font-size="14" fill="#14171c">Flexible working hours</text><rect x="60" y="362" width="12" height="12" rx="3" fill="#00B894"/><text x="79" y="373" font-size="14" fill="#14171c">Lower costs</text><rect x="60" y="384" width="12" height="12" rx="3" fill="#F2A900"/><text x="79" y="395" font-size="14" fill="#14171c">Fewer distractions</text><rect x="60" y="406" width="12" height="12" rx="3" fill="#8B5CF6"/><text x="79" y="417" font-size="14" fill="#14171c">More time with family</text><text x="475" y="66" font-size="15" font-weight="700" fill="#14171c" text-anchor="middle">Working in the office</text><path d="M475,192 L475.0,106.0 A86,86 0 0 1 558.3,213.4 Z" fill="#2B7DE1" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="551.8" y="135.1" font-size="14" font-weight="700" fill="#14171c" text-anchor="start">29%</text><path d="M475,192 L558.3,213.4 A86,86 0 0 1 433.6,267.4 Z" fill="#F07431" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="512.1" y="289.7" font-size="14" font-weight="700" fill="#14171c" text-anchor="start">29%</text><path d="M475,192 L433.6,267.4 A86,86 0 0 1 389.2,186.6 Z" fill="#00B894" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="389.5" y="245.7" font-size="14" font-weight="700" fill="#14171c" text-anchor="end">18%</text><path d="M475,192 L389.2,186.6 A86,86 0 0 1 424.5,122.4 Z" fill="#F2A900" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="389.5" y="148.3" font-size="14" font-weight="700" fill="#14171c" text-anchor="end">14%</text><path d="M475,192 L424.5,122.4 A86,86 0 0 1 475.0,106.0 Z" fill="#8B5CF6" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="443.8" y="100.9" font-size="14" font-weight="700" fill="#14171c" text-anchor="middle">10%</text><rect x="370" y="318" width="12" height="12" rx="3" fill="#2B7DE1"/><text x="389" y="329" font-size="14" fill="#14171c">Working with colleagues</text><rect x="370" y="340" width="12" height="12" rx="3" fill="#F07431"/><text x="389" y="351" font-size="14" fill="#14171c">Separating work and home life</text><rect x="370" y="362" width="12" height="12" rx="3" fill="#00B894"/><text x="389" y="373" font-size="14" fill="#14171c">Better equipment</text><rect x="370" y="384" width="12" height="12" rx="3" fill="#F2A900"/><text x="389" y="395" font-size="14" fill="#14171c">Social contact</text><rect x="370" y="406" width="12" height="12" rx="3" fill="#8B5CF6"/><text x="389" y="417" font-size="14" fill="#14171c">Easier access to managers</text></svg></div><div class="pn"><svg viewBox="0 0 340 878" role="img" aria-label="Two pie charts, main reasons for choosing a place of work in 2024, percentages. Working from home: No commuting 38%, Flexible working hours 24%, Lower costs 16%, Fewer distractions 12%, More time with family 10%. Working in the office: Working with colleagues 29%, Separating work and home life 29%, Better equipment 18%, Social contact 14%, Easier access to managers 10%." style="width:100%;max-width:340px;display:block;margin:4px 0 4px;font-family:inherit"><rect x="0.5" y="0.5" width="339" height="877" rx="10" fill="#ffffff" stroke="#e3e6ea"/><text x="18" y="32" font-size="16" font-weight="700" fill="#14171c">Main reasons for choosing</text><text x="18" y="53" font-size="16" font-weight="700" fill="#14171c">a place of work, 2024</text><text x="170" y="92" font-size="15" font-weight="700" fill="#14171c" text-anchor="middle">Working from home</text><path d="M170,216 L170.0,132.0 A84,84 0 0 1 227.5,277.2 Z" fill="#2B7DE1" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="259.0" y="184.6" font-size="14" font-weight="700" fill="#14171c" text-anchor="start">38%</text><path d="M170,216 L227.5,277.2 A84,84 0 0 1 112.5,277.2 Z" fill="#F07431" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="170.0" y="320.0" font-size="14" font-weight="700" fill="#14171c" text-anchor="middle">24%</text><path d="M170,216 L112.5,277.2 A84,84 0 0 1 87.5,200.3 Z" fill="#00B894" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="78.8" y="251.6" font-size="14" font-weight="700" fill="#14171c" text-anchor="end">16%</text><path d="M170,216 L87.5,200.3 A84,84 0 0 1 120.6,148.0 Z" fill="#F2A900" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="89.4" y="168.0" font-size="14" font-weight="700" fill="#14171c" text-anchor="end">12%</text><path d="M170,216 L120.6,148.0 A84,84 0 0 1 170.0,132.0 Z" fill="#8B5CF6" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="139.4" y="126.8" font-size="14" font-weight="700" fill="#14171c" text-anchor="middle">10%</text><rect x="62" y="340" width="12" height="12" rx="3" fill="#2B7DE1"/><text x="81" y="351" font-size="14" fill="#14171c">No commuting</text><rect x="62" y="362" width="12" height="12" rx="3" fill="#F07431"/><text x="81" y="373" font-size="14" fill="#14171c">Flexible working hours</text><rect x="62" y="384" width="12" height="12" rx="3" fill="#00B894"/><text x="81" y="395" font-size="14" fill="#14171c">Lower costs</text><rect x="62" y="406" width="12" height="12" rx="3" fill="#F2A900"/><text x="81" y="417" font-size="14" fill="#14171c">Fewer distractions</text><rect x="62" y="428" width="12" height="12" rx="3" fill="#8B5CF6"/><text x="81" y="439" font-size="14" fill="#14171c">More time with family</text><text x="170" y="490" font-size="15" font-weight="700" fill="#14171c" text-anchor="middle">Working in the office</text><path d="M170,614 L170.0,530.0 A84,84 0 0 1 251.4,634.9 Z" fill="#2B7DE1" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="245.2" y="558.3" font-size="14" font-weight="700" fill="#14171c" text-anchor="start">29%</text><path d="M170,614 L251.4,634.9 A84,84 0 0 1 129.5,687.6 Z" fill="#F07431" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="206.3" y="709.9" font-size="14" font-weight="700" fill="#14171c" text-anchor="start">29%</text><path d="M170,614 L129.5,687.6 A84,84 0 0 1 86.2,608.7 Z" fill="#00B894" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="86.2" y="666.7" font-size="14" font-weight="700" fill="#14171c" text-anchor="end">18%</text><path d="M170,614 L86.2,608.7 A84,84 0 0 1 120.6,546.0 Z" fill="#F2A900" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="86.2" y="571.3" font-size="14" font-weight="700" fill="#14171c" text-anchor="end">14%</text><path d="M170,614 L120.6,546.0 A84,84 0 0 1 170.0,530.0 Z" fill="#8B5CF6" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><text x="139.4" y="524.8" font-size="14" font-weight="700" fill="#14171c" text-anchor="middle">10%</text><rect x="62" y="738" width="12" height="12" rx="3" fill="#2B7DE1"/><text x="81" y="749" font-size="14" fill="#14171c">Working with colleagues</text><rect x="62" y="760" width="12" height="12" rx="3" fill="#F07431"/><text x="81" y="771" font-size="14" fill="#14171c">Separating work and home life</text><rect x="62" y="782" width="12" height="12" rx="3" fill="#00B894"/><text x="81" y="793" font-size="14" fill="#14171c">Better equipment</text><rect x="62" y="804" width="12" height="12" rx="3" fill="#F2A900"/><text x="81" y="815" font-size="14" fill="#14171c">Social contact</text><rect x="62" y="826" width="12" height="12" rx="3" fill="#8B5CF6"/><text x="81" y="837" font-size="14" fill="#14171c">Easier access to managers</text></svg></div><p class="mute" id="glock" style="font-size:15px;margin:6px 0 0">The exact figures appear here when you finish.</p><div id="gtab"></div></dialog>
+<footer class="foot">
+<style>.foot{background:var(--band);color:#f4f5f7;padding:clamp(28px,5vw,44px) 0;margin-top:24px}.foot .wm{color:inherit;text-decoration:none;display:inline-block;margin-bottom:12px}.foot p{margin:4px 0;color:#b6bdc6;font-size:15px}.foot p a{color:#f4f5f7;text-underline-offset:3px}</style>
+<div class="wrap">
+<a class="wm" href="https://www.multilevelmks.uz" target="_blank" rel="noopener">Multi Level <b>MKS</b></a>
+<p>IELTS and CEFR exam preparation by Mukhammeddiyar&nbsp;Maksetov</p>
+<p><a href="https://www.multilevelmks.uz" target="_blank" rel="noopener">www.multilevelmks.uz</a> · <a href="https://t.me/multilevelmks" target="_blank" rel="noopener">Telegram: @multilevelmks</a></p>
+</div>
+</footer>
+<script>
+{
+const P={"task": "work-from-home", "title": "Task 1 practice - Working from home or in the office", "data": {"Working from home": {"No commuting": 38, "Flexible working hours": 24, "Lower costs": 16, "Fewer distractions": 12, "More time with family": 10}, "Working in the office": {"Working with colleagues": 29, "Separating work and home life": 29, "Better equipment": 18, "Social contact": 14, "Easier access to managers": 10}}, "model": {"intro": "The two pie charts compare the main reasons that employees in one country gave in 2024 for working either from home or in the office, with each reason shown as a percentage of the people in that group.", "overview": "Overall, avoiding the commute was by far the most common reason for working from home, whereas office workers' reasons were spread more evenly, with two of them sharing first place. In both groups, the least popular reason accounted for exactly the same small share.", "b1": "Among those who worked from home, not having to commute was the leading reason, cited by 38%, well over a third of this group. Flexible working hours came a distant second at nearly a quarter (24%), so these two time-related reasons together made up over three fifths of all responses. Lower costs and fewer distractions were mentioned by 16% and 12% respectively, while the least common reason, more time with family, was given by one home worker in ten.", "b2": "For office workers, by contrast, no single reason dominated. Working with colleagues and separating work from home life were equally popular, each chosen by 29%, so neither came close to the 38% recorded for the leading reason in the first chart. Better equipment followed at 18%, ahead of social contact at 14%. As with home workers, the least common reason, easier access to managers, accounted for just 10%."}, "why": {"full": "Why it works: the overview contrasts one dominant reason with an even spread and notes the identical lowest share, without figures; each body paragraph covers one chart, approximates the percentages accurately (well over a third, nearly a quarter, one in ten) and compares the two charts (the 29% tie against the 38% leader; 10% at the bottom of both)."}};
+const EXACT="<table class=\"ex\"><thead><tr><th>Working from home</th><th>%</th></tr></thead><tbody><tr><td>No commuting</td><td>38</td></tr><tr><td>Flexible working hours</td><td>24</td></tr><tr><td>Lower costs</td><td>16</td></tr><tr><td>Fewer distractions</td><td>12</td></tr><tr><td>More time with family</td><td>10</td></tr></tbody></table><table class=\"ex\"><thead><tr><th>Working in the office</th><th>%</th></tr></thead><tbody><tr><td>Working with colleagues</td><td>29</td></tr><tr><td>Separating work and home life</td><td>29</td></tr><tr><td>Better equipment</td><td>18</td></tr><tr><td>Social contact</td><td>14</td></tr><tr><td>Easier access to managers</td><td>10</td></tr></tbody></table>";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const words=s=>(String(s||"").trim().match(/\S+/g)||[]).length;
+const same=(a,b)=>String(a||"").replace(/\s+/g," ").trim()===String(b||"").replace(/\s+/g," ").trim();
+const API="https://sbrxhhtroqyzbyvmfkvo.supabase.co/functions/v1/check-answer",KEY="mks-practice-"+P.task+"-v2";
+let st={rep:"",dg:null,v:{},s:{},f:{},m:{},h:{},w:{},wr:{},ws:{},n:""};
+const RESET=(location.search.match(/[?&]reset=([A-Za-z0-9]+)/)||[])[1];
+if(RESET){crypto.subtle.digest("SHA-256",new TextEncoder().encode(RESET)).then(d=>{const x=[...new Uint8Array(d)].map(v=>v.toString(16).padStart(2,"0")).join("");if(x==="b5e55c395dc0eb40291d43d9fcdf90f4b2bb07b499d89798839273a92e09f0a4"){try{localStorage.removeItem(KEY)}catch(e){}}location.replace(location.pathname)})}
+else{try{const raw=localStorage.getItem(KEY);if(raw)st=Object.assign(st,JSON.parse(raw))}catch(e){}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+async function ai(body,ms){
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),ms||60000);
+  try{const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(Object.assign({code:window.mksCode?window.mksCode():"",task:P.task},body)),signal:ctl.signal});
+    const j=await r.json().catch(()=>null);if(r.status===401&&window.mksGate)window.mksGate.lock();return r.ok&&j?j:{error:(j&&j.error)||"http"}}
+  catch(e){return {error:"network"}}finally{clearTimeout(t)}
+}
+const errNote=e=>e==="code"?"Enter the access code first.":e==="limit"?"Today's AI checks are used up. Try again tomorrow.":"The AI checker isn't available right now. Try again in a minute.";
+const fit=t=>{if(!t)return;t.style.height="auto";t.style.height=(t.scrollHeight+3)+"px"};
+const fitAll=()=>document.querySelectorAll("textarea").forEach(fit);
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fitAll,120)});
+const band=n=>Number(n).toFixed(Number(n)%1?1:0);
+const bandLine=b=>`TA ${band(b.ta)} · CC ${band(b.cc)} · LR ${band(b.lr)} · GRA ${band(b.gra)} → <b>${Number(b.overall).toFixed(1)}</b>`;
+const CHECK={TA:"TA check",LR:"LR check",OTHER:"Other"};
+
+// ---------- rounds: a target band and up to 3 rewrites ----------
+const MAXR=3;
+const ovr=d=>Number(d&&d.bands&&d.bands.overall);
+const f1=n=>Number(n).toFixed(1);
+const target=()=>{const f=ovr(st.dg);return f<7?7:Math.min(9,f+0.5)};
+const RW=()=>Array.isArray(st.rw)?st.rw:[];
+const needRW=()=>!!st.dg&&ovr(st.dg)<9;
+const passed=()=>needRW()&&RW().some(r=>ovr(r.dg)>=target());
+const finished=()=>!!st.dg&&(!needRW()||passed()||RW().length>=MAXR);
+function rounds(){
+  const out=[{k:1,dg:st.dg,text:st.rep}];
+  RW().forEach((r,i)=>{if(i+2<=MAXR&&ovr(r.dg)<target())out.push({k:i+2,dg:r.dg,text:r.text})});
+  return out;
+}
+let ITEMS=[];
+function needs(){
+  const d=st.dg;if(!d)return {};
+  const items=(d.groups||[]).reduce((a,g)=>a+(g.items||[]).length,0);
+  return {items,none:!items&&!needRW()};
+}
+
+// ---------- graph dialog ----------
+$("gtab").innerHTML=EXACT;
+const syncG=()=>{const open=finished();$("gtab").hidden=!open;$("glock").hidden=open};
+$("gbtn").addEventListener("click",()=>{syncG();$("gd").showModal()});
+$("gclose").addEventListener("click",()=>$("gd").close());
+$("gd").addEventListener("click",e=>{if(e.target===$("gd"))$("gd").close()});
+
+// ---------- exercise 1: the report ----------
+const rep=$("rep");
+rep.value=st.rep||"";
+const repwc=()=>{const n=words(rep.value);$("repwc").textContent=`${n} word${n===1?"":"s"}${n&&n<150?" · under 150":""}`};
+rep.addEventListener("input",()=>{if(st.dg)return;st.rep=rep.value;save();repwc();fit(rep)});
+const goodHTML=d=>(d.good||[]).length?`<p style="margin:0 0 8px"><b>What already works:</b> ${d.good.map(x=>`<i>${esc(x)}</i>`).join(" · ")}</p>`:"";
+const mistakesHTML=d=>{const gs=d.groups||[];return gs.length?`<p style="margin:0"><b>Your mistakes, most important first:</b></p><ol>${gs.map(g=>`<li>${esc(g.title)}${(g.items||[]).length?` <span class="mute">(${g.items.length} to fix)</span>`:""}</li>`).join("")}</ol>`:""};
+function paintDiag(){
+  if(!st.dg){$("repbox").hidden=false;$("repsent").hidden=true;return}
+  $("repbox").hidden=true;$("repsent").hidden=false;$("reptext").textContent=st.rep;
+  const d=st.dg,n=needs(),wc=d.words||words(st.rep);
+  $("diag").innerHTML=`<div class="diag"><p class="bands">Your report: ${bandLine(d.bands)}</p>`
+    +`<p class="mute" style="margin:0 0 8px;font-size:15px">${wc} words${wc<150?" · under 150, so it loses Task Achievement marks":""}</p>`
+    +`<p style="margin:0 0 8px">${esc(d.summary)}</p>`
+    +(needRW()?`<p style="margin:0 0 8px"><b>Your target: band ${f1(target())}.</b> Work through the exercises, then rewrite your report. You have up to ${MAXR} rewrites to reach it.</p>`:"")
+    +goodHTML(d)+mistakesHTML(d)
+    +(n.none?`<p style="margin:8px 0 0"><b>Nothing to practise: your report is band 9.</b> Copy your result at the bottom and send it to your teacher.</p>`:"")+`</div>`;
+}
+$("send").addEventListener("click",async()=>{
+  const raw=rep.value.trim(),b=$("send");
+  if(words(raw)<40){$("diag").innerHTML=`<p class="mute">Paste your whole report first.</p>`;return}
+  if(!confirm("You can send your report only once. Send it now?"))return;
+  b.disabled=true;b.textContent="Reading your report…";$("diag").innerHTML=`<p class="mute">An examiner is reading your report and finding your mistakes. This takes about a minute. Keep this page open.</p>`;
+  const r=await ai({kind:"p-diagnose",text:raw},160000);
+  b.disabled=false;b.textContent="Send my report";
+  if(r&&r.bands&&Array.isArray(r.groups)){st.rep=raw;st.dg=r;save();paintDiag();buildAll();score();syncG();$("ex1").scrollIntoView({behavior:"smooth"});return}
+  $("diag").innerHTML=`<p>${esc(errNote(r&&r.error))} Your report is still here, so nothing is lost.</p>`;
+});
+
+// ---------- one section per mistake, round by round ----------
+function buildItems(){
+  ITEMS=[];
+  rounds().forEach(rd=>{const p=rd.k===1?"":`r${rd.k}-`;
+    (rd.dg.groups||[]).forEach((g,gi)=>(g.items||[]).forEach((it,ii)=>ITEMS.push({id:`${p}g${gi+1}-${ii+1}`,k:rd.k,gi,h:g.title,d:it.task,q:it.task,g:it.text,ans:it.model,hint:it.hint,x:`${g.explain} Hint: ${it.hint}`})))});
+}
+const itemHTML=(it,k)=>`<div class="it" data-id="${it.id}"><p class="q"><span class="n">${k}</span>${esc(it.q)}</p><p class="g"><span class="mute" style="font-size:14px">You wrote:</span><br>${esc(it.g)}</p><div class="row"><textarea class="ans" rows="2" aria-label="Your corrected version" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done"></textarea><button class="btn chk" type="button">Check</button></div><p class="hintp"><button class="link hbtn" type="button">Show a hint</button><span class="hx" hidden>Hint: ${esc(it.hint)}</span></p><p class="fb" aria-live="polite"></p><div class="mdl" hidden></div></div>`;
+const rwHTML=k=>`<div class="it wrt" data-w="r${k}"><label class="mute" style="font-size:15px" for="w-r${k}">Rewrite ${k} of ${MAXR}${RW()[k-1]?" (sent)":" (saved on this device until you send it)"}</label><textarea id="w-r${k}" class="wt" autocomplete="off" autocapitalize="sentences" spellcheck="false" style="min-height:320px"></textarea><p class="wc"></p><div class="acts"><button class="btn wsend" type="button">Send rewrite ${k}</button></div><div class="wfb" aria-live="polite"></div></div>`;
+function rwResultHTML(k){
+  const r=RW()[k-1],o=ovr(r.dg),t=target();
+  const path=[`First report ${f1(ovr(st.dg))}`,...RW().slice(0,k).map((x,i)=>`rewrite ${i+1}: ${f1(ovr(x.dg))}`)].join(" → ");
+  const verdict=o>=t?`<p style="margin:8px 0 0"><b>✓ Target reached.</b> You lifted your report from ${f1(ovr(st.dg))} to ${f1(o)}. The band 9 model is at the bottom of the page. Copy your result and send it to your teacher.</p>`
+    :k<MAXR?`<p style="margin:8px 0 0"><b>Not good enough yet.</b> Your target is ${f1(t)}. Round ${k+1} below is built from the mistakes still in this rewrite. ${MAXR-k} rewrite${MAXR-k>1?"s":""} left.</p>`
+    :`<p style="margin:8px 0 0"><b>Target not reached after ${MAXR} rewrites.</b> Compare your last rewrite with the band 9 model at the bottom of the page, then send your result to your teacher.</p>`;
+  return `<div class="diag"><p class="bands">Rewrite ${k}: ${bandLine(r.dg.bands)}</p><p class="mute" style="margin:0 0 6px;font-size:15px">${path} · ${r.dg.words||words(r.text)} words</p><p style="margin:0">${esc(r.dg.summary)}</p>${verdict}</div>`;
+}
+const MODEL=[P.model.intro,P.model.overview,P.model.b1,P.model.b2];
+const modelW=()=>{const n=MODEL.reduce((a,p)=>a+words(p),0);return `<div class="model"><p class="pen" style="margin:0;font-size:22px">Band 9 model (${n} words)</p>${MODEL.map(p=>`<p>${esc(p)}</p>`).join("")}${P.why&&P.why.full?`<p class="mute" style="font-size:15px">${esc(P.why.full)}</p>`:""}</div>`};
+function buildAll(){
+  if(!st.dg){$("exs").innerHTML=`<section class="task locked"><h2>Your exercises</h2><p>They appear here after you send your report, built from your own mistakes.</p></section>`;return}
+  buildItems();
+  const n=needs();let num=1,html="";
+  if(n.none){$("exs").innerHTML=`<section class="task"><h2>Nothing to practise</h2><p>Your report is already band 9. Copy your result below and send it to your teacher.</p></section>`;return}
+  rounds().forEach(rd=>{
+    if(rd.k>1)html+=`<section class="task rhead" id="round-${rd.k}"><h2>Round ${rd.k} of ${MAXR}</h2><p>Your target is still band ${f1(target())}. These exercises come from the mistakes still in rewrite ${rd.k-1}.</p>${goodHTML(rd.dg)}${mistakesHTML(rd.dg)}</section>`;
+    (rd.dg.groups||[]).forEach((g,gi)=>{
+      const its=ITEMS.filter(i=>i.k===rd.k&&i.gi===gi),tag=`<span class="tags">${esc(CHECK[g.check]||g.check||"")}</span>`;
+      if(its.length){num++;html+=`<section class="task" id="ex-${num}"><h2>Exercise ${num} · ${esc(g.title)}</h2>${tag}<p>${esc(g.explain)}</p><p class="mute" style="font-size:15px;margin-top:-4px">Your own words are already in each box. Correct them, then press Check.</p>${its.map((it,i)=>itemHTML(it,i+1)).join("")}</section>`}
+      else html+=`<section class="task"><h2>Also: ${esc(g.title)}</h2>${tag}<p style="margin-bottom:0">${esc(g.explain)}</p></section>`;
+    });
+    if(needRW()){num++;html+=`<section class="task" id="ex-rw${rd.k}"><h2>Exercise ${num} · ${rd.k===1?"Rewrite your report":`Rewrite ${rd.k}`}</h2><p>${rd.k===1?"Your report is in the box below. Fix it using everything you practised above, and add what was missing.":`Rewrite ${rd.k-1} is in the box below. Fix the mistakes from this round.`} At least 150 words. Your target is band ${f1(target())}.</p>${rwHTML(rd.k)}</section>`}
+  });
+  if(finished()&&needRW())html+=`<section class="task" id="ex-model"><h2>The band 9 model</h2><p>Compare it with your last rewrite. Look for what it does that yours doesn't yet.</p>${modelW()}</section>`;
+  $("exs").innerHTML=html;
+  wire();
+}
+
+// ---------- wiring ----------
+function wire(){
+  ITEMS.forEach(it=>{const d=el(it.id);d.querySelector(".ans").value=st.v[it.id]??it.g;if(st.h[it.id]){d.querySelector(".hx").hidden=false;d.querySelector(".hbtn").hidden=true}paintI(it.id)});
+  rounds().forEach(rd=>{const k=rd.k,w=wEl(`r${k}`);if(!w)return;const t=w.querySelector(".wt"),sent=RW()[k-1];
+    if(sent){t.value=sent.text;t.readOnly=true;w.querySelector(".wsend").hidden=true;w.querySelector(".wfb").innerHTML=rwResultHTML(k)}
+    else t.value=st.w[`r${k}`]??(k===1?(st.w.full??st.rep):rd.text);
+    wcount(`r${k}`)});
+  fitAll();
+}
+const byId=id=>ITEMS.find(x=>x.id===id);
+const el=id=>document.querySelector(`.it[data-id="${id}"]`);
+const modelHTML=it=>`<p class="pen" style="font-size:22px;margin:0">Band 9 version</p><p style="margin:2px 0 6px"><b>${esc(it.ans)}</b></p>`;
+function paintI(id){
+  const it=byId(id),d=el(id);if(!d)return;
+  const inp=d.querySelector(".ans"),b=d.querySelector(".chk"),fb=d.querySelector(".fb"),mdl=d.querySelector(".mdl"),f=st.f[id];
+  d.classList.toggle("ok",st.s[id]==="ok");inp.readOnly=st.s[id]==="ok";b.hidden=inp.readOnly;
+  if(st.s[id]==="ok"){fb.innerHTML=`<span class="pen">✓</span>${esc(f&&f[0]||"Band 9.")}${f&&f[1]?`<span class="mute">Even better: ${esc(f[1])}</span>`:""}`;mdl.innerHTML=modelHTML(it);mdl.hidden=false;return}
+  if(f&&f[0])fb.innerHTML=`<span class="pen">${f[2]==="almost"?"Almost":f[2]==="err"||f[2]==="same"?"!":"✗"}</span>${esc(f[0])}${st.m[id]?` <button class="link mshow" type="button">${mdl.hidden?"Show":"Hide"} the band 9 version</button>`:""}`;
+}
+async function checkI(id){
+  const it=byId(id),d=el(id),inp=d.querySelector(".ans"),b=d.querySelector(".chk"),fb=d.querySelector(".fb"),raw=inp.value.trim();
+  if(st.s[id]||d.dataset.busy)return;st.v[id]=inp.value;
+  if(!raw){fb.innerHTML=`<span class="mute">Type your answer first.</span>`;return}
+  if(same(raw,it.g)){st.f[id]=["You haven't changed anything yet. Correct your own words in the box, then check.","","same"];paintI(id);save();return}
+  d.dataset.busy="1";b.disabled=true;b.textContent="Checking…";fb.innerHTML=`<span class="mute">Checking against band 9…</span>`;
+  const r=await ai({kind:"p-item",h:it.h,d:it.d,q:it.q,g:it.g,ans:it.ans,x:it.x,answer:raw});
+  delete d.dataset.busy;b.disabled=false;b.textContent="Check";
+  if(r&&r.verdict){st.m[id]=true;
+    if(r.verdict==="correct"){st.s[id]="ok";st.f[id]=[r.feedback||"",r.better||""];paintI(id);score();save();return}
+    st.f[id]=[r.feedback||"Not band 9 yet. Try again.","",r.verdict];paintI(id);save();return}
+  st.f[id]=[errNote(r&&r.error),"","err"];paintI(id);save();
+}
+const wEl=k=>document.querySelector(`.it[data-w="${k}"]`);
+const wText=k=>{const w=wEl(k);return w?w.querySelector(".wt").value:""};
+const wcount=k=>{const n=words(wText(k));wEl(k).querySelector(".wc").textContent=`${n} word${n===1?"":"s"}${n?(n<150?" · under 150":" · long enough"):""}`};
+async function sendRW(k){
+  const w=wEl(`r${k}`),btn=w.querySelector(".wsend"),fb=w.querySelector(".wfb"),raw=wText(`r${k}`).trim();
+  if(RW().length!==k-1||btn.disabled||finished())return;
+  const prev=k===1?st.rep:RW()[k-2].text;
+  if(words(raw)<40){fb.innerHTML=`<p class="mute">Write your whole report first.</p>`;return}
+  if(same(raw,prev)){fb.innerHTML=`<p class="mute">This is the same text as before. Fix it first, then send it.</p>`;return}
+  if(!confirm(`Send rewrite ${k} of ${MAXR}? You can't change it after sending.`))return;
+  btn.disabled=true;btn.textContent="Reading your rewrite…";fb.innerHTML=`<p class="mute">An examiner is reading your rewrite. This takes about a minute. Keep this page open.</p>`;
+  const r=await ai({kind:"p-diagnose",text:raw},160000);
+  btn.disabled=false;btn.textContent=`Send rewrite ${k}`;
+  if(r&&r.bands&&Array.isArray(r.groups)){st.rw=RW().concat([{text:raw,dg:r}]);save();buildAll();score();syncG();const e=$(`ex-rw${k}`);if(e)e.scrollIntoView({behavior:"smooth"});return}
+  fb.innerHTML=`<p>${esc(errNote(r&&r.error))} Your rewrite is still here, so nothing is lost.</p>`;
+}
+const exs=$("exs");
+exs.addEventListener("click",e=>{
+  const d=e.target.closest(".it[data-id]");
+  if(d){const id=d.dataset.id;
+    if(e.target.closest(".chk"))checkI(id);
+    else if(e.target.closest(".hbtn")){st.h[id]=true;d.querySelector(".hx").hidden=false;e.target.hidden=true;save()}
+    else if(e.target.closest(".mshow")){const m=d.querySelector(".mdl");if(m.hidden)m.innerHTML=modelHTML(byId(id));m.hidden=!m.hidden;paintI(id)}
+    return}
+  const w=e.target.closest(".it[data-w]");
+  if(w&&e.target.closest(".wsend"))sendRW(Number(w.dataset.w.slice(1)));
+});
+exs.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList.contains("ans")){e.preventDefault();checkI(e.target.closest(".it").dataset.id)}});
+exs.addEventListener("input",e=>{const t=e.target;
+  if(t.classList.contains("ans")){if(/\n/.test(t.value))t.value=t.value.replace(/\s*\n\s*/g," ");fit(t);const id=t.closest(".it").dataset.id;if(!st.s[id]){st.v[id]=t.value;save()}}
+  if(t.classList.contains("wt")&&!t.readOnly){const k=t.closest(".it").dataset.w;st.w[k]=t.value;save();fit(t);wcount(k)}
+});
+
+// ---------- score and result ----------
+const rwPath=()=>RW().map(r=>f1(ovr(r.dg))).join(" → ");
+function score(){
+  if(!st.dg){$("sc").textContent="0";$("tot").textContent="–";$("rs").textContent="–";$("rm").textContent="Send your report";$("rmsg").textContent="";setRes();return}
+  const total=ITEMS.length+(needRW()?1:0);
+  if(!total){$("sc").textContent="0";$("tot").textContent="0";$("mt").style.width="100%";$("rs").textContent="9.0";$("rm").textContent="Band 9 report";$("rmsg").textContent="Nothing to practise.";setRes();return}
+  const ok=ITEMS.filter(i=>st.s[i.id]==="ok").length+(passed()?1:0);
+  $("sc").textContent=ok;$("tot").textContent=total;$("mt").style.width=`${Math.round(ok/total*100)}%`;$("rs").textContent=`${ok}/${total}`;
+  $("rm").textContent=passed()?"Target reached":finished()?"Rewrites used up":ok>=total*.8?"Nearly there":ok>=total*.5?"Getting there":"Keep going";
+  $("rmsg").textContent=`First report: ${f1(ovr(st.dg))}.`+(needRW()?`${RW().length?` Rewrites: ${rwPath()}.`:" No rewrite sent yet."} Target: ${f1(target())}${passed()?" ✓":""}.`:"")+" An exercise counts only when the AI marks it band 9; the last point is for reaching your target.";
+  setRes();
+}
+const topProblems=()=>(st.dg&&st.dg.groups||[]).filter(g=>(g.items||[]).length).slice(0,5).map(g=>g.title).join("; ");
+function setRes(){
+  const n=($("nm").value||"").trim();
+  if(!st.dg){$("res").textContent=`${n?n+": ":""}report not sent yet · ${P.title}`;return}
+  const b=st.dg.bands;
+  const first=`${P.title} · first report ${f1(b.overall)} (TA ${band(b.ta)} CC ${band(b.cc)} LR ${band(b.lr)} GRA ${band(b.gra)})`;
+  if(needs().none){$("res").textContent=`${n?n+": ":""}${first} · nothing to practise`;return}
+  const tg=needRW()?` · ${RW().length?`rewrites ${rwPath()}`:"no rewrite yet"} · target ${f1(target())} ${passed()?"reached ✓":RW().length>=MAXR?`not reached after ${MAXR} rewrites`:"not reached yet"}`:"";
+  const ok=ITEMS.filter(i=>st.s[i.id]==="ok").length;
+  $("res").textContent=`${n?n+": ":""}${first}${tg} · exercises ${ok}/${ITEMS.length}${topProblems()?" · worked on: "+topProblems():""}`;
+}
+$("nm").value=st.n||"";
+$("nm").addEventListener("input",()=>{st.n=$("nm").value;save();setRes()});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("res").textContent);$("copy").textContent="Copied: send it to your teacher"}catch(e){$("copy").textContent="Select the line below"}setTimeout(()=>$("copy").textContent="Copy my result",2200)});
+paintDiag();buildAll();repwc();syncG();score();fitAll();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
+}
+</script>
+</body>
+</html>
