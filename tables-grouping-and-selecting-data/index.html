@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tables - grouping and selecting data</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clear homework sheet for IELTS learners
+   IDEA: a marked worksheet: typed answers, the teacher's red-pen ticks, crosses and margin notes
+   PICTURE: the tasks themselves, starting with task 1 under the title
+   COLOUR and TYPE: white paper, ink #14171c, red pen #d7263d; Archivo titles, Atkinson Hyperlegible body, Caveat pen marks
+   LAYOUT: dark title band, sticky score line, one 760px column, stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#14171c,#eceef1);--mute:light-dark(#5b636e,#9ba4af);--line:light-dark(#d6dae0,#2e333b);--soft:light-dark(#f3f5f7,#1a1e24);--red:light-dark(#d7263d,#ff5d70);--band:light-dark(#14171c,#08090b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+.pen{font-family:Caveat,cursive;color:var(--red);font-weight:700}
+.mute{color:var(--mute)}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:700;white-space:nowrap}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+.link{background:none;border:0;padding:0;min-height:44px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script src="/gate.js"></script>
+
+<header class="top">
+<style>.top{background:var(--band);color:#f4f5f7;padding:clamp(26px,5vw,52px) 0 clamp(22px,4vw,36px)}.top h1{font-size:clamp(30px,5.6vw,46px);font-weight:800}.top p{margin:10px 0 0;color:#b6bdc6;font-size:16px}.brand{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;margin:0 0 clamp(18px,3vw,26px)}.brand a{color:inherit;text-decoration:none}.wm{font:800 15px/1 Archivo,sans-serif;letter-spacing:.09em;text-transform:uppercase}.wm b{color:#ff5d70;font-weight:800}.brand .site{color:#b6bdc6;font-size:14px;border-bottom:1px solid #4a515b;padding-bottom:1px}.brand a:hover .site,.brand .site:hover{color:#f4f5f7;border-color:#f4f5f7}</style>
+<div class="wrap">
+<div class="brand"><a class="wm" href="https://www.multilevelmks.uz" target="_blank" rel="noopener">Multi Level <b>MKS</b></a><a class="site" href="https://www.multilevelmks.uz" target="_blank" rel="noopener">www.multilevelmks.uz ↗</a></div>
+<h1>Tables - grouping and selecting data</h1>
+<p>Tables · six ways to group the body paragraphs, selecting figures, numbers and units · 4 tasks · about 40 minutes</p>
+</div>
+</header>
+
+<div class="bar">
+<style>.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;font-size:15px}.bar b{font-family:Archivo,sans-serif;font-size:18px}.meter{flex:1;max-width:240px;height:6px;background:var(--soft);border-radius:3px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}</style>
+<div class="wrap"><span>Score <b id="sc">0</b> / <span id="tot"></span></span><span class="meter" aria-hidden="true"><i id="mt"></i></span><a href="#results" style="color:inherit">Results</a></div>
+</div>
+
+<main class="wrap">
+
+<section class="rules">
+<style>
+.rules{padding:22px 0 0}
+details{border:1.5px solid var(--line);border-radius:10px;padding:0 16px}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700}
+.rl{margin:0 0 14px;padding-left:1.2em}.rl li{margin-bottom:6px}
+.f{font-family:Archivo,sans-serif;font-weight:700}
+</style>
+<details>
+<summary>Rules from the lesson (open if you get stuck)</summary>
+<ul class="rl">
+<li><span class="f">1. First: is there a time period?</span> Tables with years show change; tables without years compare. A full report = introduction, overview, then two body paragraphs; the plans below decide what goes in each.</li>
+<li><span class="f">2. With time · by year:</span> rows that move the same way. Paragraph 1 = the first year (the ranking). Paragraph 2 = the last year and the changes, plus any key middle-year figure.</li>
+<li><span class="f">3. With time · by trend:</span> rows that move in different directions. Paragraph 1 = the rows that rose (or fell). Paragraph 2 = the others, with the exception last.</li>
+<li><span class="f">4. With time · change column:</span> the table has a % change column. Paragraph 1 = the first year. Paragraph 2 = the changes, from the biggest growth rate to the smallest.</li>
+<li><span class="f">5. No time · by column:</span> one column matters most. Paragraph 1 = that column; paragraph 2 = the others. Three equal columns? Three body paragraphs are fine.</li>
+<li><span class="f">6. No time · by group of rows, or total and breakdown:</span> similar rows together (the oldest, the biggest), then the rest. A total row plus percentages: paragraph 1 = the totals, paragraph 2 = the breakdown by category, never row by row.</li>
+<li><span class="f">7. Select:</span> about 10–12 figures, not every cell. Group close figures (between 86,000 and 120,000) and round (just over a million).</li>
+<li><span class="f">8. Numbers and units:</span> 222,000 (commas, not 222.000) · 1.15 million (never millions) · in a table in thousands, 840 means 840,000 · n/a = no data was available · 0 = did not … at all · numbers change by %, shares in % change by percentage points.</li>
+</ul>
+</details>
+<p class="mute" style="font-size:15px;margin:10px 0 0">Exact answers are marked straight away. Anything else is checked by AI against the lesson rules, so other correct wordings count too.</p>
+</section>
+
+<div id="tasks">
+<style>
+.task{padding:34px 0 6px}
+.task h2{font-size:clamp(22px,3.6vw,28px);font-weight:800}
+.task>p{margin:6px 0 16px;color:var(--mute)}
+.it{padding:16px 0;border-top:1px solid var(--line)}
+.q{margin:0 0 8px}.q .n{font-family:Archivo,sans-serif;font-weight:700;margin-right:8px}
+.g{margin:0 0 10px;padding:8px 12px;background:var(--soft);border-radius:8px;font-style:italic}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row{align-items:flex-start}
+.row .ans{flex:1 1 220px;display:block;min-height:48px;height:48px;padding:11px 14px;font-size:17px;line-height:1.45;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);resize:none;overflow:hidden;min-width:0}
+@media (max-width:520px){.row .ans{flex-basis:100%}}
+.it.ok .ans{border-color:var(--ink);background:var(--soft)}
+.it.shown .ans{text-decoration:line-through;text-decoration-color:var(--red)}
+.fb{margin:8px 0 0;min-height:0}.fb:empty{display:none}
+.fb .pen{font-size:24px;margin-right:6px}
+.fb .mute{display:block;font-size:15px}
+</style>
+</div>
+
+<section class="task" id="write">
+<style>
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 16px}.tw table{margin:0;max-width:640px}
+table{border-collapse:collapse;width:100%;max-width:520px;margin:4px 0 16px;font-size:16px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+@media (max-width:480px){th,td{padding:7px 5px;font-size:14.5px}}
+th:first-child,td:first-child{text-align:left}
+thead th{border-bottom:1.5px solid var(--ink);font-family:Archivo,sans-serif}
+.tw th{white-space:normal;vertical-align:bottom;line-height:1.25}
+textarea{width:100%;min-height:170px;padding:12px 14px;font-size:17px;line-height:1.5;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);resize:none;overflow:hidden}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.flags{margin:6px 0 0;padding-left:1.2em}.flags li{margin-bottom:6px}
+.models{margin:8px 0 0;padding-left:1.2em}.models li{margin-bottom:6px}
+.wc{font-size:14px;color:var(--mute);margin:6px 0 0}
+</style>
+<h2>Task 4 · Write your own</h2>
+<h3 style="margin:22px 0 4px">4.1 · With a time period</h3>
+<p>Write a <b>full report</b>: introduction, overview and two body paragraphs (at least 150 words). Choose the grouping plan yourself and select the key figures.</p>
+<p style="margin:6px 0 2px"><b>Electric cars sold in five countries (thousands)</b></p>
+<div class="tw"><table>
+<thead><tr><th></th><th>2015</th><th>2019</th><th>2023</th></tr></thead>
+<tbody><tr><td>Norway</td><td>26</td><td>60</td><td>105</td></tr><tr><td>Germany</td><td>12</td><td>63</td><td>525</td></tr><tr><td>France</td><td>17</td><td>42</td><td>300</td></tr><tr><td>Netherlands</td><td>43</td><td>62</td><td>115</td></tr><tr><td>Italy</td><td>2</td><td>10</td><td>66</td></tr></tbody>
+</table></div>
+<label for="wta" class="mute" style="font-size:15px">Your report (saved on this device)</label>
+<textarea id="wta" autocomplete="off" autocapitalize="sentences" spellcheck="false" style="min-height:380px"></textarea>
+<p class="wc" id="wca"></p>
+<div class="acts"><button class="btn" id="wchka" type="button">Check with AI</button><button class="btn ghost" id="wmoda" type="button">Show model answers</button><button class="btn ghost" id="wcopya" type="button">Copy my report</button></div>
+<div id="wfba" aria-live="polite"></div>
+<div id="wmodsa" hidden>
+<p class="pen" style="font-size:24px;margin:12px 0 0">Model answers</p>
+<ul class="models">
+<li><b>Introduction</b><br>The table compares the number of electric cars bought in five European countries in 2015, 2019 and 2023.</li>
+<li><b>Overview</b><br>Overall, sales of electric cars rose in all five countries, but the scale of growth varied enormously. Germany, one of the smallest markets at the start of the period, had become by far the largest by 2023.</li>
+<li><b>Body paragraph 1</b><br>In 2015, the Netherlands was the largest market, with 43,000 electric cars sold, followed by Norway at 26,000. Sales in France and Germany were lower, at 17,000 and 12,000 respectively, while Italy sold only 2,000.</li>
+<li><b>Body paragraph 2</b><br>By 2023, Germany's sales had soared to 525,000, more than forty times their 2015 level, with the biggest jump coming after 2019, when they stood at 63,000. France also saw rapid growth, to 300,000. In contrast, the Netherlands and Norway, the early leaders, grew far more slowly, reaching only 115,000 and 105,000 respectively. Italy's figure rose to 66,000, still the lowest of the five.</li>
+</ul>
+<p class="mute" style="font-size:15px">Plan: by year (2015, then 2023 with Germany's key 2019 figure). By trend also works: fast growth (Germany, France) vs slow growth (Netherlands, Norway), with Italy last.</p>
+</div>
+<h3 style="margin:22px 0 4px">4.2 · Without a time period</h3>
+<p>Write a <b>full report</b>: introduction, overview and two body paragraphs (at least 150 words). Choose the grouping plan yourself and select the key figures.</p>
+<p style="margin:6px 0 2px"><b>Public libraries in five cities</b></p>
+<div class="tw"><table>
+<thead><tr><th></th><th>Libraries</th><th>Books (millions)</th><th>Visits a year (millions)</th></tr></thead>
+<tbody><tr><td>Ashton</td><td>84</td><td>9.6</td><td>14.2</td></tr><tr><td>Brimley</td><td>71</td><td>8.1</td><td>12.8</td></tr><tr><td>Carvel</td><td>23</td><td>2.4</td><td>6.9</td></tr><tr><td>Dunmore</td><td>19</td><td>1.9</td><td>2.1</td></tr><tr><td>Elston</td><td>15</td><td>1.2</td><td>1.6</td></tr></tbody>
+</table></div>
+<label for="wtb" class="mute" style="font-size:15px">Your report (saved on this device)</label>
+<textarea id="wtb" autocomplete="off" autocapitalize="sentences" spellcheck="false" style="min-height:380px"></textarea>
+<p class="wc" id="wcb"></p>
+<div class="acts"><button class="btn" id="wchkb" type="button">Check with AI</button><button class="btn ghost" id="wmodb" type="button">Show model answers</button><button class="btn ghost" id="wcopyb" type="button">Copy my report</button></div>
+<div id="wfbb" aria-live="polite"></div>
+<div id="wmodsb" hidden>
+<p class="pen" style="font-size:24px;margin:12px 0 0">Model answers</p>
+<ul class="models">
+<li><b>Introduction</b><br>The table gives information about the public libraries in five cities: how many there are, how many books they hold and how many visits they receive each year.</li>
+<li><b>Overview</b><br>Overall, Ashton and Brimley have by far the largest library systems and attract the most visits. Among the three smaller systems, Carvel stands out, as its libraries are used far more than their size would suggest.</li>
+<li><b>Body paragraph 1</b><br>Ashton has the most libraries, with 84, holding 9.6 million books, and they receive 14.2 million visits a year. Brimley's system is slightly smaller, with 71 libraries, 8.1 million books and 12.8 million visits. Together, these two cities account for almost three quarters of all the libraries in the table.</li>
+<li><b>Body paragraph 2</b><br>The other three cities have far fewer libraries, between 15 and 23 each, with collections of no more than 2.4 million books. However, Carvel's 23 libraries receive 6.9 million visits a year, more than three times the figure for Dunmore (2.1 million), which has almost as many libraries. Elston has the smallest system of all, with 15 libraries, 1.2 million books and just 1.6 million visits.</li>
+</ul>
+<p class="mute" style="font-size:15px">Plan: by group of rows: the two large systems, then the three small ones, with Carvel as the exception.</p>
+</div>
+</section>
+
+<section class="task" id="results">
+<style>
+.score{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px}
+.big{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(56px,12vw,84px);line-height:1}
+.score .pen{font-size:34px;display:inline-block;transform:rotate(-5deg)}
+#nm{width:100%;max-width:340px;height:48px;padding:0 14px;font-size:17px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);margin-top:6px}
+</style>
+<h2>Results</h2>
+<div class="score" style="margin-top:14px"><span class="big" id="rs"></span><span class="pen" id="rm"></span></div>
+<p id="rmsg"></p>
+<label for="nm" style="display:block;font-weight:700;margin-top:10px">Your name <span class="mute" style="font-weight:400">(optional, added to your result)</span></label>
+<input id="nm" type="text" autocomplete="name" maxlength="40">
+<div class="acts"><button class="btn" id="copy" type="button">Copy my result</button><button class="btn ghost" id="reset" type="button">Start again</button></div>
+<p id="res" class="mute" style="font-size:15px;margin:0 0 40px"></p>
+</section>
+
+</main>
+<footer class="foot">
+<style>.foot{background:var(--band);color:#f4f5f7;padding:clamp(28px,5vw,44px) 0;margin-top:24px}.foot .wm{color:inherit;text-decoration:none;display:inline-block;margin-bottom:12px}.foot p{margin:4px 0;color:#b6bdc6;font-size:15px}.foot p a{color:#f4f5f7;text-underline-offset:3px}</style>
+<div class="wrap">
+<a class="wm" href="https://www.multilevelmks.uz" target="_blank" rel="noopener">Multi Level <b>MKS</b></a>
+<p>IELTS and CEFR exam preparation by Mukhammeddiyar&nbsp;Maksetov</p>
+<p><a href="https://www.multilevelmks.uz" target="_blank" rel="noopener">www.multilevelmks.uz</a> · <a href="https://t.me/multilevelmks" target="_blank" rel="noopener">Telegram: @multilevelmks</a></p>
+</div>
+</footer>
+
+<script>
+{
+const ADVS={dramatically:"dramatic",significantly:"significant",considerably:"considerable",noticeably:"noticeable",markedly:"marked",slightly:"slight",minimally:"minimal",negligibly:"negligible",marginally:"marginal",gradually:"gradual",steadily:"steady",consistently:"consistent",wildly:"wild",mildly:"mild"};
+const ADV=Object.keys(ADVS).join("|"),ADJ=Object.values(ADVS).join("|");
+const BIGV="dramatically|significantly|considerably|noticeably|markedly|notably|sharply|substantially",SMALLV="slightly|minimally|negligibly|marginally",RATEV="gradually|steadily|consistently";
+const BIGA="dramatic|significant|considerable|noticeable|marked|sharp|substantial",SMALLA="slight|minimal|negligible|marginal";
+const NOUN="increase|rise|growth|improvement|decrease|fall|drop|decline|reduction|fluctuation|recovery";
+const SEE="(?:saw|witnessed|underwent|experienced|sees|witnesses|undergoes|experiences|has seen|has witnessed|has undergone|has experienced)";
+const A=(s,a,n,t="")=>`^${s} ${SEE} an? ${a} (?:${n})${t}$`;
+const B=(s,a,n,t="")=>`^there (?:was|is|has been) an? ${a} (?:${n}) in ${s}${t}$`;
+const C=(s,a,n,t="")=>`^an? ${a} (?:${n}) (?:was|is|has been) (?:seen|observed) in ${s}${t}$`;
+const W="(?:\\w+ly )?";
+const UP="(?:rose|increased|grew|climbed|saw an? (?:rise|increase))";
+const DN="(?:fell|dropped|declined|decreased|saw an? (?:slight )?(?:fall|drop|decline|decrease))";
+const GAP="(?:disparity|discrepancy|gap|difference)";
+const SLT="(?:slight|small|marginal|minimal)";
+const T=[
+{h:"Task 1 · Choose the plan",d:"Type the plan: by year, by trend, change column, by column, by group of rows, or total and breakdown.",items:[
+{"q": "Cinema tickets sold in three countries in 2000, 2010 and 2020. All three rose.", "ans": "by year", "acc": ["^(?:plan )?(?:a )?by (?:the )?years?$", "^(?:the )?first (?:year )?and (?:the )?last years?$"]},
+{"q": "Energy used by seven factories in 2015 and 2025. Four used more, three used less.", "ans": "by trend", "acc": ["^(?:plan )?(?:b )?by (?:the )?trends?$", "^(?:rises|increases) and (?:falls|decreases)$"], "near": [["^(?:plan )?by (?:the )?years?$", "The rows move in different directions, so group them by trend: the rises, then the falls."]]},
+{"q": "Visitors to six beaches in 2014 and 2024, with a fourth column showing the % change.", "ans": "change column", "acc": ["^(?:plan )?(?:c )?(?:by (?:the )?)?(?:% |percentage )?change(?: column| rate| rates)?$", "^(?:by )?(?:the )?growth rates?$"]},
+{"q": "How five regions use their land: farmland, forest and urban areas. Farmland is the biggest column almost everywhere.", "ans": "by column", "acc": ["^(?:plan )?(?:d )?by (?:the )?(?:main )?columns?$"]},
+{"q": "Six metro systems: the year each opened, its length (km) and its passengers per year. The three oldest are also the biggest.", "ans": "by group of rows", "acc": ["^(?:plan )?(?:e )?by (?:a )?(?:group(?:s)? of rows|row groups?|groups? of rows|rows)$", "^(?:similar rows|grouping rows)$"]},
+{"q": "Students' total monthly spending in three cities, plus the % they spend on rent, food, transport and books.", "ans": "total and breakdown", "acc": ["^(?:plan )?(?:f )?(?:the )?totals? (?:and|then|first and(?: then)?) (?:the )?breakdown$", "^totals? first$"], "near": [["^by (?:city|cities|rows?|country)$", "City by city turns into a list. Totals first, then the breakdown by category."]]}
+]},
+{h:"Task 2 · Select the key figures",d:"Short answers. Pick what a band 9 report would mention, not every number.",items:[
+{"q": "Mobile games downloaded in one country (millions): 2010: 12 · 2015: 58 · 2020: 64. Which period should the report stress, and why?", "ans": "2010–2015, because most of the growth happened then (12 to 58 million); after 2015 the figure barely rose.", "acc": []},
+{"q": "Bus passengers on five routes (thousands a year), 2014 → 2024: Route 1 320 → 410 · Route 2 280 → 350 · Route 3 150 → 190 · Route 4 210 → 140 · Route 5 90 → 120. Which route is the exception?", "ans": "Route 4", "x": "It is the only route that lost passengers, so it goes last, as the exception.", "acc": ["^(?:route )?(?:4|four)$", "^(?:route )?(?:4|four) (?:because )?(?:it )?(?:fell|decreased|dropped|went down)"]},
+{"q": "Book sales, % change 2015–2025: e-books +180% · audiobooks +320% · paperbacks −12% · hardbacks −25% · comics +45%. In what order should paragraph 2 describe them?", "ans": "Audiobooks, e-books and comics (the rises, biggest first), then hardbacks and paperbacks (the falls).", "acc": []},
+{"q": "Hours of sunshine a year: City A 2,810 · City B 2,760 · City C 2,790 · City D 1,520. Write one short phrase that covers A, B and C together.", "ans": "between 2,760 and 2,810 hours", "x": "Also correct: around 2,800 hours. City D (1,520) is far lower, so it gets its own sentence.", "acc": ["^(?:between )?2760 (?:and|to) 2810(?: hours)?(?: a year)?$", "^(?:around|about|roughly|approximately|almost|nearly|close to) 2800 hours(?: a year)?$"]},
+{"q": "A table shows waste production in 1980, but Korea's cell says n/a. Write the sentence.", "ans": "No data was available for Korea in 1980.", "acc": ["^no data (?:was|were|is) (?:available|given|provided) for korea(?:'s waste production)? in 1980$", "^there (?:was|were|is) no data (?:available )?for korea in 1980$", "^(?:the table gives |the table provides )?no (?:data|figure|figures) (?:for korea )?(?:was |were |is |are )?(?:available|given|provided)?(?: for korea)? in 1980$"]}
+]},
+{h:"Task 3 · Fix the numbers and units",d:"Each sentence has one mistake with a number or a unit. Type the whole sentence correctly.",items:[
+{"g": "The UK had 222.000 international students in 2000.", "ans": "The UK had 222,000 international students in 2000.", "x": "English uses commas in large numbers; a full stop means a decimal.", "s": 1, "acc": ["^the uk had 222000 international students in 2000$"]},
+{"g": "Route A carried 1.02 millions passengers in 2024.", "ans": "Route A carried 1.02 million passengers in 2024.", "x": "After a number: million, never millions.", "s": 1, "acc": ["^route a carried 1.02 million passengers in 2024$", "^route a carried (?:just over )?(?:a|one) million passengers in 2024$"]},
+{"q": "The table is in thousands.", "g": "Route A carried 840 passengers in 2004.", "ans": "Route A carried 840,000 passengers in 2004.", "x": "In a table in thousands, 840 means 840,000.", "s": 1, "acc": ["^route a carried 840000 passengers in 2004$", "^route a carried 840 thousand passengers in 2004$"]},
+{"g": "The figures for Fiji, Japan and China were between 120,000 and 86,000.", "ans": "The figures for Fiji, Japan and China were between 86,000 and 120,000.", "x": "Between the smaller and the larger number.", "s": 1, "acc": ["^the figures for fiji japan and china were between 86000 and 120000$"]},
+{"q": "Poland, maize: 0 calories per person per day.", "g": "Polish people consume 0 calories of maize.", "ans": "Polish people do not eat any maize at all.", "x": "Also correct: Polish people consume no maize at all.", "s": 1, "acc": ["^polish people (?:do not|don't) (?:consume|eat) (?:any )?maize(?: at all)?$", "^polish people (?:consume|eat) no maize(?: at all)?$"]},
+{"g": "Visitor numbers to the Science Centre doubled to 820 thousands.", "ans": "Visitor numbers to the Science Centre doubled to 820,000.", "x": "820,000, or 820 thousand, never thousands.", "s": 1, "acc": ["^visitor numbers to the science centre doubled to 820000$", "^visitor numbers to the science centre doubled to 820 thousand$"]},
+{"q": "Farmland: East 71%, North 62%.", "g": "The share of farmland in the East was 9% higher than in the North.", "ans": "The share of farmland in the East was 9 percentage points higher than in the North.", "x": "Both figures are shares in %, so the difference is in percentage points.", "s": 1, "acc": ["^the share of farmland in the east was 9 percentage points higher than in the north$"]}
+]}
+];
+
+const norm=s=>s.toLowerCase().replace(/[‘’`´]/g,"'").replace(/[“”]/g,'"').replace(/\$/g,"").replace(/\bdollars?\b/g,"").replace(/,/g,"").replace(/[.!?;:]+\s*$/,"").replace(/\s+/g," ").trim();
+const DET=[
+[new RegExp(`\\b(${ADV}) (${NOUN})\\b`),m=>`Before a noun, use the adjective: "${ADVS[m[1]]}", not "${m[1]}".`],
+[new RegExp(`\\b(?:saw|witnessed|underwent|experienced|sees|witnesses|undergoes|experiences|there was|there is) (?:${ADJ}) (?:${NOUN})\\b`),()=>"Add the article: a/an + adjective + noun."],
+[new RegExp(`(?:^|[.!?] )(?:${ADJ}) (?:${NOUN}) (?:was|is) (?:seen|observed)`),()=>"Start with the article: A/An + adjective + noun."],
+[new RegExp(`\\b(${NOUN}) (${ADJ})\\b`),m=>`Put the adjective before the noun: "a ${m[2]} ${m[1]}".`],
+[/\b(?:doubled|halved|doubles|halves|double|halve) (?:\w+ly)\b/,()=>"Don't use adverbs with double or halve."],
+[/\b(?:a|an) (remain stable|level off|levelling off|leveling off|go up|go down|going up|going down)\b/,m=>`"${m[1]}" isn't used as a noun. Say "a period of stability", or use it as a verb.`],
+[/\ba (increase|improvement)\b/,m=>`Use "an" before a vowel sound: "an ${m[1]}".`],
+[new RegExp(`\\ban (?:${ADJ}|rise|fall|drop|decline|growth|fluctuation|recovery|reduction|decrease|period)\\b`),()=>`Use "a" before a consonant sound.`]
+];
+const ING={visited:"visiting",studied:"studying",travelled:"travelling",traveled:"traveling",worked:"working",used:"using",lived:"living"};
+const cap=w=>w.replace(/\b\w/g,c=>c.toUpperCase());
+DET.unshift(
+[/(?<!\b(?:in|by|from|of|for|than|and) )\b(argentina|australia|thailand|city [abc])(?:'s)? (?:increased|rose|decreased|fell|declined|dropped|grew|went up|went down|doubled|halved|fluctuated)\b(?! (?:its|their|car|more|fewer))/,m=>`${cap(m[1])} didn't change by itself. Say what changed, for example: the number of cars made in ${cap(m[1])}.`],
+[/\bthe number of (water|oil|sugar|coffee|electricity|money|rice|food|meat|energy|gas)\b/,m=>`${cap(m[1])} is uncountable: the amount of ${m[1]}.`],
+[/\bthe amount of (cars|people|tourists|students|conferences|visitors|books|houses|workers|men|women)\b/,m=>`${cap(m[1])} are countable: the number of ${m[1]}.`],
+[/\b(people|students|tourists|visitors|workers|men|women|children) which\b/,m=>`Use who for people: ${m[1]} who.`],
+[/\b(?:which|that) (manufactured|produced|held|eaten|allocated|exported|imported|sold|built)\b/,m=>`This is passive, so it needs was/were: which were ${m[1]}.`],
+[/\bcars (?:which|that) was\b/,()=>"Cars are plural: which were."],
+[/\b(?:visited|visiting|in|at|to) museum\b/,()=>"Add an article: the museum (or a museum)."],
+[/\bbetween years\b/,()=>"Say between 2000 and 2001, or between the years 2000 and 2001."],
+[/\bwater (?:which|that) were\b/,()=>"Water is uncountable: which was."],
+[/\bthe number of (people|students|tourists|visitors|workers) (visited|studied|travelled|traveled|worked|used|lived)\b/,m=>`People do this action, so the short form uses -ing: ${m[1]} ${ING[m[2]]}.`],
+[/\bthe (?:number|amount) of (?:\w+ )?(?:women|men|students|people)? ?(?:\w+ )?(?:rose|fell|increased|decreased) from \d+% /,()=>"With percentages use the proportion of or the percentage of."]
+);
+DET.unshift(
+[/\bafter which (?:rose|fell|increased|decreased|dropped|improved|declined|grew|saw|was|reached)\b/,()=>"After which needs a full clause with its own subject: after which it…"],
+[/\b(?:after|before|despite) (?:rose|fell|increased|decreased|dropped|declined|grew|climbed|rise|fall|increase|decrease)\b/,()=>"After, before and despite need an -ing form or adjective + noun: after rising, after a rise."],
+[/\bthe figure that then\b/,()=>"Use a figure that then…, not the figure."],
+[/\bthis was followed by (?:rose|fell|increased|decreased|dropped|declined)\b/,()=>"After followed by you need a noun: this was followed by a rise."]
+);
+DET.unshift(
+[/\bshowed increases (?!in\b)/,()=>"Say showed increases in their …"],
+[/\bmore pronounce\b/,()=>"The word is pronounced."],
+[/\bit's (?:trajectory|peak)\b/,()=>"Its (no apostrophe) means belonging to it: its trajectory."],
+[/\d \d{3}\b/,()=>"No space inside a number: 245,264."],
+[/\bmore than (argentina|thailand|australia|portugal|spain|peru|kenya)\b/,m=>`Compare like with like: more than those produced in ${m[1].replace(/\b\w/,c=>c.toUpperCase())}, not more than the country.`],
+[/\bstaggering \d{1,3}(?: |$)(?!(?:million|billion|thousand))/,()=>"Staggering is only for very big numbers."]
+);
+DET.unshift(
+[/\bthe (?:city|cities) [a-c]\b/,()=>"Named places take no the: City A, Cities A and B."],
+[/\breversal changes?\b/,()=>"Reversal is a noun and can't describe changes. Say opposite trends."],
+[/\bnoticeably (?:small|low) (?:numbers|figures)\b/,()=>"You're comparing, so use the comparative: noticeably smaller."],
+[/\bbuck(?:ed|s)? a trend\b/,()=>"The phrase is bucked the trend."],
+[/\bincreases in figure\b/,()=>"Say increases in figures."],
+[/\bshowed increase in\b/,()=>"Say showed increases in figures."]
+);
+DET.unshift(
+[/\bwhat stands out\b/,()=>"Don't open with What stands out from the graph is that. Start with Overall."],
+[/\bvarious degrees?\b|\bvarying degree\b/,()=>"The phrase is of varying degrees."],
+[/\balbeit (?!at )/,()=>"The phrase is albeit at varying rates."],
+[/\bfollowed (?:a )?similar (?:upward|downward)(?! (?:patterns?|trends?))/,()=>"Finish the phrase: followed similar upward/downward patterns."],
+[/\bin books sales\b/,()=>"Say book sales, not books sales."],
+[/\binteresting\b/,()=>"An overview doesn't need interesting details, just the general trends."]
+);
+DET.unshift(
+[/\bmore (?:cheaper|higher|lower|bigger|smaller|larger|greater)\b/,()=>"Don't put more before a comparative that already ends in -er."],
+[/\btwice (?:more|much more) (\w+) than\b/,()=>"Use twice as \u2026 as: twice as expensive as."],
+[/\bnot as (\w+) than\b/,()=>"As \u2026 as, never as \u2026 than."],
+[/\bwith respectively\b/,()=>"Before figures, use the adjective: with respective figures of."],
+[/\bcompared (?!to\b|with\b)/,()=>"Say compared to or compared with."],
+[/\bas opposite to\b/,()=>"The phrase is as opposed to."],
+[/\bfollowed (?:close|distant) by\b/,()=>"Use the adverb: followed closely by / followed distantly by."],
+[/\b(\d+)% (men|women|students|people|commuters|households|workers)\b/,()=>"Say 25% of men, with of."],
+[/\b(\d+) ?(?:mln|millions)\b/,()=>"Write 2 million (or $2 million), never mln or millions after a number."],
+[/\bconsiderably (expensive|popular|cheap)\b/,()=>"Add the comparative: considerably more expensive, considerably cheaper."]
+);
+DET.unshift(
+[/\bover a half\b/,()=>"Say over half, without a."],
+[/\bthe number of\b(?=[^.]*%)/,()=>"With percentages, use the proportion of or the percentage of, not the number of."],
+[/\bamounted (?!to\b)/,()=>"The verb is amounted to."],
+[/\baged \d+ ?(?:-|–|to) ?\d+ years old\b/,()=>"Say aged 40\u201359, or 40\u201359 years old, not both."],
+[/\boutlay (?:of|for)\b/,()=>"The phrase is outlay on."],
+[/\d %/,()=>"No space before %: 42.2%."],
+[/%[^.]*\bwho completed the survey was\b/,()=>"X% of the students is plural: were."],
+[/\bthe number of (?:full-time|part-time) students\b/,()=>"The chart gives percentages: the proportion of full-time students."],
+[/\bthe majority of [^.]*\((?:[1-4]?\d)(?:\.\d)?%\)/,()=>"The majority means more than half. Under 50% is the largest share."]
+);
+DET.unshift(
+[/\bfigures? (?:was|were) (?:\w+ )?(?:less|more)\b/,()=>"A figure is higher or lower, not more or less."],
+[/\bwith \d+(?:\.\d+)?%(?! of)/,()=>"Before a figure, use at: at 9.3%."],
+[/\bthe oldest population\b/,()=>"Say the oldest age group."],
+[/\b(?:was|were) (?:slightly|considerably|much|far|significantly|a little|marginally) (?:less|more)\b(?! (?:common|popular|likely|frequent|important|significant|widespread|used|expensive)\b)/,()=>"A figure is higher or lower, not more or less."],
+[/\bthe number of\b(?=.*\d%)/,()=>"With percentages, use the proportion of or the percentage of, not the number of."],
+[/\b(?:5|12)(?:-|–| to )(?:11|17) age (?:group|bracket|category|range) \S+ of (?:women|men)\b/,()=>"For children, use girls and boys."],
+[/\b(?:bigger|smaller|higher|lower) numbers\b/,()=>"These are percentages: figures or proportions, not numbers."],
+[/\b(?:women|men) aged (?:5|12)\b/,()=>"For children, use girls and boys."],
+[/\b(?:girls|boys) aged (?:18|35|55)\b/,()=>"For adults, use women and men."],
+[/\bage (?:bracket|group|category|range) which \d/,()=>"Say in which (or where)."],
+[/\bthe youngest age groups\b/,()=>"The youngest is one group: the youngest age group, or the two youngest age groups."]
+);
+DET.unshift(
+[/\b(?:accounted|made) up for\b/,()=>"Account for, or make up, without for."],
+[/\baccounted (?!for\b)\d/,()=>"The verb is accounted for."]
+);
+DET.unshift(
+[/\b\d{1,3}\.\d{3}(?:\.\d{3})*\b(?![.%])/,()=>"Use commas in large numbers: 222,000, not 222.000."],
+[/\b\d+(?:\.\d+)? millions\b/,()=>"After a number: million, not millions."],
+[/\b\d+ thousands\b/,()=>"Write 820,000 or 820 thousand, not 820 thousands."],
+[/\breached to\b/,()=>"Reached, without to."],
+[/\b(?:consume|consumes|consumed|eat|eats|ate) 0\b/,()=>"For a zero, say: do not eat any \u2026 at all."]
+);
+const detect=(n,all)=>{const out=[];for(const [re,f] of DET){const g=new RegExp(re.source,"g");let m;while((m=g.exec(n))){const s=f(m);if(!out.includes(s))out.push(s);if(!all)return out}}return out};
+
+const items=[];T.forEach((t,ti)=>t.items.forEach((it,ii)=>{it.id=`${ti+1}.${ii+1}`;it.re=it.acc.map(r=>new RegExp(r));it.nr=(it.near||[]).map(([r,m])=>[new RegExp(r),m]);items.push(it)}));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/\\"/g,'"').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+$("tot").textContent=items.length;
+$("tasks").insertAdjacentHTML("beforeend",T.map(t=>`<section class="task"><h2>${esc(t.h)}</h2><p>${esc(t.d)}</p>${t.items.map(it=>`<div class="it" data-id="${it.id}">${it.q?`<p class="q"><span class="n">${it.id}</span>${md(it.q)}</p>`:`<p class="q"><span class="n">${it.id}</span></p>`}${it.g?`<p class="g">${esc(it.g)}</p>`:""}<div class="row"><textarea class="ans" rows="1" aria-label="Answer ${it.id}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></textarea><button class="btn chk" type="button">Check</button></div><p class="fb" aria-live="polite"></p></div>`).join("")}</section>`).join(""));
+
+const KEY="mks-tables-grouping-v1";
+let st={v:{},s:{},f:{},w:"",n:""};
+try{const raw=localStorage.getItem(KEY);if(raw)st=Object.assign(st,JSON.parse(raw))}catch(e){}
+st.f=st.f||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const byId=id=>items.find(x=>x.id===id);
+const el=id=>document.querySelector(`.it[data-id="${id}"]`);
+
+function paint(id){
+  const it=byId(id),d=el(id),inp=d.querySelector(".ans"),b=d.querySelector(".chk"),fb=d.querySelector(".fb"),s=st.s[id];
+  d.classList.toggle("ok",s==="ok");d.classList.toggle("shown",s==="shown");
+  inp.readOnly=s==="ok"||s==="shown";b.hidden=inp.readOnly;
+  if(s==="ok"){const f=st.f[id],same=!it.g||norm(st.v[id]||"")===norm(it.ans);fb.innerHTML=`<span class="pen">✓</span>${f&&f[0]&&/^\W*(?:\w+\W+){0,4}?(?:correct|well done|right|good|great|yes|exactly)\b/i.test(f[0])?esc(f[0]):"Correct."+(f&&f[0]?" "+esc(f[0]):"")}${f&&f[1]?`<span class="mute">More natural: ${esc(f[1])}</span>`:same?"":`<span class="mute">Model answer: ${esc(it.ans)}</span>`}${it.x?`<span class="mute">${esc(it.x)}</span>`:""}`}
+  else if(s==="shown"){fb.innerHTML=`<span class="pen">✗</span>Answer: <b>${esc(it.ans)}</b>${it.x?`<span class="mute">${esc(it.x)}</span>`:""}`}
+}
+const API="https://sbrxhhtroqyzbyvmfkvo.supabase.co/functions/v1/check-answer",LESSON="tab";
+async function ai(body){
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),25000);
+  try{const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(Object.assign({code:window.mksCode?window.mksCode():""},body)),signal:ctl.signal});
+    const j=await r.json().catch(()=>null);if(r.status===401&&window.mksGate)window.mksGate.lock();return r.ok&&j?j:{error:(j&&j.error)||"http"}}
+  catch(e){return {error:"network"}}finally{clearTimeout(t)}
+}
+const offNote=e=>e==="code"?"Enter the access code to use AI checking.":e==="limit"?"Today's AI checks are used up, so this was checked offline.":"The AI checker isn't available right now, so this was checked offline.";
+async function check(id){
+  const it=byId(id),d=el(id),inp=d.querySelector(".ans"),b=d.querySelector(".chk"),fb=d.querySelector(".fb"),raw=inp.value,n=norm(raw);
+  if(st.s[id]||d.dataset.busy)return;
+  st.v[id]=raw;
+  if(!n){fb.innerHTML=`<span class="mute">Type your answer first.</span>`;return}
+  if(it.re.some(r=>r.test(n))){st.s[id]="ok";delete st.f[id];paint(id);score();save();return}
+  d.dataset.busy="1";b.disabled=true;b.textContent="Checking…";fb.innerHTML=`<span class="mute">Checking your answer…</span>`;
+  const r=await ai({lesson:LESSON,id,answer:raw});
+  delete d.dataset.busy;b.disabled=false;b.textContent="Check";
+  if(r&&r.verdict){
+    if(r.verdict==="correct"){st.s[id]="ok";st.f[id]=[r.feedback||"",r.better||""];paint(id);score();save();return}
+    fb.innerHTML=`<span class="pen">${r.verdict==="almost"?"Almost":"✗"}</span>${esc(r.feedback||"Not quite. Try again.")} <button class="link show" type="button">Show the answer</button>`;
+    save();return}
+  let msg="";for(const [rr,m] of it.nr)if(rr.test(n)){msg=m;break}
+  if(!msg&&(it.g||it.s))msg=detect(n,false)[0]||"";
+  fb.innerHTML=`<span class="pen">${msg?"Almost":"✗"}</span>${msg?esc(msg):"Not quite. Try again, or show the answer."} <button class="link show" type="button">Show the answer</button><span class="mute">${esc(offNote(r&&r.error))}</span>`;
+  save();
+}
+function score(){
+  const ok=items.filter(it=>st.s[it.id]==="ok").length,done=items.filter(it=>st.s[it.id]).length;
+  $("sc").textContent=ok;$("mt").style.width=`${Math.round(ok/items.length*100)}%`;
+  $("rs").textContent=`${ok}/${items.length}`;
+  $("rm").textContent=done<items.length?"In progress":ok===items.length?"Full marks!":ok>=items.length*.8?"Well done":ok>=items.length*.5?"Good start":"Keep going";
+  $("rmsg").textContent=done<items.length?`${items.length-done} question${items.length-done===1?"":"s"} still to answer. Answers you reveal don't count.`:ok>=items.length*.8?"Strong result. Look again at the answers you revealed, then do the writing task.":"Open the rules at the top, then press Start again and try once more.";
+  setRes();
+}
+function setRes(){const n=($("nm").value||"").trim();$("res").textContent=`${n?n+": ":""}${$("sc").textContent}/${items.length} on Tables - grouping and selecting data`}
+
+$("tasks").addEventListener("click",e=>{const d=e.target.closest(".it");if(!d)return;const id=d.dataset.id;
+  if(e.target.closest(".chk"))check(id);
+  else if(e.target.closest(".show")){st.v[id]=d.querySelector(".ans").value;st.s[id]="shown";paint(id);score();save()}});
+$("tasks").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList.contains("ans")){e.preventDefault();check(e.target.closest(".it").dataset.id)}});
+$("tasks").addEventListener("input",e=>{if(e.target.classList.contains("ans")){const t=e.target;if(/\n/.test(t.value))t.value=t.value.replace(/\s*\n\s*/g," ");fit(t);const id=t.closest(".it").dataset.id;if(!st.s[id]){st.v[id]=e.target.value;save()}}});
+
+const WS=["a","b"],WN={a:"4.1",b:"4.2"};
+if(!st.w||typeof st.w!=="object")st.w={};
+// answer boxes grow with the text instead of scrolling sideways
+const fit=t=>{if(!t)return;t.style.height="auto";t.style.height=(t.scrollHeight+3)+"px"};
+const fitAll=()=>{document.querySelectorAll(".ans").forEach(fit);WS.forEach(k=>fit($("wt"+k)))};
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fitAll,120)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
+const wc=k=>{const w=($("wt"+k).value.trim().match(/\S+/g)||[]).length;$("wc"+k).textContent=`${w} word${w===1?"":"s"}`};
+async function copyText(t,b,label){try{await navigator.clipboard.writeText(t);b.textContent="Copied"}catch(e){b.textContent="Copy blocked: select it by hand"}setTimeout(()=>{b.textContent=label},2200)}
+WS.forEach(k=>{const wt=$("wt"+k),fb=$("wfb"+k),btn=$("wchk"+k);
+  wt.addEventListener("input",()=>{st.w[k]=wt.value;save();wc(k);fit(wt)});
+  btn.addEventListener("click",async()=>{const raw=wt.value.trim(),n=norm(raw.replace(/\n/g," "));
+    if(!n){fb.innerHTML=`<p class="mute">Write your report first.</p>`;return}
+    if(btn.disabled)return;btn.disabled=true;btn.textContent="Checking…";fb.innerHTML=`<p class="mute">Checking your report…</p>`;
+    const r=await ai({lesson:LESSON,kind:"writing",id:k,text:raw});
+    btn.disabled=false;btn.textContent="Check with AI";
+    if(r&&Array.isArray(r.sentences)){
+      fb.innerHTML=`<ul class="flags" style="list-style:none;padding:0">${r.sentences.map(x=>`<li style="margin-bottom:12px"><span class="pen" style="font-size:24px;margin-right:6px">${x.verdict==="good"?"✓":"✗"}</span><i>${esc(x.text||"")}</i><br>${esc(x.comment||"")}</li>`).join("")}</ul>${r.task?`<p style="margin:6px 0">${esc(r.task)}</p>`:""}${r.overall?`<p class="pen" style="font-size:24px;margin:6px 0">${esc(r.overall)}</p>`:""}`;return}
+    const f=detect(n,true);
+    fb.innerHTML=(f.length?`<p class="pen" style="font-size:24px;margin:8px 0 0">Check these</p><ul class="flags">${f.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<p><span class="pen" style="font-size:24px">✓</span>No common mistakes found. Now compare with the model answers.</p>`)+`<p class="mute" style="font-size:15px">${esc(offNote(r&&r.error))}</p>`});
+  $("wmod"+k).addEventListener("click",()=>{const m=$("wmods"+k);m.hidden=!m.hidden;$("wmod"+k).textContent=m.hidden?"Show model answers":"Hide model answers"});
+  $("wcopy"+k).addEventListener("click",()=>{const n=($("nm").value||"").trim();copyText(`${n?n+", ":""}Tables - grouping and selecting data - Task ${WN[k]}:\n${wt.value.trim()}`,$("wcopy"+k),"Copy my report")});
+});
+$("copy").addEventListener("click",()=>copyText($("res").textContent,$("copy"),"Copy my result"));
+$("nm").addEventListener("input",()=>{st.n=$("nm").value;save();setRes()});
+$("reset").addEventListener("click",()=>{st={v:{},s:{},f:{},w:st.w,n:st.n};save();load();scrollTo(0,0)});
+
+function load(){
+  for(const it of items){const d=el(it.id);d.querySelector(".ans").value=st.v[it.id]||"";d.querySelector(".fb").innerHTML="";paint(it.id)}
+  WS.forEach(k=>{$("wt"+k).value=st.w[k]||"";wc(k)});fitAll();$("nm").value=st.n||"";score();
+}
+load();
+}
+</script>
+</body>
+</html>
