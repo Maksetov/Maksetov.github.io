@@ -138,7 +138,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>s.toLowerCase().replace(/[‘’`´]/g,"'").replace(/\s+/g," ").trim();
 const words=s=>(s.trim().match(/\S+/g)||[]).length;
-const API="https://sbrxhhtroqyzbyvmfkvo.supabase.co/functions/v1/check-answer",LESSON="b9",KEY="mks-f1-band-9-v1";
+const API="https://sbrxhhtroqyzbyvmfkvo.supabase.co/functions/v1/check-answer",LESSON="b9v2",KEY="mks-f1-band-9-v1";
 let st={c:{},t:"",tm:false,v:{},s:{},f:{},m:{},w:{},wr:{},ws:{},n:""};
 try{const raw=localStorage.getItem(KEY);if(raw)st=Object.assign(st,JSON.parse(raw))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
