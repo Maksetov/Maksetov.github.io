@@ -90,6 +90,7 @@ summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weig
 .fb{margin:8px 0 0;min-height:0}.fb:empty{display:none}
 .fb .pen{font-size:24px;margin-right:6px}
 .fb .mute{display:block;font-size:15px}
+.fb .rt{display:block;margin-top:10px}.btn.retry{min-height:40px;padding:0 18px;font-size:15px}
 </style>
 </div>
 
@@ -287,9 +288,9 @@ $("tot").textContent=items.length;
 $("tasks").insertAdjacentHTML("beforeend",T.map(t=>`<section class="task"><h2>${esc(t.h)}</h2><p>${esc(t.d)}</p>${t.items.map(it=>`<div class="it" data-id="${it.id}">${it.q?`<p class="q"><span class="n">${it.id}</span>${md(it.q)}</p>`:`<p class="q"><span class="n">${it.id}</span></p>`}${it.g?`<p class="g">${esc(it.g)}</p>`:""}<div class="row"><textarea class="ans" rows="1" aria-label="Answer ${it.id}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></textarea><button class="btn chk" type="button">Check</button></div><p class="fb" aria-live="polite"></p></div>`).join("")}</section>`).join(""));
 
 const KEY="mks-l5-overview-v1";
-let st={v:{},s:{},f:{},w:"",n:""};
+let st={v:{},s:{},f:{},h:{},w:"",n:""};
 try{const raw=localStorage.getItem(KEY);if(raw)st=Object.assign(st,JSON.parse(raw))}catch(e){}
-st.f=st.f||{};
+st.f=st.f||{};st.h=st.h||{};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const byId=id=>items.find(x=>x.id===id);
 const el=id=>document.querySelector(`.it[data-id="${id}"]`);
@@ -327,8 +328,14 @@ async function check(id){
   fb.innerHTML=`<span class="pen">${msg?"Almost":"✗"}</span>${msg?esc(msg):"Not quite. Try again, or show the answer."} <button class="link show" type="button">Show the answer</button><span class="mute">${esc(offNote(r&&r.error))}</span>`;
   save();
 }
+/*retry*/
+const paintBase=paint;
+paint=function(id){paintBase(id);const s=st.s[id];if(s!=="ok"&&s!=="shown")return;const fb=el(id).querySelector(".fb");
+  if(s==="ok"&&st.h[id])fb.insertAdjacentHTML("beforeend",`<span class="mute">You saw the answer before, so this one doesn't count in your score.</span>`);
+  fb.insertAdjacentHTML("beforeend",`<span class="rt"><button class="btn ghost retry" type="button">Try again</button></span>`)};
+function retry(id){const d=el(id),inp=d.querySelector(".ans");if(st.s[id]==="shown")st.h[id]=1;delete st.s[id];delete st.f[id];paint(id);d.querySelector(".fb").innerHTML="";inp.readOnly=false;score();save();inp.focus();fit(inp)}
 function score(){
-  const ok=items.filter(it=>st.s[it.id]==="ok").length,done=items.filter(it=>st.s[it.id]).length;
+  const ok=items.filter(it=>st.s[it.id]==="ok"&&!st.h[it.id]).length,done=items.filter(it=>st.s[it.id]).length;
   $("sc").textContent=ok;$("mt").style.width=`${Math.round(ok/items.length*100)}%`;
   $("rs").textContent=`${ok}/${items.length}`;
   $("rm").textContent=done<items.length?"In progress":ok===items.length?"Full marks!":ok>=items.length*.8?"Well done":ok>=items.length*.5?"Good start":"Keep going";
@@ -338,7 +345,8 @@ function score(){
 function setRes(){const n=($("nm").value||"").trim();$("res").textContent=`${n?n+": ":""}${$("sc").textContent}/${items.length} on Lesson 5 - Overview for change charts`}
 
 $("tasks").addEventListener("click",e=>{const d=e.target.closest(".it");if(!d)return;const id=d.dataset.id;
-  if(e.target.closest(".chk"))check(id);
+  if(e.target.closest(".retry"))retry(id);
+  else if(e.target.closest(".chk"))check(id);
   else if(e.target.closest(".show")){st.v[id]=d.querySelector(".ans").value;st.s[id]="shown";paint(id);score();save()}});
 $("tasks").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList.contains("ans")){e.preventDefault();check(e.target.closest(".it").dataset.id)}});
 $("tasks").addEventListener("input",e=>{if(e.target.classList.contains("ans")){const t=e.target;if(/\n/.test(t.value))t.value=t.value.replace(/\s*\n\s*/g," ");fit(t);const id=t.closest(".it").dataset.id;if(!st.s[id]){st.v[id]=e.target.value;save()}}});
@@ -365,7 +373,7 @@ async function copyText(t,b,label){try{await navigator.clipboard.writeText(t);b.
 $("wcopy").addEventListener("click",()=>{const n=($("nm").value||"").trim();copyText(`${n?n+", ":""}Lesson 5 - Task 4:\n${wt.value.trim()}`,$("wcopy"),"Copy my overview")});
 $("copy").addEventListener("click",()=>copyText($("res").textContent,$("copy"),"Copy my result"));
 $("nm").addEventListener("input",()=>{st.n=$("nm").value;save();setRes()});
-$("reset").addEventListener("click",()=>{st={v:{},s:{},f:{},w:st.w,n:st.n};save();load();scrollTo(0,0)});
+$("reset").addEventListener("click",()=>{st={v:{},s:{},f:{},h:{},w:st.w,n:st.n};save();load();scrollTo(0,0)});
 
 function load(){
   for(const it of items){const d=el(it.id);d.querySelector(".ans").value=st.v[it.id]||"";d.querySelector(".fb").innerHTML="";paint(it.id)}
