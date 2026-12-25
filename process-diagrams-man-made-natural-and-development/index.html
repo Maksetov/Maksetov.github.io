@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Process diagrams - man-made, natural and development</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clear homework sheet for IELTS learners
+   IDEA: a marked worksheet: typed answers, the teacher's red-pen ticks, crosses and margin notes
+   PICTURE: the tasks themselves, starting with task 1 under the title
+   COLOUR and TYPE: white paper, ink #14171c, red pen #d7263d; Archivo titles, Atkinson Hyperlegible body, Caveat pen marks
+   LAYOUT: dark title band, sticky score line, one 760px column, stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#14171c,#eceef1);--mute:light-dark(#5b636e,#9ba4af);--line:light-dark(#d6dae0,#2e333b);--soft:light-dark(#f3f5f7,#1a1e24);--red:light-dark(#d7263d,#ff5d70);--band:light-dark(#14171c,#08090b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+.pen{font-family:Caveat,cursive;color:var(--red);font-weight:700}
+.mute{color:var(--mute)}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:700;white-space:nowrap}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+.link{background:none;border:0;padding:0;min-height:44px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script src="/gate.js"></script>
+
+<header class="top">
+<style>.top{background:var(--band);color:#f4f5f7;padding:clamp(26px,5vw,52px) 0 clamp(22px,4vw,36px)}.top h1{font-size:clamp(30px,5.6vw,46px);font-weight:800}.top p{margin:10px 0 0;color:#b6bdc6;font-size:16px}.brand{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;margin:0 0 clamp(18px,3vw,26px)}.brand a{color:inherit;text-decoration:none}.wm{font:800 15px/1 Archivo,sans-serif;letter-spacing:.09em;text-transform:uppercase}.wm b{color:#ff5d70;font-weight:800}.brand .site{color:#b6bdc6;font-size:14px;border-bottom:1px solid #4a515b;padding-bottom:1px}.brand a:hover .site,.brand .site:hover{color:#f4f5f7;border-color:#f4f5f7}</style>
+<div class="wrap">
+<div class="brand"><a class="wm" href="https://www.multilevelmks.uz" target="_blank" rel="noopener">Multi Level <b>MKS</b></a><a class="site" href="https://www.multilevelmks.uz" target="_blank" rel="noopener">www.multilevelmks.uz ↗</a></div>
+<h1>Process diagrams - man-made, natural and development</h1>
+<p>Process diagrams · the type decides the voice and the tense · sequence language · 4 tasks · about 40 minutes</p>
+</div>
+</header>
+
+<div class="bar">
+<style>.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;font-size:15px}.bar b{font-family:Archivo,sans-serif;font-size:18px}.meter{flex:1;max-width:240px;height:6px;background:var(--soft);border-radius:3px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}</style>
+<div class="wrap"><span>Score <b id="sc">0</b> / <span id="tot"></span></span><span class="meter" aria-hidden="true"><i id="mt"></i></span><a href="#results" style="color:inherit">Results</a></div>
+</div>
+
+<main class="wrap">
+
+<section class="rules">
+<style>
+.rules{padding:22px 0 0}
+details{border:1.5px solid var(--line);border-radius:10px;padding:0 16px}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700}
+.rl{margin:0 0 14px;padding-left:1.2em}.rl li{margin-bottom:6px}
+.f{font-family:Archivo,sans-serif;font-weight:700}
+</style>
+<details>
+<summary>Rules from the lesson (open if you get stuck)</summary>
+<ul class="rl">
+<li><span class="f">1. Three types, three kinds of verb:</span> man-made (most common): present simple passive, the leaves are dried. Natural: present simple active, the eggs hatch (never are hatched). Development map: past simple, often passive, a railway was built in 1910.</li>
+<li><span class="f">2. Introduction:</span> paraphrase the task in one sentence: The diagram illustrates how olive oil is produced / the life cycle of the frog. Never copy the task.</li>
+<li><span class="f">3. Overview:</span> how many stages, the first and the last, and the main phases; for a cycle, say that it is continuous. No temperatures, times or other details.</li>
+<li><span class="f">4. Two body paragraphs:</span> split at a natural break: where the place, the material or the job changes (farm → factory). A cycle starts at a clear beginning and ends with … and the cycle begins again. A map goes in date order.</li>
+<li><span class="f">5. Every stage, in order, with its details:</span> keep the figures the diagram gives (at 90°C, for 2–3 weeks) and add nothing it does not show: no opinions, no extra stages.</li>
+<li><span class="f">6. Sequence language, varied:</span> At the first stage, · Next, · After that, · Then · Following this, · Once dried, · After being dried, · Finally, — never 'After,' on its own.</li>
+<li><span class="f">7. Labels into verbs:</span> the label says Sorting; you write the bottles are sorted. A label copied as a noun (Next, sorting.) is not a sentence.</li>
+<li><span class="f">8. Join stages:</span> where (taken to a sawmill, where they are cut into planks), which (sand and gravel, which remove dirt), before / after being + past participle.</li>
+</ul>
+</details>
+<p class="mute" style="font-size:15px;margin:10px 0 0">Exact answers are marked straight away. Anything else is checked by AI against the lesson rules, so other correct wordings count too.</p>
+</section>
+
+<div id="tasks">
+<style>
+.task{padding:34px 0 6px}
+.task h2{font-size:clamp(22px,3.6vw,28px);font-weight:800}
+.task>p{margin:6px 0 16px;color:var(--mute)}
+.it{padding:16px 0;border-top:1px solid var(--line)}
+.q{margin:0 0 8px}.q .n{font-family:Archivo,sans-serif;font-weight:700;margin-right:8px}
+.g{margin:0 0 10px;padding:8px 12px;background:var(--soft);border-radius:8px;font-style:italic}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row{align-items:flex-start}
+.row .ans{flex:1 1 220px;display:block;min-height:48px;height:48px;padding:11px 14px;font-size:17px;line-height:1.45;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);resize:none;overflow:hidden;min-width:0}
+@media (max-width:520px){.row .ans{flex-basis:100%}}
+.it.ok .ans{border-color:var(--ink);background:var(--soft)}
+.it.shown .ans{text-decoration:line-through;text-decoration-color:var(--red)}
+.fb{margin:8px 0 0;min-height:0}.fb:empty{display:none}
+.fb .pen{font-size:24px;margin-right:6px}
+.fb .mute{display:block;font-size:15px}
+.fb .rt{display:block;margin-top:10px}.btn.retry{min-height:40px;padding:0 18px;font-size:15px}
+</style>
+</div>
+
+<section class="task" id="write">
+<style>
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 16px}.tw table{margin:0;max-width:640px}
+table{border-collapse:collapse;width:100%;max-width:520px;margin:4px 0 16px;font-size:16px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+@media (max-width:480px){th,td{padding:7px 5px;font-size:14.5px}}
+th:first-child,td:first-child{text-align:left}
+thead th{border-bottom:1.5px solid var(--ink);font-family:Archivo,sans-serif}
+.tw th{white-space:normal;vertical-align:bottom;line-height:1.25}
+textarea{width:100%;min-height:170px;padding:12px 14px;font-size:17px;line-height:1.5;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);resize:none;overflow:hidden}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.flags{margin:6px 0 0;padding-left:1.2em}.flags li{margin-bottom:6px}
+.models{margin:8px 0 0;padding-left:1.2em}.models li{margin-bottom:6px}
+.wc{font-size:14px;color:var(--mute);margin:6px 0 0}
+</style>
+<h2>Task 4 · Write your own</h2>
+<h3 style="margin:22px 0 4px">4.1 · A man-made process</h3>
+<p>The diagram below shows how orange juice is produced. Write a <b>full report</b>: introduction, overview and two body paragraphs (at least 150 words). Decide the type first: it decides the voice and the tense.</p>
+<img src="t4a.png" alt="Flow chart, orange juice production. Orchard: 1 picking, by hand or by machine; 2 transport, by lorry to the factory. Factory: 3 washing and sorting, damaged fruit removed; 4 squeezing, by machine; the peel and seeds go to animal feed (peel and seeds dried), the juice goes on to 5 filtering, pulp removed; 6 pasteurising, heated to 90°C for 30 seconds; 7 cooling, to 4°C; 8 packing, into cartons. 9 delivery, in refrigerated lorries to supermarkets." width="1140" style="display:block;width:100%;height:auto;margin:10px 0 4px">
+<label for="wta" class="mute" style="font-size:15px">Your report (saved on this device)</label>
+<textarea id="wta" autocomplete="off" autocapitalize="sentences" spellcheck="false" style="min-height:380px"></textarea>
+<p class="wc" id="wca"></p>
+<div class="acts"><button class="btn" id="wchka" type="button">Check with AI</button><button class="btn ghost" id="wmoda" type="button">Show model answers</button><button class="btn ghost" id="wcopya" type="button">Copy my report</button></div>
+<div id="wfba" aria-live="polite"></div>
+<div id="wmodsa" hidden>
+<p class="pen" style="font-size:24px;margin:12px 0 0">Model answers</p>
+<ul class="models">
+<li><b>Introduction</b><br>The diagram illustrates how orange juice is produced, from the picking of the fruit to its delivery to supermarkets.</li>
+<li><b>Overview</b><br>Overall, the process consists of nine stages, most of which take place in a factory, and it results in two products: juice for sale and animal feed made from the peel and seeds left after squeezing.</li>
+<li><b>Body paragraph 1</b><br>At the first stage, oranges are picked by hand or by machine and taken by lorry to a factory, where they are washed and any damaged fruit is removed. The oranges are then squeezed by machine. The peel and seeds left over at this stage are dried and used as animal feed, while the juice moves on to the next stage.</li>
+<li><b>Body paragraph 2</b><br>Next, the juice is filtered to remove the pulp, after which it is pasteurised by being heated to 90°C for 30 seconds. Once it has been cooled to 4°C, it is packed into cartons. Finally, the cartons are delivered to supermarkets in refrigerated lorries.</li>
+</ul>
+<p class="mute" style="font-size:15px">Plan A: split after squeezing, where the juice and the peel go separate ways. Present simple passive throughout; the overview mentions the by-product but no temperatures or times.</p>
+</div>
+<h3 style="margin:22px 0 4px">4.2 · A natural cycle</h3>
+<p>The diagram below shows the life cycle of the frog. Write a <b>full report</b>: introduction, overview and two body paragraphs (at least 150 words). Decide the type first: it decides the voice and the tense.</p>
+<img src="t4b.png" alt="Cycle diagram, the life cycle of the frog. 1 frogspawn: the female lays up to 4,000 eggs in a pond. 2 tadpole: the eggs hatch after 1–3 weeks; it breathes through gills and feeds on algae. 3 tadpole with legs: back legs at 6–9 weeks, front legs at about 12 weeks. 4 froglet: the tail shrinks; it leaves the water at 14–16 weeks. 5 adult frog: able to breed after 2–3 years; returns to the pond to mate. Centre: egg to froglet, 14–16 weeks." width="1140" style="display:block;width:100%;height:auto;margin:10px 0 4px">
+<label for="wtb" class="mute" style="font-size:15px">Your report (saved on this device)</label>
+<textarea id="wtb" autocomplete="off" autocapitalize="sentences" spellcheck="false" style="min-height:380px"></textarea>
+<p class="wc" id="wcb"></p>
+<div class="acts"><button class="btn" id="wchkb" type="button">Check with AI</button><button class="btn ghost" id="wmodb" type="button">Show model answers</button><button class="btn ghost" id="wcopyb" type="button">Copy my report</button></div>
+<div id="wfbb" aria-live="polite"></div>
+<div id="wmodsb" hidden>
+<p class="pen" style="font-size:24px;margin:12px 0 0">Model answers</p>
+<ul class="models">
+<li><b>Introduction</b><br>The diagram illustrates the life cycle of the frog, from the laying of the eggs to the point at which the adult returns to the water to breed.</li>
+<li><b>Overview</b><br>Overall, the frog passes through four main stages, egg, tadpole, froglet and adult, in a continuous cycle. The early stages take place in water, and the most noticeable changes are the growth of legs and the shrinking of the tail.</li>
+<li><b>Body paragraph 1</b><br>The cycle begins when an adult female lays up to 4,000 eggs, known as frogspawn, in a pond. These eggs hatch into tadpoles after one to three weeks, and the tadpoles breathe through gills and feed on algae. At six to nine weeks, they develop back legs, followed by front legs at around twelve weeks.</li>
+<li><b>Body paragraph 2</b><br>At the next stage, the tadpole becomes a froglet: its tail shrinks, and at 14 to 16 weeks, it leaves the water. The froglet then grows into an adult frog, which is able to breed after two to three years. Finally, the adult returns to the pond to mate, and the cycle begins again.</li>
+</ul>
+<p class="mute" style="font-size:15px">Plan B: start with the eggs and end where the cycle repeats. Present simple active: the eggs hatch, the tail shrinks, the froglet leaves the water.</p>
+</div>
+</section>
+
+<section class="task" id="results">
+<style>
+.score{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px}
+.big{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(56px,12vw,84px);line-height:1}
+.score .pen{font-size:34px;display:inline-block;transform:rotate(-5deg)}
+#nm{width:100%;max-width:340px;height:48px;padding:0 14px;font-size:17px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);margin-top:6px}
+</style>
+<h2>Results</h2>
+<div class="score" style="margin-top:14px"><span class="big" id="rs"></span><span class="pen" id="rm"></span></div>
+<p id="rmsg"></p>
+<label for="nm" style="display:block;font-weight:700;margin-top:10px">Your name <span class="mute" style="font-weight:400">(optional, added to your result)</span></label>
+<input id="nm" type="text" autocomplete="name" maxlength="40">
+<div class="acts"><button class="btn" id="copy" type="button">Copy my result</button><button class="btn ghost" id="reset" type="button">Start again</button></div>
+<p id="res" class="mute" style="font-size:15px;margin:0 0 40px"></p>
+</section>
+
+</main>
+<footer class="foot">
+<style>.foot{background:var(--band);color:#f4f5f7;padding:clamp(28px,5vw,44px) 0;margin-top:24px}.foot .wm{color:inherit;text-decoration:none;display:inline-block;margin-bottom:12px}.foot p{margin:4px 0;color:#b6bdc6;font-size:15px}.foot p a{color:#f4f5f7;text-underline-offset:3px}</style>
+<div class="wrap">
+<a class="wm" href="https://www.multilevelmks.uz" target="_blank" rel="noopener">Multi Level <b>MKS</b></a>
+<p>IELTS and CEFR exam preparation by Mukhammeddiyar&nbsp;Maksetov</p>
+<p><a href="https://www.multilevelmks.uz" target="_blank" rel="noopener">www.multilevelmks.uz</a> · <a href="https://t.me/multilevelmks" target="_blank" rel="noopener">Telegram: @multilevelmks</a></p>
+</div>
+</footer>
+
+<script>
+{
+const ADVS={dramatically:"dramatic",significantly:"significant",considerably:"considerable",noticeably:"noticeable",markedly:"marked",slightly:"slight",minimally:"minimal",negligibly:"negligible",marginally:"marginal",gradually:"gradual",steadily:"steady",consistently:"consistent",wildly:"wild",mildly:"mild"};
+const ADV=Object.keys(ADVS).join("|"),ADJ=Object.values(ADVS).join("|");
+const BIGV="dramatically|significantly|considerably|noticeably|markedly|notably|sharply|substantially",SMALLV="slightly|minimally|negligibly|marginally",RATEV="gradually|steadily|consistently";
+const BIGA="dramatic|significant|considerable|noticeable|marked|sharp|substantial",SMALLA="slight|minimal|negligible|marginal";
+const NOUN="increase|rise|growth|improvement|decrease|fall|drop|decline|reduction|fluctuation|recovery";
+const SEE="(?:saw|witnessed|underwent|experienced|sees|witnesses|undergoes|experiences|has seen|has witnessed|has undergone|has experienced)";
+const A=(s,a,n,t="")=>`^${s} ${SEE} an? ${a} (?:${n})${t}$`;
+const B=(s,a,n,t="")=>`^there (?:was|is|has been) an? ${a} (?:${n}) in ${s}${t}$`;
+const C=(s,a,n,t="")=>`^an? ${a} (?:${n}) (?:was|is|has been) (?:seen|observed) in ${s}${t}$`;
+const W="(?:\\w+ly )?";
+const UP="(?:rose|increased|grew|climbed|saw an? (?:rise|increase))";
+const DN="(?:fell|dropped|declined|decreased|saw an? (?:slight )?(?:fall|drop|decline|decrease))";
+const GAP="(?:disparity|discrepancy|gap|difference)";
+const SLT="(?:slight|small|marginal|minimal)";
+const T=[
+{h:"Task 1 · Which type is it?",d:"Type man-made, natural or development. The type decides the voice and the tense.",items:[
+{"q": "How glass bottles are recycled.", "ans": "man-made", "x": "Present simple passive: the bottles are collected, sorted and crushed.", "acc": ["^(?:an? )?(?:man[- ]?made|industrial|artificial|manufacturing|human[- ]?made)(?: process| diagram)?$"]},
+{"q": "The life cycle of the butterfly.", "ans": "natural", "x": "Present simple active: the caterpillar hatches, feeds and forms a chrysalis.", "acc": ["^(?:an? )?(?:natural|nature|life cycle|natural cycle)(?: process| cycle| diagram)?$"]},
+{"q": "Two maps: a seaside town in 1980 and in 2020.", "ans": "development", "x": "Past simple, often passive: a hotel was built, the pier was removed.", "acc": ["^(?:an? )?(?:development|maps?|development map|town development)(?: map| diagram)?$"]},
+{"q": "How rain forms: water evaporates from the sea, rises, cools into clouds and falls as rain.", "ans": "natural", "x": "Nobody does anything to the water, so the verbs are active: water evaporates, rises and condenses.", "acc": ["^(?:an? )?(?:natural|nature|life cycle|natural cycle)(?: process| cycle| diagram)?$"]},
+{"q": "How cement is manufactured, from limestone and clay to bags of cement.", "ans": "man-made", "x": "Present simple passive: the limestone is crushed, the mixture is heated.", "acc": ["^(?:an? )?(?:man[- ]?made|industrial|artificial|manufacturing|human[- ]?made)(?: process| diagram)?$"]},
+{"q": "Two maps: a farm in 1990 and the same farm today.", "ans": "development", "x": "Past simple for 1990, present perfect for the changes up to today: the barn has been turned into a café.", "acc": ["^(?:an? )?(?:development|maps?|development map|town development)(?: map| diagram)?$"]}
+]},
+{h:"Task 2 · Write the sentence",d:"One sentence each. Checked by AI: does it do the job, and is it accurate and grammatical?",items:[
+{"q": "Write the introduction (one sentence). Task: The diagram below shows the process of making olive oil.", "ans": "The diagram illustrates how olive oil is produced.", "x": "Change the words (the process of making → how … is produced) and give no details.", "acc": []},
+{"q": "Write the overview (no details). Flow chart, how olive oil is made: olives picked from the trees (October–December) → washed in cold water → crushed into a paste by stone wheels → paste pressed to separate the oil → oil filtered → stored in steel tanks for two months → bottled.", "ans": "Overall, there are seven stages in the process, beginning with the picking of the olives and ending with the bottling of the finished oil.", "x": "The number of stages, the first and the last. October–December, the stone wheels and the two months of storage go in the body.", "acc": []},
+{"q": "Turn the label into one sentence in the present simple passive. Apple juice factory, stage 3: 'Sorting — by hand; damaged fruit removed'.", "ans": "The apples are then sorted by hand, and any damaged fruit is removed.", "acc": []},
+{"q": "Join the two stages in one sentence with where. 'The logs are taken to a sawmill.' + 'At the sawmill, the logs are cut into planks.'", "ans": "The logs are then taken to a sawmill, where they are cut into planks.", "acc": []},
+{"q": "Natural process. Write one sentence for these two stages of a butterfly's life cycle. Caterpillar: feeds on leaves for 2 weeks. Chrysalis: hangs from a branch for 10 days.", "ans": "After feeding on leaves for two weeks, the caterpillar forms a chrysalis, which hangs from a branch for ten days.", "x": "Active verbs: nobody feeds the caterpillar or hangs the chrysalis.", "acc": []},
+{"q": "Two maps of Fenwick village. 1990: farmland to the north of the river. 2020: a shopping centre in the same place. Write one sentence about this change.", "ans": "By 2020, the farmland to the north of the river had been replaced by a shopping centre.", "x": "Also correct: A shopping centre was built on the farmland to the north of the river. Past tenses, often passive.", "acc": []},
+{"q": "A flow chart has 10 stages: stages 1–4 take place on a farm and stages 5–10 in a factory. Where would you start body paragraph 2, and why?", "ans": "At stage 5, because that is where the process moves from the farm to the factory, so each paragraph covers one place.", "acc": []},
+{"q": "Last stage of a frog's life cycle: 'Adult frog returns to the pond to mate.' Write the last sentence of the report.", "ans": "Finally, the adult frog returns to the pond to mate, and the cycle begins again.", "x": "A cycle ends where it starts again: say so.", "acc": []}
+]},
+{h:"Task 3 · Fix the sentence",d:"Each sentence has one mistake: the voice, the tense, a missing verb, the linking word or a detail in the overview. Type the whole sentence correctly.",items:[
+{"q": "Olive oil production, stage 2.", "g": "The olives are wash in cold water.", "ans": "The olives are washed in cold water.", "x": "Passive = is/are + past participle: are washed.", "s": 1, "acc": ["^(?:next |then |after that |after this )?the olives are (?:then )?washed in cold water$"]},
+{"q": "The life cycle of a mosquito.", "g": "After ten days, the eggs are hatched into larvae.", "ans": "After ten days, the eggs hatch into larvae.", "x": "A natural process: active voice. Nobody hatches the eggs.", "s": 1, "acc": ["^after (?:ten|10) days the eggs hatch into larvae$", "^the eggs hatch into larvae after (?:ten|10) days$"], "near": [["\\bare hatched\\b", "Natural process: active voice. The eggs hatch; nobody hatches them."]]},
+{"q": "Glass recycling, stage 3. The label says 'Sorting by colour'.", "g": "Next, sorting by colour.", "ans": "Next, the bottles are sorted by colour.", "x": "A label is a noun. A sentence needs a subject and a verb: the bottles are sorted.", "s": 1, "acc": ["^(?:next|then|after that|after this|following this|at the next stage) the (?:bottles|glass(?: bottles)?|used bottles) (?:are|is) sorted by colou?r$", "^the (?:bottles|glass(?: bottles)?|used bottles) (?:are|is) then sorted by colou?r$"]},
+{"q": "Black tea production.", "g": "After, the leaves are dried in hot air.", "ans": "After that, the leaves are dried in hot air.", "x": "'After' needs an object: After that, / After this, or use Next, / Then.", "s": 1, "acc": ["^(?:after that|after this|next|then|following this|subsequently|at the next stage) the leaves are dried (?:in|with|using) hot air$", "^the leaves are then dried (?:in|with|using) hot air$"]},
+{"q": "Aluminium can recycling.", "g": "The cans compressed into blocks.", "ans": "The cans are compressed into blocks.", "x": "Without are, the sentence says the cans did the compressing. Passive: are compressed.", "s": 1, "acc": ["^(?:next |then |after that |after this |at the recycling centre |there )?the cans are (?:then )?compressed into (?:large )?(?:blocks|cubes)$"]},
+{"q": "Development map of a town, 1960–2020.", "g": "In 1985, a motorway is built to the east of the town.", "ans": "In 1985, a motorway was built to the east of the town.", "x": "A finished year: past simple passive.", "s": 1, "acc": ["^in 1985 a motorway was built (?:to the )?east of the town$", "^a motorway was built (?:to the )?east of the town in 1985$"]},
+{"q": "Furniture production.", "g": "The wood is taken to a factory, which it is cut into planks.", "ans": "The wood is taken to a factory, where it is cut into planks.", "x": "where = in that place. which would need to be the subject or object of its own verb.", "s": 1, "acc": ["^the wood is (?:then )?taken to a factory (?:where|in which|at which) it is cut into planks$"]},
+{"q": "Black tea production.", "g": "After dried, the tea is sorted by size.", "ans": "After being dried, the tea is sorted by size.", "x": "After being dried / Once dried. 'After dried' is not grammatical.", "s": 1, "acc": ["^(?:after being dried|once dried|once it has been dried|after it has been dried|once it is dried|after it is dried|when it has been dried|after drying|once it is dry|when it is dry) the tea is sorted by size$", "^the tea is (?:then )?sorted by size (?:after being dried|once (?:it is )?dry|once dried|after it has been dried)$"]},
+{"q": "An overview sentence.", "g": "Overall, there are seven stages in the process, which begins with the collection of milk at 4°C and ends with the cheese being sold after three months.", "ans": "Overall, there are seven stages in the process, which begins with the collection of milk and ends with the cheese being sold.", "x": "No temperatures or times in the overview: they go in the body paragraphs.", "s": 1, "acc": ["^overall there are seven stages in the process which begins with the collection of (?:the )?milk and ends with the (?:cheese being sold|sale of the cheese)$"]}
+]}
+];
+
+const norm=s=>s.toLowerCase().replace(/[‘’`´]/g,"'").replace(/[“”]/g,'"').replace(/\$/g,"").replace(/\bdollars?\b/g,"").replace(/,/g,"").replace(/[.!?;:]+\s*$/,"").replace(/\s+/g," ").trim();
+const DET=[
+[new RegExp(`\\b(${ADV}) (${NOUN})\\b`),m=>`Before a noun, use the adjective: "${ADVS[m[1]]}", not "${m[1]}".`],
+[new RegExp(`\\b(?:saw|witnessed|underwent|experienced|sees|witnesses|undergoes|experiences|there was|there is) (?:${ADJ}) (?:${NOUN})\\b`),()=>"Add the article: a/an + adjective + noun."],
+[new RegExp(`(?:^|[.!?] )(?:${ADJ}) (?:${NOUN}) (?:was|is) (?:seen|observed)`),()=>"Start with the article: A/An + adjective + noun."],
+[new RegExp(`\\b(${NOUN}) (${ADJ})\\b`),m=>`Put the adjective before the noun: "a ${m[2]} ${m[1]}".`],
+[/\b(?:doubled|halved|doubles|halves|double|halve) (?:\w+ly)\b/,()=>"Don't use adverbs with double or halve."],
+[/\b(?:a|an) (remain stable|level off|levelling off|leveling off|go up|go down|going up|going down)\b/,m=>`"${m[1]}" isn't used as a noun. Say "a period of stability", or use it as a verb.`],
+[/\ba (increase|improvement)\b/,m=>`Use "an" before a vowel sound: "an ${m[1]}".`],
+[new RegExp(`\\ban (?:${ADJ}|rise|fall|drop|decline|growth|fluctuation|recovery|reduction|decrease|period)\\b`),()=>`Use "a" before a consonant sound.`]
+];
+const ING={visited:"visiting",studied:"studying",travelled:"travelling",traveled:"traveling",worked:"working",used:"using",lived:"living"};
+const cap=w=>w.replace(/\b\w/g,c=>c.toUpperCase());
+DET.unshift(
+[/(?<!\b(?:in|by|from|of|for|than|and) )\b(argentina|australia|thailand|city [abc])(?:'s)? (?:increased|rose|decreased|fell|declined|dropped|grew|went up|went down|doubled|halved|fluctuated)\b(?! (?:its|their|car|more|fewer))/,m=>`${cap(m[1])} didn't change by itself. Say what changed, for example: the number of cars made in ${cap(m[1])}.`],
+[/\bthe number of (water|oil|sugar|coffee|electricity|money|rice|food|meat|energy|gas)\b/,m=>`${cap(m[1])} is uncountable: the amount of ${m[1]}.`],
+[/\bthe amount of (cars|people|tourists|students|conferences|visitors|books|houses|workers|men|women)\b/,m=>`${cap(m[1])} are countable: the number of ${m[1]}.`],
+[/\b(people|students|tourists|visitors|workers|men|women|children) which\b/,m=>`Use who for people: ${m[1]} who.`],
+[/\b(?:which|that) (manufactured|produced|held|eaten|allocated|exported|imported|sold|built)\b/,m=>`This is passive, so it needs was/were: which were ${m[1]}.`],
+[/\bcars (?:which|that) was\b/,()=>"Cars are plural: which were."],
+[/\b(?:visited|visiting|in|at|to) museum\b/,()=>"Add an article: the museum (or a museum)."],
+[/\bbetween years\b/,()=>"Say between 2000 and 2001, or between the years 2000 and 2001."],
+[/\bwater (?:which|that) were\b/,()=>"Water is uncountable: which was."],
+[/\bthe number of (people|students|tourists|visitors|workers) (visited|studied|travelled|traveled|worked|used|lived)\b/,m=>`People do this action, so the short form uses -ing: ${m[1]} ${ING[m[2]]}.`],
+[/\bthe (?:number|amount) of (?:\w+ )?(?:women|men|students|people)? ?(?:\w+ )?(?:rose|fell|increased|decreased) from \d+% /,()=>"With percentages use the proportion of or the percentage of."]
+);
+DET.unshift(
+[/\bafter which (?:rose|fell|increased|decreased|dropped|improved|declined|grew|saw|was|reached)\b/,()=>"After which needs a full clause with its own subject: after which it…"],
+[/\b(?:after|before|despite) (?:rose|fell|increased|decreased|dropped|declined|grew|climbed|rise|fall|increase|decrease)\b/,()=>"After, before and despite need an -ing form or adjective + noun: after rising, after a rise."],
+[/\bthe figure that then\b/,()=>"Use a figure that then…, not the figure."],
+[/\bthis was followed by (?:rose|fell|increased|decreased|dropped|declined)\b/,()=>"After followed by you need a noun: this was followed by a rise."]
+);
+DET.unshift(
+[/\bshowed increases (?!in\b)/,()=>"Say showed increases in their …"],
+[/\bmore pronounce\b/,()=>"The word is pronounced."],
+[/\bit's (?:trajectory|peak)\b/,()=>"Its (no apostrophe) means belonging to it: its trajectory."],
+[/\d \d{3}\b/,()=>"No space inside a number: 245,264."],
+[/\bmore than (argentina|thailand|australia|portugal|spain|peru|kenya)\b/,m=>`Compare like with like: more than those produced in ${m[1].replace(/\b\w/,c=>c.toUpperCase())}, not more than the country.`],
+[/\bstaggering \d{1,3}(?: |$)(?!(?:million|billion|thousand))/,()=>"Staggering is only for very big numbers."]
+);
+DET.unshift(
+[/\bthe (?:city|cities) [a-c]\b/,()=>"Named places take no the: City A, Cities A and B."],
+[/\breversal changes?\b/,()=>"Reversal is a noun and can't describe changes. Say opposite trends."],
+[/\bnoticeably (?:small|low) (?:numbers|figures)\b/,()=>"You're comparing, so use the comparative: noticeably smaller."],
+[/\bbuck(?:ed|s)? a trend\b/,()=>"The phrase is bucked the trend."],
+[/\bincreases in figure\b/,()=>"Say increases in figures."],
+[/\bshowed increase in\b/,()=>"Say showed increases in figures."]
+);
+DET.unshift(
+[/\bwhat stands out\b/,()=>"Don't open with What stands out from the graph is that. Start with Overall."],
+[/\bvarious degrees?\b|\bvarying degree\b/,()=>"The phrase is of varying degrees."],
+[/\balbeit (?!at )/,()=>"The phrase is albeit at varying rates."],
+[/\bfollowed (?:a )?similar (?:upward|downward)(?! (?:patterns?|trends?))/,()=>"Finish the phrase: followed similar upward/downward patterns."],
+[/\bin books sales\b/,()=>"Say book sales, not books sales."],
+[/\binteresting\b/,()=>"An overview doesn't need interesting details, just the general trends."]
+);
+DET.unshift(
+[/\bmore (?:cheaper|higher|lower|bigger|smaller|larger|greater)\b/,()=>"Don't put more before a comparative that already ends in -er."],
+[/\btwice (?:more|much more) (\w+) than\b/,()=>"Use twice as \u2026 as: twice as expensive as."],
+[/\bnot as (\w+) than\b/,()=>"As \u2026 as, never as \u2026 than."],
+[/\bwith respectively\b/,()=>"Before figures, use the adjective: with respective figures of."],
+[/\bcompared (?!to\b|with\b)/,()=>"Say compared to or compared with."],
+[/\bas opposite to\b/,()=>"The phrase is as opposed to."],
+[/\bfollowed (?:close|distant) by\b/,()=>"Use the adverb: followed closely by / followed distantly by."],
+[/\b(\d+)% (men|women|students|people|commuters|households|workers)\b/,()=>"Say 25% of men, with of."],
+[/\b(\d+) ?(?:mln|millions)\b/,()=>"Write 2 million (or $2 million), never mln or millions after a number."],
+[/\bconsiderably (expensive|popular|cheap)\b/,()=>"Add the comparative: considerably more expensive, considerably cheaper."]
+);
+DET.unshift(
+[/\bover a half\b/,()=>"Say over half, without a."],
+[/\bthe number of\b(?=[^.]*%)/,()=>"With percentages, use the proportion of or the percentage of, not the number of."],
+[/\bamounted (?!to\b)/,()=>"The verb is amounted to."],
+[/\baged \d+ ?(?:-|–|to) ?\d+ years old\b/,()=>"Say aged 40\u201359, or 40\u201359 years old, not both."],
+[/\boutlay (?:of|for)\b/,()=>"The phrase is outlay on."],
+[/\d %/,()=>"No space before %: 42.2%."],
+[/%[^.]*\bwho completed the survey was\b/,()=>"X% of the students is plural: were."],
+[/\bthe number of (?:full-time|part-time) students\b/,()=>"The chart gives percentages: the proportion of full-time students."],
+[/\bthe majority of [^.]*\((?:[1-4]?\d)(?:\.\d)?%\)/,()=>"The majority means more than half. Under 50% is the largest share."]
+);
+DET.unshift(
+[/\bfigures? (?:was|were) (?:\w+ )?(?:less|more)\b/,()=>"A figure is higher or lower, not more or less."],
+[/\b(?<!compared )(?<!along )with \d+(?:\.\d+)?%(?! of)/,()=>"Before a figure, use at: at 9.3%."],
+[/\bthe oldest population\b/,()=>"Say the oldest age group."],
+[/\b(?:was|were) (?:slightly|considerably|much|far|significantly|a little|marginally) (?:less|more)\b(?! (?:common|popular|likely|frequent|important|significant|widespread|used|expensive)\b)/,()=>"A figure is higher or lower, not more or less."],
+[/\bthe number of\b(?=.*\d%)/,()=>"With percentages, use the proportion of or the percentage of, not the number of."],
+[/\b(?:5|12)(?:-|–| to )(?:11|17) age (?:group|bracket|category|range) \S+ of (?:women|men)\b/,()=>"For children, use girls and boys."],
+[/\b(?:bigger|smaller|higher|lower) numbers\b/,()=>"These are percentages: figures or proportions, not numbers."],
+[/\b(?:women|men) aged (?:5|12)\b/,()=>"For children, use girls and boys."],
+[/\b(?:girls|boys) aged (?:18|35|55)\b/,()=>"For adults, use women and men."],
+[/\bage (?:bracket|group|category|range) which \d/,()=>"Say in which (or where)."],
+[/\bthe youngest age groups\b/,()=>"The youngest is one group: the youngest age group, or the two youngest age groups."]
+);
+DET.unshift(
+[/\b(?:accounted|made) up for\b/,()=>"Account for, or make up, without for."],
+[/\baccounted (?!for\b)\d/,()=>"The verb is accounted for."]
+);
+DET.unshift(
+[/\b\d{1,3}\.\d{3}(?:\.\d{3})*\b(?![.%])/,()=>"Use commas in large numbers: 222,000, not 222.000."],
+[/\b\d+(?:\.\d+)? millions\b/,()=>"After a number: million, not millions."],
+[/\b\d+ thousands\b/,()=>"Write 820,000 or 820 thousand, not 820 thousands."],
+[/\breached to\b/,()=>"Reached, without to."],
+[/\b(?:consume|consumes|consumed|eat|eats|ate) 0\b/,()=>"For a zero, say: do not eat any \u2026 at all."],
+[/^(?:the uk|germany|canada|australia|france|italy|norway|the netherlands|vienna|lyon|oslo|porto|kraków|valencia)(?: also)? (?:grew|rose|increased|fell|dropped|decreased|declined|doubled)\b/,()=>"Give context: the number of \u2026 in Canada grew, not Canada grew."],
+[/\b(?:germany|canada|australia|the uk|france|italy|norway|the netherlands) saw (?:a|an|the) (?:\w+ )?(?:increase|rise|fall|drop|growth)(?! in)\b/,()=>"An increase in what? Name it: \u2026the smallest increase in student numbers."]
+);
+DET.unshift(
+[/\b(?:is|are) (?:hatched|emerged)\b/,()=>"Natural process: active voice. The eggs hatch; the adult emerges."],
+[/^after (?:dry|dried|washed|picked|heated|cooled|sorted|cleaned|crushed|filtered|cut|melted)\b/,()=>"After being dried, / Once dried, \u2014 not After dried."],
+[/^after (?:the|they|it) [a-z ]+ (?:is|are) [a-z]+ed(?: [a-z0-9°]+){0,5}$/,()=>"After needs an object: After that, / After this, or use Next, / Then."],
+[/\b(?:is|are) (?:wash|sort|crush|heat|melt|press|pack|filter|mix|roll|store|pick|compress|take|collect|transport|deliver)\b(?!ed|n)/,()=>"Passive = is/are + past participle: are washed, is dried."],
+[/^(?:next |then |after that )?the (?:olives|bottles|cans|leaves|logs|apples|wood|tea|glass|juice) (?:washed|sorted|compressed|dried|cut|taken|crushed|packed|heated)\b/,()=>"Add is/are before the past participle: the bottles are sorted. Without it, the bottles did the sorting."],
+[/\bhatched into\b/,()=>"A process diagram shows what always happens: present simple, the eggs hatch."],
+[/\bin (?:19|20)\d\d,? [a-z ]+ (?:has|have) been\b/,()=>"A finished year: past simple (was built), not the present perfect."],
+[/\b(?:factory|plant|sawmill|centre|center|mill|kiln) which (?:is|are)\b/,()=>"The factory is not cut: use where it is cut."],
+[/^overall\b.*(?:\d+ ?°c|\d+ (?:days?|weeks?|months?|hours?|minutes?|seconds?)\b|\b(?:two|three|four|five|six) (?:days|weeks|months|hours)\b)/,()=>"No temperatures or times in the overview: they go in the body paragraphs."],
+[/^in (?:19|20)\d\d,? (?:a|an|the) [a-z ]+ (?:is|are) (?:built|constructed|opened|added|demolished|replaced)\b/,()=>"A finished year: past simple (was built)."],
+[/(?<!\b(?:after|from|in|at|by|during|of|to|with|through|on|into) )\bwhich (?:it|they) (?:is|are)\b/,()=>"Use where (= in that place): a factory, where it is cut into planks."],
+[/^(?:next |then )?(?:sorting|washing|crushing|drying|collection|picking)\b/,()=>"A label is not a sentence: the bottles are sorted."]
+);
+const detect=(n,all)=>{const out=[];for(const [re,f] of DET){const g=new RegExp(re.source,"g");let m;while((m=g.exec(n))){const s=f(m);if(!out.includes(s))out.push(s);if(!all)return out}}return out};
+
+const items=[];T.forEach((t,ti)=>t.items.forEach((it,ii)=>{it.id=`${ti+1}.${ii+1}`;it.re=it.acc.map(r=>new RegExp(r));it.nr=(it.near||[]).map(([r,m])=>[new RegExp(r),m]);items.push(it)}));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/\\"/g,'"').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+$("tot").textContent=items.length;
+$("tasks").insertAdjacentHTML("beforeend",T.map(t=>`<section class="task"><h2>${esc(t.h)}</h2><p>${esc(t.d)}</p>${t.items.map(it=>`<div class="it" data-id="${it.id}">${it.q?`<p class="q"><span class="n">${it.id}</span>${md(it.q)}</p>`:`<p class="q"><span class="n">${it.id}</span></p>`}${it.g?`<p class="g">${esc(it.g)}</p>`:""}<div class="row"><textarea class="ans" rows="1" aria-label="Answer ${it.id}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></textarea><button class="btn chk" type="button">Check</button></div><p class="fb" aria-live="polite"></p></div>`).join("")}</section>`).join(""));
+
+const KEY="mks-process-diagrams-v1";
+let st={v:{},s:{},f:{},h:{},w:"",n:""};
+try{const raw=localStorage.getItem(KEY);if(raw)st=Object.assign(st,JSON.parse(raw))}catch(e){}
+st.f=st.f||{};st.h=st.h||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const byId=id=>items.find(x=>x.id===id);
+const el=id=>document.querySelector(`.it[data-id="${id}"]`);
+
+function paint(id){
+  const it=byId(id),d=el(id),inp=d.querySelector(".ans"),b=d.querySelector(".chk"),fb=d.querySelector(".fb"),s=st.s[id];
+  d.classList.toggle("ok",s==="ok");d.classList.toggle("shown",s==="shown");
+  inp.readOnly=s==="ok"||s==="shown";b.hidden=inp.readOnly;
+  if(s==="ok"){const f=st.f[id],same=!it.g||norm(st.v[id]||"")===norm(it.ans);fb.innerHTML=`<span class="pen">✓</span>${f&&f[0]&&/^\W*(?:\w+\W+){0,4}?(?:correct|well done|right|good|great|yes|exactly)\b/i.test(f[0])?esc(f[0]):"Correct."+(f&&f[0]?" "+esc(f[0]):"")}${f&&f[1]?`<span class="mute">More natural: ${esc(f[1])}</span>`:same?"":`<span class="mute">Model answer: ${esc(it.ans)}</span>`}${it.x?`<span class="mute">${esc(it.x)}</span>`:""}`}
+  else if(s==="shown"){fb.innerHTML=`<span class="pen">✗</span>Answer: <b>${esc(it.ans)}</b>${it.x?`<span class="mute">${esc(it.x)}</span>`:""}`}
+}
+const API="https://sbrxhhtroqyzbyvmfkvo.supabase.co/functions/v1/check-answer",LESSON="proc";
+async function ai(body){
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),25000);
+  try{const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(Object.assign({code:window.mksCode?window.mksCode():""},body)),signal:ctl.signal});
+    const j=await r.json().catch(()=>null);if(r.status===401&&window.mksGate)window.mksGate.lock();return r.ok&&j?j:{error:(j&&j.error)||"http"}}
+  catch(e){return {error:"network"}}finally{clearTimeout(t)}
+}
+const offNote=e=>e==="code"?"Enter the access code to use AI checking.":e==="limit"?"Today's AI checks are used up, so this was checked offline.":"The AI checker isn't available right now, so this was checked offline.";
+async function check(id){
+  const it=byId(id),d=el(id),inp=d.querySelector(".ans"),b=d.querySelector(".chk"),fb=d.querySelector(".fb"),raw=inp.value,n=norm(raw);
+  if(st.s[id]||d.dataset.busy)return;
+  st.v[id]=raw;
+  if(!n){fb.innerHTML=`<span class="mute">Type your answer first.</span>`;return}
+  if(it.re.some(r=>r.test(n))){st.s[id]="ok";delete st.f[id];paint(id);score();save();return}
+  d.dataset.busy="1";b.disabled=true;b.textContent="Checking…";fb.innerHTML=`<span class="mute">Checking your answer…</span>`;
+  const r=await ai({lesson:LESSON,id,answer:raw});
+  delete d.dataset.busy;b.disabled=false;b.textContent="Check";
+  if(r&&r.verdict){
+    if(r.verdict==="correct"){st.s[id]="ok";st.f[id]=[r.feedback||"",r.better||""];paint(id);score();save();return}
+    fb.innerHTML=`<span class="pen">${r.verdict==="almost"?"Almost":"✗"}</span>${esc(r.feedback||"Not quite. Try again.")} <button class="link show" type="button">Show the answer</button>`;
+    save();return}
+  let msg="";for(const [rr,m] of it.nr)if(rr.test(n)){msg=m;break}
+  if(!msg&&(it.g||it.s))msg=detect(n,false)[0]||"";
+  fb.innerHTML=`<span class="pen">${msg?"Almost":"✗"}</span>${msg?esc(msg):"Not quite. Try again, or show the answer."} <button class="link show" type="button">Show the answer</button><span class="mute">${esc(offNote(r&&r.error))}</span>`;
+  save();
+}
+/*retry*/
+const paintBase=paint;
+paint=function(id){paintBase(id);const s=st.s[id];if(s!=="ok"&&s!=="shown")return;const fb=el(id).querySelector(".fb");
+  if(s==="ok"&&st.h[id])fb.insertAdjacentHTML("beforeend",`<span class="mute">You saw the answer before, so this one doesn't count in your score.</span>`);
+  fb.insertAdjacentHTML("beforeend",`<span class="rt"><button class="btn ghost retry" type="button">Try again</button></span>`)};
+function retry(id){const d=el(id),inp=d.querySelector(".ans");if(st.s[id]==="shown")st.h[id]=1;delete st.s[id];delete st.f[id];paint(id);d.querySelector(".fb").innerHTML="";inp.readOnly=false;score();save();inp.focus();fit(inp)}
+function score(){
+  const ok=items.filter(it=>st.s[it.id]==="ok"&&!st.h[it.id]).length,done=items.filter(it=>st.s[it.id]).length;
+  $("sc").textContent=ok;$("mt").style.width=`${Math.round(ok/items.length*100)}%`;
+  $("rs").textContent=`${ok}/${items.length}`;
+  $("rm").textContent=done<items.length?"In progress":ok===items.length?"Full marks!":ok>=items.length*.8?"Well done":ok>=items.length*.5?"Good start":"Keep going";
+  $("rmsg").textContent=done<items.length?`${items.length-done} question${items.length-done===1?"":"s"} still to answer. Answers you reveal don't count.`:ok>=items.length*.8?"Strong result. Look again at the answers you revealed, then do the writing task.":"Open the rules at the top, then press Start again and try once more.";
+  setRes();
+}
+function setRes(){const n=($("nm").value||"").trim();$("res").textContent=`${n?n+": ":""}${$("sc").textContent}/${items.length} on Process diagrams - man-made, natural and development`}
+
+$("tasks").addEventListener("click",e=>{const d=e.target.closest(".it");if(!d)return;const id=d.dataset.id;
+  if(e.target.closest(".retry"))retry(id);
+  else if(e.target.closest(".chk"))check(id);
+  else if(e.target.closest(".show")){st.v[id]=d.querySelector(".ans").value;st.s[id]="shown";paint(id);score();save()}});
+$("tasks").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList.contains("ans")){e.preventDefault();check(e.target.closest(".it").dataset.id)}});
+$("tasks").addEventListener("input",e=>{if(e.target.classList.contains("ans")){const t=e.target;if(/\n/.test(t.value))t.value=t.value.replace(/\s*\n\s*/g," ");fit(t);const id=t.closest(".it").dataset.id;if(!st.s[id]){st.v[id]=e.target.value;save()}}});
+
+const WS=["a","b"],WN={a:"4.1",b:"4.2"};
+if(!st.w||typeof st.w!=="object")st.w={};
+// answer boxes grow with the text instead of scrolling sideways
+const fit=t=>{if(!t)return;t.style.height="auto";t.style.height=(t.scrollHeight+3)+"px"};
+const fitAll=()=>{document.querySelectorAll(".ans").forEach(fit);WS.forEach(k=>fit($("wt"+k)))};
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fitAll,120)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
+const wc=k=>{const w=($("wt"+k).value.trim().match(/\S+/g)||[]).length;$("wc"+k).textContent=`${w} word${w===1?"":"s"}`};
+async function copyText(t,b,label){try{await navigator.clipboard.writeText(t);b.textContent="Copied"}catch(e){b.textContent="Copy blocked: select it by hand"}setTimeout(()=>{b.textContent=label},2200)}
+WS.forEach(k=>{const wt=$("wt"+k),fb=$("wfb"+k),btn=$("wchk"+k);
+  wt.addEventListener("input",()=>{st.w[k]=wt.value;save();wc(k);fit(wt)});
+  btn.addEventListener("click",async()=>{const raw=wt.value.trim(),n=norm(raw.replace(/\n/g," "));
+    if(!n){fb.innerHTML=`<p class="mute">Write your report first.</p>`;return}
+    if(btn.disabled)return;btn.disabled=true;btn.textContent="Checking…";fb.innerHTML=`<p class="mute">Checking your report…</p>`;
+    const r=await ai({lesson:LESSON,kind:"writing",id:k,text:raw});
+    btn.disabled=false;btn.textContent="Check with AI";
+    if(r&&Array.isArray(r.sentences)){
+      fb.innerHTML=`<ul class="flags" style="list-style:none;padding:0">${r.sentences.map(x=>`<li style="margin-bottom:12px"><span class="pen" style="font-size:24px;margin-right:6px">${x.verdict==="good"?"✓":"✗"}</span><i>${esc(x.text||"")}</i><br>${esc(x.comment||"")}</li>`).join("")}</ul>${r.task?`<p style="margin:6px 0">${esc(r.task)}</p>`:""}${r.overall?`<p class="pen" style="font-size:24px;margin:6px 0">${esc(r.overall)}</p>`:""}`;return}
+    const f=detect(n,true);
+    fb.innerHTML=(f.length?`<p class="pen" style="font-size:24px;margin:8px 0 0">Check these</p><ul class="flags">${f.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<p><span class="pen" style="font-size:24px">✓</span>No common mistakes found. Now compare with the model answers.</p>`)+`<p class="mute" style="font-size:15px">${esc(offNote(r&&r.error))}</p>`});
+  $("wmod"+k).addEventListener("click",()=>{const m=$("wmods"+k);m.hidden=!m.hidden;$("wmod"+k).textContent=m.hidden?"Show model answers":"Hide model answers"});
+  $("wcopy"+k).addEventListener("click",()=>{const n=($("nm").value||"").trim();copyText(`${n?n+", ":""}Process diagrams - man-made, natural and development - Task ${WN[k]}:\n${wt.value.trim()}`,$("wcopy"+k),"Copy my report")});
+});
+$("copy").addEventListener("click",()=>copyText($("res").textContent,$("copy"),"Copy my result"));
+$("nm").addEventListener("input",()=>{st.n=$("nm").value;save();setRes()});
+$("reset").addEventListener("click",()=>{st={v:{},s:{},f:{},h:{},w:st.w,n:st.n};save();load();scrollTo(0,0)});
+
+function load(){
+  for(const it of items){const d=el(it.id);d.querySelector(".ans").value=st.v[it.id]||"";d.querySelector(".fb").innerHTML="";paint(it.id)}
+  WS.forEach(k=>{$("wt"+k).value=st.w[k]||"";wc(k)});fitAll();$("nm").value=st.n||"";score();
+}
+load();
+}
+</script>
+</body>
+</html>
