@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mixed charts - two charts in one report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clear homework sheet for IELTS learners
+   IDEA: a marked worksheet: typed answers, the teacher's red-pen ticks, crosses and margin notes
+   PICTURE: the tasks themselves, starting with task 1 under the title
+   COLOUR and TYPE: white paper, ink #14171c, red pen #d7263d; Archivo titles, Atkinson Hyperlegible body, Caveat pen marks
+   LAYOUT: dark title band, sticky score line, one 760px column, stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#14171c,#eceef1);--mute:light-dark(#5b636e,#9ba4af);--line:light-dark(#d6dae0,#2e333b);--soft:light-dark(#f3f5f7,#1a1e24);--red:light-dark(#d7263d,#ff5d70);--band:light-dark(#14171c,#08090b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+.pen{font-family:Caveat,cursive;color:var(--red);font-weight:700}
+.mute{color:var(--mute)}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:700;white-space:nowrap}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+.link{background:none;border:0;padding:0;min-height:44px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script src="/gate.js"></script>
+
+<header class="top">
+<style>.top{background:var(--band);color:#f4f5f7;padding:clamp(26px,5vw,52px) 0 clamp(22px,4vw,36px)}.top h1{font-size:clamp(30px,5.6vw,46px);font-weight:800}.top p{margin:10px 0 0;color:#b6bdc6;font-size:16px}.brand{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;margin:0 0 clamp(18px,3vw,26px)}.brand a{color:inherit;text-decoration:none}.wm{font:800 15px/1 Archivo,sans-serif;letter-spacing:.09em;text-transform:uppercase}.wm b{color:#ff5d70;font-weight:800}.brand .site{color:#b6bdc6;font-size:14px;border-bottom:1px solid #4a515b;padding-bottom:1px}.brand a:hover .site,.brand .site:hover{color:#f4f5f7;border-color:#f4f5f7}</style>
+<div class="wrap">
+<div class="brand"><a class="wm" href="https://www.multilevelmks.uz" target="_blank" rel="noopener">Multi Level <b>MKS</b></a><a class="site" href="https://www.multilevelmks.uz" target="_blank" rel="noopener">www.multilevelmks.uz ↗</a></div>
+<h1>Mixed charts - two charts in one report</h1>
+<p>Mixed charts · one introduction, one overview, two body paragraphs for two charts · 4 tasks · about 40 minutes</p>
+</div>
+</header>
+
+<div class="bar">
+<style>.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;font-size:15px}.bar b{font-family:Archivo,sans-serif;font-size:18px}.meter{flex:1;max-width:240px;height:6px;background:var(--soft);border-radius:3px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}</style>
+<div class="wrap"><span>Score <b id="sc">0</b> / <span id="tot"></span></span><span class="meter" aria-hidden="true"><i id="mt"></i></span><a href="#results" style="color:inherit">Results</a></div>
+</div>
+
+<main class="wrap">
+
+<section class="rules">
+<style>
+.rules{padding:22px 0 0}
+details{border:1.5px solid var(--line);border-radius:10px;padding:0 16px}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700}
+.rl{margin:0 0 14px;padding-left:1.2em}.rl li{margin-bottom:6px}
+.f{font-family:Archivo,sans-serif;font-weight:700}
+</style>
+<details>
+<summary>Rules from the lesson (open if you get stuck)</summary>
+<ul class="rl">
+<li><span class="f">1. Two charts, one report:</span> introduction (both charts in one sentence) → overview (one main feature from each chart, no figures) → body 1 → body 2. About 170–220 words in total, not 150 per chart.</li>
+<li><span class="f">2. Plan A · one paragraph per chart (the default):</span> body 1 = the first chart, body 2 = the second. Start body 2 with Turning to the pie chart, / As for the table, / Looking at the second graph,</li>
+<li><span class="f">3. Plan B · by category across both charts:</span> only when both charts show the same countries or groups measured the same way (two tables of the same countries). Group by size: the big ones with both products in body 1, the small ones in body 2.</li>
+<li><span class="f">4. Time or no time? Ask it for each chart:</span> it decides the language and the tense, not the grouping. With years: trends, from … to, past simple. Without years: comparisons only; past simple if a year is given, present simple if not. One chart with time and one without: each paragraph keeps its own chart's language.</li>
+<li><span class="f">5. Introduction:</span> name both charts: The line graph shows …, while the pie charts compare … Paraphrase; never copy the task.</li>
+<li><span class="f">6. Link the charts</span> where the data connects: This decline coincided with the spread of internet access. Never claim a cause the charts do not show (because, led to).</li>
+<li><span class="f">7. Context and order:</span> say what each figure is (the proportion of households with internet access rose, not internet rose). Keep one order in both paragraphs: largest first, or the first year's ranking, then the last year's.</li>
+<li><span class="f">8. Comparisons:</span> twice as many men as women (never double than); fifty times as much electricity per person as Bangladesh.</li>
+</ul>
+</details>
+<p class="mute" style="font-size:15px;margin:10px 0 0">Exact answers are marked straight away. Anything else is checked by AI against the lesson rules, so other correct wordings count too.</p>
+</section>
+
+<div id="tasks">
+<style>
+.task{padding:34px 0 6px}
+.task h2{font-size:clamp(22px,3.6vw,28px);font-weight:800}
+.task>p{margin:6px 0 16px;color:var(--mute)}
+.it{padding:16px 0;border-top:1px solid var(--line)}
+.q{margin:0 0 8px}.q .n{font-family:Archivo,sans-serif;font-weight:700;margin-right:8px}
+.g{margin:0 0 10px;padding:8px 12px;background:var(--soft);border-radius:8px;font-style:italic}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row{align-items:flex-start}
+.row .ans{flex:1 1 220px;display:block;min-height:48px;height:48px;padding:11px 14px;font-size:17px;line-height:1.45;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);resize:none;overflow:hidden;min-width:0}
+@media (max-width:520px){.row .ans{flex-basis:100%}}
+.it.ok .ans{border-color:var(--ink);background:var(--soft)}
+.it.shown .ans{text-decoration:line-through;text-decoration-color:var(--red)}
+.fb{margin:8px 0 0;min-height:0}.fb:empty{display:none}
+.fb .pen{font-size:24px;margin-right:6px}
+.fb .mute{display:block;font-size:15px}
+.fb .rt{display:block;margin-top:10px}.btn.retry{min-height:40px;padding:0 18px;font-size:15px}
+</style>
+</div>
+
+<section class="task" id="write">
+<style>
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 16px}.tw table{margin:0;max-width:640px}
+table{border-collapse:collapse;width:100%;max-width:520px;margin:4px 0 16px;font-size:16px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+@media (max-width:480px){th,td{padding:7px 5px;font-size:14.5px}}
+th:first-child,td:first-child{text-align:left}
+thead th{border-bottom:1.5px solid var(--ink);font-family:Archivo,sans-serif}
+.tw th{white-space:normal;vertical-align:bottom;line-height:1.25}
+textarea{width:100%;min-height:170px;padding:12px 14px;font-size:17px;line-height:1.5;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);resize:none;overflow:hidden}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.flags{margin:6px 0 0;padding-left:1.2em}.flags li{margin-bottom:6px}
+.models{margin:8px 0 0;padding-left:1.2em}.models li{margin-bottom:6px}
+.wc{font-size:14px;color:var(--mute);margin:6px 0 0}
+</style>
+<h2>Task 4 · Write your own</h2>
+<h3 style="margin:22px 0 4px">4.1 · With a time period</h3>
+<p>The line graph shows the average price of a book in three formats in one country between 2012 and 2020. The pie charts show the share of book sales for each format in 2012 and 2020. Write a <b>full report</b>: introduction, overview and two body paragraphs (about 170–220 words). Choose the plan yourself and select the key figures from both charts.</p>
+<img src="t4a.png" alt="Line graph, average price of a book (£), 2012, 2014, 2016, 2018, 2020: audiobook 15, 14, 12, 10, 9; paperback 7, 7.50, 8, 8.50, 9; e-book 6, 5, 4.50, 4.50, 5. Pie charts, share of book sales: 2012 paperback 78%, e-book 18%, audiobook 4%; 2020 paperback 58%, e-book 27%, audiobook 15%." width="960" style="display:block;width:100%;height:auto;margin:10px 0 4px">
+<label for="wta" class="mute" style="font-size:15px">Your report (saved on this device)</label>
+<textarea id="wta" autocomplete="off" autocapitalize="sentences" spellcheck="false" style="min-height:380px"></textarea>
+<p class="wc" id="wca"></p>
+<div class="acts"><button class="btn" id="wchka" type="button">Check with AI</button><button class="btn ghost" id="wmoda" type="button">Show model answers</button><button class="btn ghost" id="wcopya" type="button">Copy my report</button></div>
+<div id="wfba" aria-live="polite"></div>
+<div id="wmodsa" hidden>
+<p class="pen" style="font-size:24px;margin:12px 0 0">Model answers</p>
+<ul class="models">
+<li><b>Introduction</b><br>The line graph compares the average cost of buying a paperback, an e-book and an audiobook in one country from 2012 to 2020, while the pie charts show how book sales were divided between these formats in 2012 and 2020.</li>
+<li><b>Overview</b><br>Overall, audiobooks became much cheaper over the period and paperbacks gradually more expensive, while e-books remained the cheapest format throughout. Paperbacks accounted for most sales in both years, although their share fell as e-books and especially audiobooks gained ground.</li>
+<li><b>Body paragraph 1</b><br>In 2012, an audiobook cost £15 on average, more than twice the price of a paperback (£7) or an e-book (£6). The price of audiobooks then fell steadily, to £9 in 2020, the same as the average paperback, which had become gradually more expensive. E-book prices dipped to £4.50 in 2016 and stayed at that level until 2018, before recovering slightly to £5, still the lowest of the three.</li>
+<li><b>Body paragraph 2</b><br>Turning to the pie charts, paperbacks made up 78% of book sales in 2012, compared with 18% for e-books and just 4% for audiobooks. By 2020, the share of paperbacks had fallen by 20 percentage points to 58%. E-books increased their share to 27%, while audiobooks almost quadrupled theirs, to 15%, a rise that coincided with their falling price.</li>
+</ul>
+<p class="mute" style="font-size:15px">Plan A: one paragraph per chart. Body 1 follows the 2012 price ranking (audiobook, paperback, e-book); body 2 follows the sales ranking (paperback, e-book, audiobook) and links back to the graph in its last sentence.</p>
+</div>
+<h3 style="margin:22px 0 4px">4.2 · Without a time period</h3>
+<p>The table below shows the population of four cities and the average amount of water each resident uses per day. The pie chart shows how household water is used in one of these cities, Riverton. Write a <b>full report</b>: introduction, overview and two body paragraphs (about 170–220 words). Choose the plan yourself and select the key figures from both charts.</p>
+<p style="margin:6px 0 2px"><b>Four cities: population and daily water use</b></p>
+<div class="tw"><table>
+<thead><tr><th></th><th>Population</th><th>Water use per person per day</th></tr></thead>
+<tbody><tr><td>Oakdale</td><td>0.4 million</td><td>210 litres</td></tr><tr><td>Riverton</td><td>1.2 million</td><td>160 litres</td></tr><tr><td>Hillcrest</td><td>0.8 million</td><td>145 litres</td></tr><tr><td>Marsh Bay</td><td>2.5 million</td><td>120 litres</td></tr></tbody>
+</table></div>
+<img src="t4b.png" alt="Table: Oakdale population 0.4 million, 210 litres per person per day; Riverton 1.2 million, 160 litres; Hillcrest 0.8 million, 145 litres; Marsh Bay 2.5 million, 120 litres. Pie chart, how water is used in Riverton's homes: shower and bath 34%, toilet 30%, washing machine 14%, kitchen tap 12%, garden 6%, other 4%." width="960" style="display:block;width:100%;height:auto;margin:10px 0 4px">
+<label for="wtb" class="mute" style="font-size:15px">Your report (saved on this device)</label>
+<textarea id="wtb" autocomplete="off" autocapitalize="sentences" spellcheck="false" style="min-height:380px"></textarea>
+<p class="wc" id="wcb"></p>
+<div class="acts"><button class="btn" id="wchkb" type="button">Check with AI</button><button class="btn ghost" id="wmodb" type="button">Show model answers</button><button class="btn ghost" id="wcopyb" type="button">Copy my report</button></div>
+<div id="wfbb" aria-live="polite"></div>
+<div id="wmodsb" hidden>
+<p class="pen" style="font-size:24px;margin:12px 0 0">Model answers</p>
+<ul class="models">
+<li><b>Introduction</b><br>The table compares four cities in terms of their populations and daily water consumption per person, while the pie chart breaks down household water use in Riverton.</li>
+<li><b>Overview</b><br>Overall, residents of Oakdale, the smallest city, use the most water per day, and those of Marsh Bay, the largest, use the least. In Riverton's homes, showers, baths and toilets account for most of the water used.</li>
+<li><b>Body paragraph 1</b><br>Daily water use per person is highest in Oakdale, where the 0.4 million residents use an average of 210 litres each. The figures for Riverton (1.2 million people) and Hillcrest (0.8 million) are lower, at 160 and 145 litres respectively, while Marsh Bay, the largest city with 2.5 million inhabitants, has the lowest consumption, at 120 litres per person, more than 40% less than in Oakdale.</li>
+<li><b>Body paragraph 2</b><br>Turning to the pie chart, showers and baths account for the largest share of household water in Riverton, at 34%, closely followed by toilet flushing (30%). Washing machines and kitchen taps use 14% and 12% respectively, while gardens take up just 6%, with the remaining 4% used for other purposes.</li>
+</ul>
+<p class="mute" style="font-size:15px">Plan A: one paragraph per chart. No year is given, so the present simple. Both paragraphs go from the largest figure to the smallest.</p>
+</div>
+</section>
+
+<section class="task" id="results">
+<style>
+.score{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px}
+.big{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(56px,12vw,84px);line-height:1}
+.score .pen{font-size:34px;display:inline-block;transform:rotate(-5deg)}
+#nm{width:100%;max-width:340px;height:48px;padding:0 14px;font-size:17px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);margin-top:6px}
+</style>
+<h2>Results</h2>
+<div class="score" style="margin-top:14px"><span class="big" id="rs"></span><span class="pen" id="rm"></span></div>
+<p id="rmsg"></p>
+<label for="nm" style="display:block;font-weight:700;margin-top:10px">Your name <span class="mute" style="font-weight:400">(optional, added to your result)</span></label>
+<input id="nm" type="text" autocomplete="name" maxlength="40">
+<div class="acts"><button class="btn" id="copy" type="button">Copy my result</button><button class="btn ghost" id="reset" type="button">Start again</button></div>
+<p id="res" class="mute" style="font-size:15px;margin:0 0 40px"></p>
+</section>
+
+</main>
+<footer class="foot">
+<style>.foot{background:var(--band);color:#f4f5f7;padding:clamp(28px,5vw,44px) 0;margin-top:24px}.foot .wm{color:inherit;text-decoration:none;display:inline-block;margin-bottom:12px}.foot p{margin:4px 0;color:#b6bdc6;font-size:15px}.foot p a{color:#f4f5f7;text-underline-offset:3px}</style>
+<div class="wrap">
+<a class="wm" href="https://www.multilevelmks.uz" target="_blank" rel="noopener">Multi Level <b>MKS</b></a>
+<p>IELTS and CEFR exam preparation by Mukhammeddiyar&nbsp;Maksetov</p>
+<p><a href="https://www.multilevelmks.uz" target="_blank" rel="noopener">www.multilevelmks.uz</a> · <a href="https://t.me/multilevelmks" target="_blank" rel="noopener">Telegram: @multilevelmks</a></p>
+</div>
+</footer>
+
+<script>
+{
+const ADVS={dramatically:"dramatic",significantly:"significant",considerably:"considerable",noticeably:"noticeable",markedly:"marked",slightly:"slight",minimally:"minimal",negligibly:"negligible",marginally:"marginal",gradually:"gradual",steadily:"steady",consistently:"consistent",wildly:"wild",mildly:"mild"};
+const ADV=Object.keys(ADVS).join("|"),ADJ=Object.values(ADVS).join("|");
+const BIGV="dramatically|significantly|considerably|noticeably|markedly|notably|sharply|substantially",SMALLV="slightly|minimally|negligibly|marginally",RATEV="gradually|steadily|consistently";
+const BIGA="dramatic|significant|considerable|noticeable|marked|sharp|substantial",SMALLA="slight|minimal|negligible|marginal";
+const NOUN="increase|rise|growth|improvement|decrease|fall|drop|decline|reduction|fluctuation|recovery";
+const SEE="(?:saw|witnessed|underwent|experienced|sees|witnesses|undergoes|experiences|has seen|has witnessed|has undergone|has experienced)";
+const A=(s,a,n,t="")=>`^${s} ${SEE} an? ${a} (?:${n})${t}$`;
+const B=(s,a,n,t="")=>`^there (?:was|is|has been) an? ${a} (?:${n}) in ${s}${t}$`;
+const C=(s,a,n,t="")=>`^an? ${a} (?:${n}) (?:was|is|has been) (?:seen|observed) in ${s}${t}$`;
+const W="(?:\\w+ly )?";
+const UP="(?:rose|increased|grew|climbed|saw an? (?:rise|increase))";
+const DN="(?:fell|dropped|declined|decreased|saw an? (?:slight )?(?:fall|drop|decline|decrease))";
+const GAP="(?:disparity|discrepancy|gap|difference)";
+const SLT="(?:slight|small|marginal|minimal)";
+const T=[
+{h:"Task 1 · Choose the plan",d:"Type the plan: one per chart, or by category.",items:[
+{"q": "Line graph: number of cars sold in one country, 2000–2020. Line graph: average price of a new car, 2000–2020.", "ans": "one per chart", "acc": ["^(?:plan )?(?:a )?(?:one (?:body )?paragraph (?:per|for each|for every|for one) chart|one per chart|one for each chart|by charts?|chart by chart|each chart (?:in )?(?:its own|a separate) paragraph|separately)$", "^(?:plan )?a$"]},
+{"q": "Two tables of the same six countries: coffee sales and tea sales, 2010 and 2020. In both tables, Brazil and Japan are far bigger than the other four.", "ans": "by category", "x": "Body 1: Brazil and Japan (both drinks). Body 2: the four small markets.", "acc": ["^(?:plan )?(?:b )?by (?:category|categories|country|countries|size|groups?|producers?|markets?)(?: across both (?:charts|tables))?$", "^(?:plan )?b$", "^(?:the )?(?:big|large|biggest|largest)(?: ones| markets| countries)? (?:and|then|vs|versus) (?:the )?(?:small|smaller|rest)(?: ones| markets| countries)?$"], "near": [["^(?:plan )?(?:a )?(?:one (?:body )?paragraph (?:per|for each) chart|one per chart|by charts?|chart by chart)$", "Possible, but both tables have the same countries and the same two dominate both: group by category (the big markets, then the small ones)."]]},
+{"q": "Line graph: global plastic production, 1950–2020. Table: plastic waste per person in four countries, 2020.", "ans": "one per chart", "x": "One chart has years, the other doesn't: each paragraph keeps its own chart's language.", "acc": ["^(?:plan )?(?:a )?(?:one (?:body )?paragraph (?:per|for each|for every|for one) chart|one per chart|one for each chart|by charts?|chart by chart|each chart (?:in )?(?:its own|a separate) paragraph|separately)$", "^(?:plan )?a$"]},
+{"q": "Bar chart: reasons for travel in 2015 (%). Pie chart: main transport problems in 2015 (%).", "ans": "one per chart", "acc": ["^(?:plan )?(?:a )?(?:one (?:body )?paragraph (?:per|for each|for every|for one) chart|one per chart|one for each chart|by charts?|chart by chart|each chart (?:in )?(?:its own|a separate) paragraph|separately)$", "^(?:plan )?a$"]},
+{"q": "Pie chart: how students travel to school. Bar chart: average journey time for each way of travelling.", "ans": "one per chart", "acc": ["^(?:plan )?(?:a )?(?:one (?:body )?paragraph (?:per|for each|for every|for one) chart|one per chart|one for each chart|by charts?|chart by chart|each chart (?:in )?(?:its own|a separate) paragraph|separately)$", "^(?:plan )?a$"]},
+{"q": "Two tables of the same five countries: wheat and rice production (million tonnes), 2000 and 2020. China and India are by far the largest producers in both; the other three are small.", "ans": "by category", "x": "Body 1: China and India (wheat and rice). Body 2: the three small producers.", "acc": ["^(?:plan )?(?:b )?by (?:category|categories|country|countries|size|groups?|producers?|markets?)(?: across both (?:charts|tables))?$", "^(?:plan )?b$", "^(?:the )?(?:big|large|biggest|largest)(?: ones| markets| countries)? (?:and|then|vs|versus) (?:the )?(?:small|smaller|rest)(?: ones| markets| countries)?$"], "near": [["^(?:plan )?(?:a )?(?:one (?:body )?paragraph (?:per|for each) chart|one per chart|by charts?|chart by chart)$", "Possible, but both tables have the same countries and the same two dominate both: group by category (the big markets, then the small ones)."]]}
+]},
+{h:"Task 2 · Introduction, overview and linking",d:"One sentence each. Checked by AI: does it do the job, and is it accurate and grammatical?",items:[
+{"q": "Write the introduction (one sentence, both charts). Task: The bar chart shows the number of visitors to four museums in 2019. The pie chart shows the age groups of those visitors.", "ans": "The bar chart compares how many people visited four museums in 2019, while the pie chart shows the age profile of these visitors.", "x": "Name both charts in one sentence and change the wording (compares how many people visited; the age profile).", "acc": []},
+{"q": "Overview, second sentence. First sentence: 'Overall, monthly spending on streaming rose steadily.' Now give the main feature of the subscribers graph: video always had the most subscribers; online gaming grew the fastest.", "ans": "Video streaming had the most subscribers throughout, while online gaming subscriptions grew the most dramatically.", "acc": []},
+{"q": "This overview covers only one chart. Rewrite it so it gives one main feature from each: 'Overall, commuting was by far the most common reason for cycling, followed by exercise and shopping.' (Pie chart: traffic danger was the problem cyclists mentioned most.)", "ans": "Overall, commuting was by far the most common reason for cycling, and danger from traffic was the problem that cyclists mentioned most often.", "acc": []},
+{"q": "Write the first sentence of body 2. Body 1 described the bar chart; body 2 describes the pie chart: ages of participants, 50 or over 42% · 40–49 26% · 30–39 16% · 20–29 11% · under 20 5%. Start with a linking phrase.", "ans": "Turning to the age of participants, those aged 50 or over accounted for 42% of the total.", "acc": []},
+{"q": "Tense. Graph: letters posted per person, 1990–2020. Bar chart, no year: why people of different ages use libraries. Which tense for each, and why?", "ans": "Past simple for the graph, because the years are finished; present simple for the bar chart, because it gives no year.", "acc": []},
+{"q": "Order. Body 1 described the courses from the most popular to the least: language, painting, drama, sculpture. Body 2 covers the pie chart: 20–29 11% · 50 or over 42% · under 20 5% · 30–39 16% · 40–49 26%. In what order should body 2 describe the age groups, and why?", "ans": "50 or over, 40–49, 30–39, 20–29, under 20: from the largest share to the smallest, the same logic as body 1.", "acc": []},
+{"q": "Link the charts. Two graphs, 1990–2020: the proportion of households with internet access rose from 0% to 96%; letters posted per person fell from 310 to 75. Write one sentence that links the two trends without claiming a cause.", "ans": "This decline in letter writing coincided with the rapid spread of internet access.", "x": "Coincided with links the trends. Because or led to would claim a cause the charts do not show.", "acc": []}
+]},
+{h:"Task 3 · Fix the sentence",d:"Each sentence has one mistake: context, linking, tense, a comparison or a figure in the overview. Type the whole sentence correctly.",items:[
+{"q": "Households with internet access: 30% (2000) → 96% (2020).", "g": "Internet rose from 30% to 96%.", "ans": "The proportion of households with internet access rose from 30% to 96%.", "x": "Internet did not rise; the proportion of households with internet access did. Also correct: The figure for internet access rose…", "s": 1, "acc": ["^the (?:proportion|percentage|share) of (?:households|homes) (?:with|that had|having) (?:an )?internet(?: access| connection)? (?:rose|increased|grew|climbed) from 30%(?: in 2000)? to 96%(?: in 2020)?$", "^the figure for internet access (?:rose|increased|grew|climbed) from 30%(?: in 2000)? to 96%(?: in 2020)?$"], "near": [["^internet (?:access )?(?:rose|increased|grew|climbed)", "Say what rose (Lesson 3): the proportion of households with internet access."]]},
+{"q": "Average household size in Kenya: 5.9 people (1970) → 3.9 (2020).", "g": "Kenya fell by two people to 3.9.", "ans": "The average household size in Kenya fell by two people to 3.9.", "x": "Kenya did not fall; its average household size did.", "s": 1, "acc": ["^(?:the )?average (?:household size|size of (?:a )?households?|number of people per household) in kenya (?:fell|dropped|decreased|declined) by two(?: people)? to 3.9(?: people)?$", "^(?:the )?figure for kenya (?:fell|dropped|decreased|declined) by two(?: people)? to 3.9(?: people)?$", "^(?:the )?average kenyan household (?:fell|dropped|shrank|decreased) by two(?: people)? to 3.9(?: people)?$"]},
+{"q": "The first sentence of body 2, after a paragraph about the bar chart.", "g": "Second, the pie chart, traffic danger was the main problem for 38% of cyclists.", "ans": "Turning to the pie chart, traffic danger was the main problem for 38% of cyclists.", "x": "Turning to, As for or Looking at moves the reader to the second chart. 'Second, the pie chart,' is not a sentence opener.", "s": 1, "acc": ["^(?:turning to|as for|looking at|regarding|as regards|with regard to|in terms of|moving on to) the pie chart traffic danger was the main (?:problem|concern) for 38% of (?:cyclists|riders)$"]},
+{"q": "Bar chart with no year: main reasons for using a library, by age group.", "g": "Three quarters of library users under 18 went for study or work.", "ans": "Three quarters of library users under 18 go for study or work.", "x": "The chart gives no year, so use the present simple.", "s": 1, "acc": ["^(?:three quarters|75%) of (?:library users|users|people|those) (?:aged )?under 18 (?:go|go to (?:the )?librar(?:y|ies)|use (?:the )?librar(?:y|ies)|visit (?:the )?librar(?:y|ies)) for study or work$"]},
+{"q": "Electricity use per person in 2020: Norway 23,000 kWh; Bangladesh 450 kWh.", "g": "Norway used 50 times more than Bangladesh.", "ans": "Norway used over fifty times as much electricity per person as Bangladesh.", "x": "Times as much … as, and say what was used: electricity per person. 23,000 ÷ 450 = 51, so over fifty.", "s": 1, "acc": ["^(?:people in )?norway used (?:over |more than |about |around |roughly |nearly |almost )?(?:fifty|50) times as much electricity(?: per person)? as (?:people in )?bangladesh$", "^electricity use per person in norway was (?:over |more than |about |around |roughly )?(?:fifty|50) times (?:the figure for|that (?:of|in)|as high as (?:in|that in)) bangladesh$"]},
+{"q": "Two graphs: the proportion of households with internet access rose; the number of letters posted fell over the same years.", "g": "Letters fell because people got internet access.", "ans": "The fall in the number of letters coincided with the spread of internet access.", "x": "The charts show two trends at the same time, not a cause. Coincided with links them honestly.", "s": 1, "acc": ["^the (?:fall|decline|drop|decrease) in (?:the number of )?letters(?: posted)? coincided with the (?:rise|increase|spread|growth) (?:of|in) internet access$", "^the (?:fall|decline|drop|decrease) in letter writing coincided with the (?:rise|increase|spread|growth) (?:of|in) internet access$", "^(?:the number of letters(?: posted)?|letter writing) (?:fell|declined|dropped) at the same time as internet access (?:rose|spread|grew|increased)$"]},
+{"q": "Sculpture course: 10 men, 5 women.", "g": "In sculpture, the number of men was double than women.", "ans": "Sculpture attracted twice as many men as women.", "x": "Twice as many … as. 'Double than' is not English.", "s": 1, "acc": ["^sculpture (?:attracted|had) twice as many men as women$", "^(?:in sculpture )?there were twice as many men as women(?: (?:in|on) (?:the )?sculpture(?: course)?)?$", "^(?:in sculpture )?the number of men was (?:double|twice) (?:that of|the number of) women$", "^(?:the )?sculpture(?: course)? attracted twice as many men as women$"]},
+{"q": "An overview sentence.", "g": "Overall, commuting was the main reason for cycling, at 41%, and traffic danger was the main problem, at 38%.", "ans": "Overall, commuting was the main reason for cycling, and traffic danger was the main problem.", "x": "No figures in the overview: they go in the body paragraphs.", "s": 1, "acc": ["^overall commuting was (?:by far )?the (?:main|most common) reason for cycling(?: in 2022)? and (?:danger from traffic|traffic danger) was the (?:main|biggest|most common) problem(?: (?:for|that) cyclists(?: (?:mentioned|reported)(?: most often)?)?)?$"]},
+{"q": "Organic milk sales in Germany: €85 million (2012) → €390 million (2022).", "g": "Germany saw a dramatic increase to €390 million.", "ans": "Germany saw a dramatic increase in organic milk sales, to €390 million.", "x": "An increase in what? Name it. Also correct: Organic milk sales in Germany saw a dramatic increase…", "s": 1, "acc": ["^germany saw a dramatic (?:increase|rise) in (?:(?:its )?sales of organic milk|organic milk sales|spending on organic milk)(?: sales)? to €?390 million$", "^(?:sales of organic milk in germany|organic milk sales in germany|spending on organic milk in germany|the figure for germany) saw a dramatic (?:increase|rise) to €?390 million$"]}
+]}
+];
+
+const norm=s=>s.toLowerCase().replace(/[‘’`´]/g,"'").replace(/[“”]/g,'"').replace(/\$/g,"").replace(/\bdollars?\b/g,"").replace(/,/g,"").replace(/[.!?;:]+\s*$/,"").replace(/\s+/g," ").trim();
+const DET=[
+[new RegExp(`\\b(${ADV}) (${NOUN})\\b`),m=>`Before a noun, use the adjective: "${ADVS[m[1]]}", not "${m[1]}".`],
+[new RegExp(`\\b(?:saw|witnessed|underwent|experienced|sees|witnesses|undergoes|experiences|there was|there is) (?:${ADJ}) (?:${NOUN})\\b`),()=>"Add the article: a/an + adjective + noun."],
+[new RegExp(`(?:^|[.!?] )(?:${ADJ}) (?:${NOUN}) (?:was|is) (?:seen|observed)`),()=>"Start with the article: A/An + adjective + noun."],
+[new RegExp(`\\b(${NOUN}) (${ADJ})\\b`),m=>`Put the adjective before the noun: "a ${m[2]} ${m[1]}".`],
+[/\b(?:doubled|halved|doubles|halves|double|halve) (?:\w+ly)\b/,()=>"Don't use adverbs with double or halve."],
+[/\b(?:a|an) (remain stable|level off|levelling off|leveling off|go up|go down|going up|going down)\b/,m=>`"${m[1]}" isn't used as a noun. Say "a period of stability", or use it as a verb.`],
+[/\ba (increase|improvement)\b/,m=>`Use "an" before a vowel sound: "an ${m[1]}".`],
+[new RegExp(`\\ban (?:${ADJ}|rise|fall|drop|decline|growth|fluctuation|recovery|reduction|decrease|period)\\b`),()=>`Use "a" before a consonant sound.`]
+];
+const ING={visited:"visiting",studied:"studying",travelled:"travelling",traveled:"traveling",worked:"working",used:"using",lived:"living"};
+const cap=w=>w.replace(/\b\w/g,c=>c.toUpperCase());
+DET.unshift(
+[/(?<!\b(?:in|by|from|of|for|than|and) )\b(argentina|australia|thailand|city [abc])(?:'s)? (?:increased|rose|decreased|fell|declined|dropped|grew|went up|went down|doubled|halved|fluctuated)\b(?! (?:its|their|car|more|fewer))/,m=>`${cap(m[1])} didn't change by itself. Say what changed, for example: the number of cars made in ${cap(m[1])}.`],
+[/\bthe number of (water|oil|sugar|coffee|electricity|money|rice|food|meat|energy|gas)\b/,m=>`${cap(m[1])} is uncountable: the amount of ${m[1]}.`],
+[/\bthe amount of (cars|people|tourists|students|conferences|visitors|books|houses|workers|men|women)\b/,m=>`${cap(m[1])} are countable: the number of ${m[1]}.`],
+[/\b(people|students|tourists|visitors|workers|men|women|children) which\b/,m=>`Use who for people: ${m[1]} who.`],
+[/\b(?:which|that) (manufactured|produced|held|eaten|allocated|exported|imported|sold|built)\b/,m=>`This is passive, so it needs was/were: which were ${m[1]}.`],
+[/\bcars (?:which|that) was\b/,()=>"Cars are plural: which were."],
+[/\b(?:visited|visiting|in|at|to) museum\b/,()=>"Add an article: the museum (or a museum)."],
+[/\bbetween years\b/,()=>"Say between 2000 and 2001, or between the years 2000 and 2001."],
+[/\bwater (?:which|that) were\b/,()=>"Water is uncountable: which was."],
+[/\bthe number of (people|students|tourists|visitors|workers) (visited|studied|travelled|traveled|worked|used|lived)\b/,m=>`People do this action, so the short form uses -ing: ${m[1]} ${ING[m[2]]}.`],
+[/\bthe (?:number|amount) of (?:\w+ )?(?:women|men|students|people)? ?(?:\w+ )?(?:rose|fell|increased|decreased) from \d+% /,()=>"With percentages use the proportion of or the percentage of."]
+);
+DET.unshift(
+[/\bafter which (?:rose|fell|increased|decreased|dropped|improved|declined|grew|saw|was|reached)\b/,()=>"After which needs a full clause with its own subject: after which it…"],
+[/\b(?:after|before|despite) (?:rose|fell|increased|decreased|dropped|declined|grew|climbed|rise|fall|increase|decrease)\b/,()=>"After, before and despite need an -ing form or adjective + noun: after rising, after a rise."],
+[/\bthe figure that then\b/,()=>"Use a figure that then…, not the figure."],
+[/\bthis was followed by (?:rose|fell|increased|decreased|dropped|declined)\b/,()=>"After followed by you need a noun: this was followed by a rise."]
+);
+DET.unshift(
+[/\bshowed increases (?!in\b)/,()=>"Say showed increases in their …"],
+[/\bmore pronounce\b/,()=>"The word is pronounced."],
+[/\bit's (?:trajectory|peak)\b/,()=>"Its (no apostrophe) means belonging to it: its trajectory."],
+[/\d \d{3}\b/,()=>"No space inside a number: 245,264."],
+[/\bmore than (argentina|thailand|australia|portugal|spain|peru|kenya)\b/,m=>`Compare like with like: more than those produced in ${m[1].replace(/\b\w/,c=>c.toUpperCase())}, not more than the country.`],
+[/\bstaggering \d{1,3}(?: |$)(?!(?:million|billion|thousand))/,()=>"Staggering is only for very big numbers."]
+);
+DET.unshift(
+[/\bthe (?:city|cities) [a-c]\b/,()=>"Named places take no the: City A, Cities A and B."],
+[/\breversal changes?\b/,()=>"Reversal is a noun and can't describe changes. Say opposite trends."],
+[/\bnoticeably (?:small|low) (?:numbers|figures)\b/,()=>"You're comparing, so use the comparative: noticeably smaller."],
+[/\bbuck(?:ed|s)? a trend\b/,()=>"The phrase is bucked the trend."],
+[/\bincreases in figure\b/,()=>"Say increases in figures."],
+[/\bshowed increase in\b/,()=>"Say showed increases in figures."]
+);
+DET.unshift(
+[/\bwhat stands out\b/,()=>"Don't open with What stands out from the graph is that. Start with Overall."],
+[/\bvarious degrees?\b|\bvarying degree\b/,()=>"The phrase is of varying degrees."],
+[/\balbeit (?!at )/,()=>"The phrase is albeit at varying rates."],
+[/\bfollowed (?:a )?similar (?:upward|downward)(?! (?:patterns?|trends?))/,()=>"Finish the phrase: followed similar upward/downward patterns."],
+[/\bin books sales\b/,()=>"Say book sales, not books sales."],
+[/\binteresting\b/,()=>"An overview doesn't need interesting details, just the general trends."]
+);
+DET.unshift(
+[/\bmore (?:cheaper|higher|lower|bigger|smaller|larger|greater)\b/,()=>"Don't put more before a comparative that already ends in -er."],
+[/\btwice (?:more|much more) (\w+) than\b/,()=>"Use twice as \u2026 as: twice as expensive as."],
+[/\bnot as (\w+) than\b/,()=>"As \u2026 as, never as \u2026 than."],
+[/\bwith respectively\b/,()=>"Before figures, use the adjective: with respective figures of."],
+[/\bcompared (?!to\b|with\b)/,()=>"Say compared to or compared with."],
+[/\bas opposite to\b/,()=>"The phrase is as opposed to."],
+[/\bfollowed (?:close|distant) by\b/,()=>"Use the adverb: followed closely by / followed distantly by."],
+[/\b(\d+)% (men|women|students|people|commuters|households|workers)\b/,()=>"Say 25% of men, with of."],
+[/\b(\d+) ?(?:mln|millions)\b/,()=>"Write 2 million (or $2 million), never mln or millions after a number."],
+[/\bconsiderably (expensive|popular|cheap)\b/,()=>"Add the comparative: considerably more expensive, considerably cheaper."]
+);
+DET.unshift(
+[/\bover a half\b/,()=>"Say over half, without a."],
+[/\bthe number of\b(?=[^.]*%)/,()=>"With percentages, use the proportion of or the percentage of, not the number of."],
+[/\bamounted (?!to\b)/,()=>"The verb is amounted to."],
+[/\baged \d+ ?(?:-|–|to) ?\d+ years old\b/,()=>"Say aged 40\u201359, or 40\u201359 years old, not both."],
+[/\boutlay (?:of|for)\b/,()=>"The phrase is outlay on."],
+[/\d %/,()=>"No space before %: 42.2%."],
+[/%[^.]*\bwho completed the survey was\b/,()=>"X% of the students is plural: were."],
+[/\bthe number of (?:full-time|part-time) students\b/,()=>"The chart gives percentages: the proportion of full-time students."],
+[/\bthe majority of [^.]*\((?:[1-4]?\d)(?:\.\d)?%\)/,()=>"The majority means more than half. Under 50% is the largest share."]
+);
+DET.unshift(
+[/\bfigures? (?:was|were) (?:\w+ )?(?:less|more)\b/,()=>"A figure is higher or lower, not more or less."],
+[/\b(?<!compared )(?<!along )with \d+(?:\.\d+)?%(?! of)/,()=>"Before a figure, use at: at 9.3%."],
+[/\bthe oldest population\b/,()=>"Say the oldest age group."],
+[/\b(?:was|were) (?:slightly|considerably|much|far|significantly|a little|marginally) (?:less|more)\b(?! (?:common|popular|likely|frequent|important|significant|widespread|used|expensive)\b)/,()=>"A figure is higher or lower, not more or less."],
+[/\bthe number of\b(?=.*\d%)/,()=>"With percentages, use the proportion of or the percentage of, not the number of."],
+[/\b(?:5|12)(?:-|–| to )(?:11|17) age (?:group|bracket|category|range) \S+ of (?:women|men)\b/,()=>"For children, use girls and boys."],
+[/\b(?:bigger|smaller|higher|lower) numbers\b/,()=>"These are percentages: figures or proportions, not numbers."],
+[/\b(?:women|men) aged (?:5|12)\b/,()=>"For children, use girls and boys."],
+[/\b(?:girls|boys) aged (?:18|35|55)\b/,()=>"For adults, use women and men."],
+[/\bage (?:bracket|group|category|range) which \d/,()=>"Say in which (or where)."],
+[/\bthe youngest age groups\b/,()=>"The youngest is one group: the youngest age group, or the two youngest age groups."]
+);
+DET.unshift(
+[/\b(?:accounted|made) up for\b/,()=>"Account for, or make up, without for."],
+[/\baccounted (?!for\b)\d/,()=>"The verb is accounted for."]
+);
+DET.unshift(
+[/\b\d{1,3}\.\d{3}(?:\.\d{3})*\b(?![.%])/,()=>"Use commas in large numbers: 222,000, not 222.000."],
+[/\b\d+(?:\.\d+)? millions\b/,()=>"After a number: million, not millions."],
+[/\b\d+ thousands\b/,()=>"Write 820,000 or 820 thousand, not 820 thousands."],
+[/\breached to\b/,()=>"Reached, without to."],
+[/\b(?:consume|consumes|consumed|eat|eats|ate) 0\b/,()=>"For a zero, say: do not eat any \u2026 at all."],
+[/^(?:the uk|germany|canada|australia|france|italy|norway|the netherlands|vienna|lyon|oslo|porto|kraków|valencia)(?: also)? (?:grew|rose|increased|fell|dropped|decreased|declined|doubled)\b/,()=>"Give context: the number of \u2026 in Canada grew, not Canada grew."],
+[/\b(?:germany|canada|australia|the uk|france|italy|norway|the netherlands) saw (?:a|an|the) (?:\w+ )?(?:increase|rise|fall|drop|growth)(?! in)\b/,()=>"An increase in what? Name it: \u2026the smallest increase in student numbers."]
+);
+DET.unshift(
+[/^internet (?:access )?(?:rose|increased|grew|climbed)\b/,()=>"Say what rose: the proportion of households with internet access."],
+[/\bdouble than\b/,()=>"Twice as many \u2026 as, not double than."],
+[/\btimes more than\b/,()=>"Use times as much (or many) \u2026 as: fifty times as much electricity as."],
+[/\b(?:rose|fell|increased|decreased|declined|dropped|grew)\b.*\bbecause\b|\b(?:led to|caused)\b/,()=>"Do the charts show a cause? If not, link the trends with coincided with."],
+[/^(?:second|secondly|the second chart),? the (?:pie chart|table|graph|bar chart)\b/,()=>"Start body 2 with Turning to the pie chart, / As for the table, / Looking at the second graph,"],
+[/^(?:kenya|japan|brazil|egypt|india|norway|bangladesh|croatia|greece|germany|france|austria|denmark|belgium)(?: also)? (?:grew|rose|increased|fell|dropped|decreased|declined|doubled)\b/,()=>"Give context: the average household size in Kenya fell, not Kenya fell."]
+);
+const detect=(n,all)=>{const out=[];for(const [re,f] of DET){const g=new RegExp(re.source,"g");let m;while((m=g.exec(n))){const s=f(m);if(!out.includes(s))out.push(s);if(!all)return out}}return out};
+
+const items=[];T.forEach((t,ti)=>t.items.forEach((it,ii)=>{it.id=`${ti+1}.${ii+1}`;it.re=it.acc.map(r=>new RegExp(r));it.nr=(it.near||[]).map(([r,m])=>[new RegExp(r),m]);items.push(it)}));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/\\"/g,'"').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+$("tot").textContent=items.length;
+$("tasks").insertAdjacentHTML("beforeend",T.map(t=>`<section class="task"><h2>${esc(t.h)}</h2><p>${esc(t.d)}</p>${t.items.map(it=>`<div class="it" data-id="${it.id}">${it.q?`<p class="q"><span class="n">${it.id}</span>${md(it.q)}</p>`:`<p class="q"><span class="n">${it.id}</span></p>`}${it.g?`<p class="g">${esc(it.g)}</p>`:""}<div class="row"><textarea class="ans" rows="1" aria-label="Answer ${it.id}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></textarea><button class="btn chk" type="button">Check</button></div><p class="fb" aria-live="polite"></p></div>`).join("")}</section>`).join(""));
+
+const KEY="mks-mixed-charts-v1";
+let st={v:{},s:{},f:{},h:{},w:"",n:""};
+try{const raw=localStorage.getItem(KEY);if(raw)st=Object.assign(st,JSON.parse(raw))}catch(e){}
+st.f=st.f||{};st.h=st.h||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const byId=id=>items.find(x=>x.id===id);
+const el=id=>document.querySelector(`.it[data-id="${id}"]`);
+
+function paint(id){
+  const it=byId(id),d=el(id),inp=d.querySelector(".ans"),b=d.querySelector(".chk"),fb=d.querySelector(".fb"),s=st.s[id];
+  d.classList.toggle("ok",s==="ok");d.classList.toggle("shown",s==="shown");
+  inp.readOnly=s==="ok"||s==="shown";b.hidden=inp.readOnly;
+  if(s==="ok"){const f=st.f[id],same=!it.g||norm(st.v[id]||"")===norm(it.ans);fb.innerHTML=`<span class="pen">✓</span>${f&&f[0]&&/^\W*(?:\w+\W+){0,4}?(?:correct|well done|right|good|great|yes|exactly)\b/i.test(f[0])?esc(f[0]):"Correct."+(f&&f[0]?" "+esc(f[0]):"")}${f&&f[1]?`<span class="mute">More natural: ${esc(f[1])}</span>`:same?"":`<span class="mute">Model answer: ${esc(it.ans)}</span>`}${it.x?`<span class="mute">${esc(it.x)}</span>`:""}`}
+  else if(s==="shown"){fb.innerHTML=`<span class="pen">✗</span>Answer: <b>${esc(it.ans)}</b>${it.x?`<span class="mute">${esc(it.x)}</span>`:""}`}
+}
+const API="https://sbrxhhtroqyzbyvmfkvo.supabase.co/functions/v1/check-answer",LESSON="mix";
+async function ai(body){
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),25000);
+  try{const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(Object.assign({code:window.mksCode?window.mksCode():""},body)),signal:ctl.signal});
+    const j=await r.json().catch(()=>null);if(r.status===401&&window.mksGate)window.mksGate.lock();return r.ok&&j?j:{error:(j&&j.error)||"http"}}
+  catch(e){return {error:"network"}}finally{clearTimeout(t)}
+}
+const offNote=e=>e==="code"?"Enter the access code to use AI checking.":e==="limit"?"Today's AI checks are used up, so this was checked offline.":"The AI checker isn't available right now, so this was checked offline.";
+async function check(id){
+  const it=byId(id),d=el(id),inp=d.querySelector(".ans"),b=d.querySelector(".chk"),fb=d.querySelector(".fb"),raw=inp.value,n=norm(raw);
+  if(st.s[id]||d.dataset.busy)return;
+  st.v[id]=raw;
+  if(!n){fb.innerHTML=`<span class="mute">Type your answer first.</span>`;return}
+  if(it.re.some(r=>r.test(n))){st.s[id]="ok";delete st.f[id];paint(id);score();save();return}
+  d.dataset.busy="1";b.disabled=true;b.textContent="Checking…";fb.innerHTML=`<span class="mute">Checking your answer…</span>`;
+  const r=await ai({lesson:LESSON,id,answer:raw});
+  delete d.dataset.busy;b.disabled=false;b.textContent="Check";
+  if(r&&r.verdict){
+    if(r.verdict==="correct"){st.s[id]="ok";st.f[id]=[r.feedback||"",r.better||""];paint(id);score();save();return}
+    fb.innerHTML=`<span class="pen">${r.verdict==="almost"?"Almost":"✗"}</span>${esc(r.feedback||"Not quite. Try again.")} <button class="link show" type="button">Show the answer</button>`;
+    save();return}
+  let msg="";for(const [rr,m] of it.nr)if(rr.test(n)){msg=m;break}
+  if(!msg&&(it.g||it.s))msg=detect(n,false)[0]||"";
+  fb.innerHTML=`<span class="pen">${msg?"Almost":"✗"}</span>${msg?esc(msg):"Not quite. Try again, or show the answer."} <button class="link show" type="button">Show the answer</button><span class="mute">${esc(offNote(r&&r.error))}</span>`;
+  save();
+}
+/*retry*/
+const paintBase=paint;
+paint=function(id){paintBase(id);const s=st.s[id];if(s!=="ok"&&s!=="shown")return;const fb=el(id).querySelector(".fb");
+  if(s==="ok"&&st.h[id])fb.insertAdjacentHTML("beforeend",`<span class="mute">You saw the answer before, so this one doesn't count in your score.</span>`);
+  fb.insertAdjacentHTML("beforeend",`<span class="rt"><button class="btn ghost retry" type="button">Try again</button></span>`)};
+function retry(id){const d=el(id),inp=d.querySelector(".ans");if(st.s[id]==="shown")st.h[id]=1;delete st.s[id];delete st.f[id];paint(id);d.querySelector(".fb").innerHTML="";inp.readOnly=false;score();save();inp.focus();fit(inp)}
+function score(){
+  const ok=items.filter(it=>st.s[it.id]==="ok"&&!st.h[it.id]).length,done=items.filter(it=>st.s[it.id]).length;
+  $("sc").textContent=ok;$("mt").style.width=`${Math.round(ok/items.length*100)}%`;
+  $("rs").textContent=`${ok}/${items.length}`;
+  $("rm").textContent=done<items.length?"In progress":ok===items.length?"Full marks!":ok>=items.length*.8?"Well done":ok>=items.length*.5?"Good start":"Keep going";
+  $("rmsg").textContent=done<items.length?`${items.length-done} question${items.length-done===1?"":"s"} still to answer. Answers you reveal don't count.`:ok>=items.length*.8?"Strong result. Look again at the answers you revealed, then do the writing task.":"Open the rules at the top, then press Start again and try once more.";
+  setRes();
+}
+function setRes(){const n=($("nm").value||"").trim();$("res").textContent=`${n?n+": ":""}${$("sc").textContent}/${items.length} on Mixed charts - two charts in one report`}
+
+$("tasks").addEventListener("click",e=>{const d=e.target.closest(".it");if(!d)return;const id=d.dataset.id;
+  if(e.target.closest(".retry"))retry(id);
+  else if(e.target.closest(".chk"))check(id);
+  else if(e.target.closest(".show")){st.v[id]=d.querySelector(".ans").value;st.s[id]="shown";paint(id);score();save()}});
+$("tasks").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList.contains("ans")){e.preventDefault();check(e.target.closest(".it").dataset.id)}});
+$("tasks").addEventListener("input",e=>{if(e.target.classList.contains("ans")){const t=e.target;if(/\n/.test(t.value))t.value=t.value.replace(/\s*\n\s*/g," ");fit(t);const id=t.closest(".it").dataset.id;if(!st.s[id]){st.v[id]=e.target.value;save()}}});
+
+const WS=["a","b"],WN={a:"4.1",b:"4.2"};
+if(!st.w||typeof st.w!=="object")st.w={};
+// answer boxes grow with the text instead of scrolling sideways
+const fit=t=>{if(!t)return;t.style.height="auto";t.style.height=(t.scrollHeight+3)+"px"};
+const fitAll=()=>{document.querySelectorAll(".ans").forEach(fit);WS.forEach(k=>fit($("wt"+k)))};
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fitAll,120)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
+const wc=k=>{const w=($("wt"+k).value.trim().match(/\S+/g)||[]).length;$("wc"+k).textContent=`${w} word${w===1?"":"s"}`};
+async function copyText(t,b,label){try{await navigator.clipboard.writeText(t);b.textContent="Copied"}catch(e){b.textContent="Copy blocked: select it by hand"}setTimeout(()=>{b.textContent=label},2200)}
+WS.forEach(k=>{const wt=$("wt"+k),fb=$("wfb"+k),btn=$("wchk"+k);
+  wt.addEventListener("input",()=>{st.w[k]=wt.value;save();wc(k);fit(wt)});
+  btn.addEventListener("click",async()=>{const raw=wt.value.trim(),n=norm(raw.replace(/\n/g," "));
+    if(!n){fb.innerHTML=`<p class="mute">Write your report first.</p>`;return}
+    if(btn.disabled)return;btn.disabled=true;btn.textContent="Checking…";fb.innerHTML=`<p class="mute">Checking your report…</p>`;
+    const r=await ai({lesson:LESSON,kind:"writing",id:k,text:raw});
+    btn.disabled=false;btn.textContent="Check with AI";
+    if(r&&Array.isArray(r.sentences)){
+      fb.innerHTML=`<ul class="flags" style="list-style:none;padding:0">${r.sentences.map(x=>`<li style="margin-bottom:12px"><span class="pen" style="font-size:24px;margin-right:6px">${x.verdict==="good"?"✓":"✗"}</span><i>${esc(x.text||"")}</i><br>${esc(x.comment||"")}</li>`).join("")}</ul>${r.task?`<p style="margin:6px 0">${esc(r.task)}</p>`:""}${r.overall?`<p class="pen" style="font-size:24px;margin:6px 0">${esc(r.overall)}</p>`:""}`;return}
+    const f=detect(n,true);
+    fb.innerHTML=(f.length?`<p class="pen" style="font-size:24px;margin:8px 0 0">Check these</p><ul class="flags">${f.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<p><span class="pen" style="font-size:24px">✓</span>No common mistakes found. Now compare with the model answers.</p>`)+`<p class="mute" style="font-size:15px">${esc(offNote(r&&r.error))}</p>`});
+  $("wmod"+k).addEventListener("click",()=>{const m=$("wmods"+k);m.hidden=!m.hidden;$("wmod"+k).textContent=m.hidden?"Show model answers":"Hide model answers"});
+  $("wcopy"+k).addEventListener("click",()=>{const n=($("nm").value||"").trim();copyText(`${n?n+", ":""}Mixed charts - two charts in one report - Task ${WN[k]}:\n${wt.value.trim()}`,$("wcopy"+k),"Copy my report")});
+});
+$("copy").addEventListener("click",()=>copyText($("res").textContent,$("copy"),"Copy my result"));
+$("nm").addEventListener("input",()=>{st.n=$("nm").value;save();setRes()});
+$("reset").addEventListener("click",()=>{st={v:{},s:{},f:{},h:{},w:st.w,n:st.n};save();load();scrollTo(0,0)});
+
+function load(){
+  for(const it of items){const d=el(it.id);d.querySelector(".ans").value=st.v[it.id]||"";d.querySelector(".fb").innerHTML="";paint(it.id)}
+  WS.forEach(k=>{$("wt"+k).value=st.w[k]||"";wc(k)});fitAll();$("nm").value=st.n||"";score();
+}
+load();
+}
+</script>
+</body>
+</html>
