@@ -293,7 +293,7 @@ DET.unshift(
 );
 DET.unshift(
 [/\bfigures? (?:was|were) (?:\w+ )?(?:less|more)\b/,()=>"A figure is higher or lower, not more or less."],
-[/\bwith \d+(?:\.\d+)?%(?! of)/,()=>"Before a figure, use at: at 9.3%."],
+[/\b(?<!compared )(?<!along )with \d+(?:\.\d+)?%(?! of)/,()=>"Before a figure, use at: at 9.3%."],
 [/\bthe oldest population\b/,()=>"Say the oldest age group."],
 [/\b(?:was|were) (?:slightly|considerably|much|far|significantly|a little|marginally) (?:less|more)\b(?! (?:common|popular|likely|frequent|important|significant|widespread|used|expensive)\b)/,()=>"A figure is higher or lower, not more or less."],
 [/\bthe number of\b(?=.*\d%)/,()=>"With percentages, use the proportion of or the percentage of, not the number of."],
