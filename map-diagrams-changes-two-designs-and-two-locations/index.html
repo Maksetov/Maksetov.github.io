@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Map diagrams - changes, two designs and two locations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clear homework sheet for IELTS learners
+   IDEA: a marked worksheet: typed answers, the teacher's red-pen ticks, crosses and margin notes
+   PICTURE: the tasks themselves, starting with task 1 under the title
+   COLOUR and TYPE: white paper, ink #14171c, red pen #d7263d; Archivo titles, Atkinson Hyperlegible body, Caveat pen marks
+   LAYOUT: dark title band, sticky score line, one 760px column, stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#14171c,#eceef1);--mute:light-dark(#5b636e,#9ba4af);--line:light-dark(#d6dae0,#2e333b);--soft:light-dark(#f3f5f7,#1a1e24);--red:light-dark(#d7263d,#ff5d70);--band:light-dark(#14171c,#08090b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+.pen{font-family:Caveat,cursive;color:var(--red);font-weight:700}
+.mute{color:var(--mute)}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:700;white-space:nowrap}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+.link{background:none;border:0;padding:0;min-height:44px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script src="/gate.js"></script>
+
+<header class="top">
+<style>.top{background:var(--band);color:#f4f5f7;padding:clamp(26px,5vw,52px) 0 clamp(22px,4vw,36px)}.top h1{font-size:clamp(30px,5.6vw,46px);font-weight:800}.top p{margin:10px 0 0;color:#b6bdc6;font-size:16px}.brand{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;margin:0 0 clamp(18px,3vw,26px)}.brand a{color:inherit;text-decoration:none}.wm{font:800 15px/1 Archivo,sans-serif;letter-spacing:.09em;text-transform:uppercase}.wm b{color:#ff5d70;font-weight:800}.brand .site{color:#b6bdc6;font-size:14px;border-bottom:1px solid #4a515b;padding-bottom:1px}.brand a:hover .site,.brand .site:hover{color:#f4f5f7;border-color:#f4f5f7}</style>
+<div class="wrap">
+<div class="brand"><a class="wm" href="https://www.multilevelmks.uz" target="_blank" rel="noopener">Multi Level <b>MKS</b></a><a class="site" href="https://www.multilevelmks.uz" target="_blank" rel="noopener">www.multilevelmks.uz ↗</a></div>
+<h1>Map diagrams - changes, two designs and two locations</h1>
+<p>Map diagrams · the dates decide the tense · the passive · a position for every change · 4 tasks · about 40 minutes</p>
+</div>
+</header>
+
+<div class="bar">
+<style>.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;font-size:15px}.bar b{font-family:Archivo,sans-serif;font-size:18px}.meter{flex:1;max-width:240px;height:6px;background:var(--soft);border-radius:3px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}</style>
+<div class="wrap"><span>Score <b id="sc">0</b> / <span id="tot"></span></span><span class="meter" aria-hidden="true"><i id="mt"></i></span><a href="#results" style="color:inherit">Results</a></div>
+</div>
+
+<main class="wrap">
+
+<section class="rules">
+<style>
+.rules{padding:22px 0 0}
+details{border:1.5px solid var(--line);border-radius:10px;padding:0 16px}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700}
+.rl{margin:0 0 14px;padding-left:1.2em}.rl li{margin-bottom:6px}
+.f{font-family:Archivo,sans-serif;font-weight:700}
+</style>
+<details>
+<summary>Rules from the lesson (open if you get stuck)</summary>
+<ul class="rl">
+<li><span class="f">1. Three types:</span> changes to one place (most common: an old and a new map, or now and proposed), two alternative designs, and two possible locations for something new.</li>
+<li><span class="f">2. The dates decide the tense:</span> two past years (2005, 2025): past simple passive, was converted; after By 2025, the past perfect, had been removed. A past year and today: present perfect, has been demolished. Now and proposed: future, will be relocated. Two designs or two sites: present simple and would.</li>
+<li><span class="f">3. Introduction:</span> paraphrase the task in one sentence: The maps illustrate the changes that have taken place in … since … / The plans show two proposed designs for … Never copy the task.</li>
+<li><span class="f">4. Overview:</span> how many changes, what kinds (new buildings, conversions, relocations) and what stayed the same. No positions and no details. Two designs or sites: the main difference.</li>
+<li><span class="f">5. Two body paragraphs:</span> by area (the left side / the right side, the north bank / the south bank) or by type of change (what is new / what was removed or moved). Two designs or sites: one paragraph each, the second with By contrast.</li>
+<li><span class="f">6. Every change needs a place:</span> in the top left corner, on the right, at the bottom, to the north of the town (outside it), in the north of the town (inside it).</li>
+<li><span class="f">7. Map verbs:</span> constructed, built, erected · demolished, knocked down, taken down, removed (not destroyed) · to make way for, to make space for, replaced by · converted into, repurposed as, upgraded to (not upgraded into) · relocated, moved, repositioned, rearranged · situated, located, positioned · expanded, enlarged, extended, widened, added.</li>
+<li><span class="f">8. Mostly passive:</span> the factory was demolished, not the factory demolished. Cut empty phrases: it is important to note that, the first map shows … the second map shows … in every sentence.</li>
+</ul>
+</details>
+<p class="mute" style="font-size:15px;margin:10px 0 0">Exact answers are marked straight away. Anything else is checked by AI against the lesson rules, so other correct wordings count too.</p>
+</section>
+
+<div id="tasks">
+<style>
+.task{padding:34px 0 6px}
+.task h2{font-size:clamp(22px,3.6vw,28px);font-weight:800}
+.task>p{margin:6px 0 16px;color:var(--mute)}
+.it{padding:16px 0;border-top:1px solid var(--line)}
+.q{margin:0 0 8px}.q .n{font-family:Archivo,sans-serif;font-weight:700;margin-right:8px}
+.g{margin:0 0 10px;padding:8px 12px;background:var(--soft);border-radius:8px;font-style:italic}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row{align-items:flex-start}
+.row .ans{flex:1 1 220px;display:block;min-height:48px;height:48px;padding:11px 14px;font-size:17px;line-height:1.45;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);resize:none;overflow:hidden;min-width:0}
+@media (max-width:520px){.row .ans{flex-basis:100%}}
+.it.ok .ans{border-color:var(--ink);background:var(--soft)}
+.it.shown .ans{text-decoration:line-through;text-decoration-color:var(--red)}
+.fb{margin:8px 0 0;min-height:0}.fb:empty{display:none}
+.fb .pen{font-size:24px;margin-right:6px}
+.fb .mute{display:block;font-size:15px}
+.fb .rt{display:block;margin-top:10px}.btn.retry{min-height:40px;padding:0 18px;font-size:15px}
+</style>
+</div>
+
+<section class="task" id="write">
+<style>
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 16px}.tw table{margin:0;max-width:640px}
+table{border-collapse:collapse;width:100%;max-width:520px;margin:4px 0 16px;font-size:16px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+@media (max-width:480px){th,td{padding:7px 5px;font-size:14.5px}}
+th:first-child,td:first-child{text-align:left}
+thead th{border-bottom:1.5px solid var(--ink);font-family:Archivo,sans-serif}
+.tw th{white-space:normal;vertical-align:bottom;line-height:1.25}
+textarea{width:100%;min-height:170px;padding:12px 14px;font-size:17px;line-height:1.5;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);resize:none;overflow:hidden}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.flags{margin:6px 0 0;padding-left:1.2em}.flags li{margin-bottom:6px}
+.models{margin:8px 0 0;padding-left:1.2em}.models li{margin-bottom:6px}
+.wc{font-size:14px;color:var(--mute);margin:6px 0 0}
+</style>
+<h2>Task 4 · Write your own</h2>
+<h3 style="margin:22px 0 4px">4.1 · Changes: then and now</h3>
+<p>The maps below show a seaside village in 1990 and today. Write a <b>full report</b>: introduction, overview and two body paragraphs (at least 150 words). Look at the dates first: they decide the tense.</p>
+<img src="t4a.jpg" alt="Two maps of a seaside village, 1990 and today. The sea is along the bottom with a beach on the left; a road comes in from the top. 1990: farmland in the top left; houses in the centre; a small shop to the right of the houses; three fishing huts on the coast; a harbour with a jetty and two fishing boats in the bottom right. Today: holiday cottages and a car park in place of the farmland; two hotels behind the beach on the left; the houses are unchanged; a large supermarket in place of the shop; a restaurant in place of the fishing huts; the harbour is now a marina with two jetties and sailing boats. The road is unchanged." width="1140" style="display:block;width:100%;height:auto;margin:10px 0 4px">
+<label for="wta" class="mute" style="font-size:15px">Your report (saved on this device)</label>
+<textarea id="wta" autocomplete="off" autocapitalize="sentences" spellcheck="false" style="min-height:380px"></textarea>
+<p class="wc" id="wca"></p>
+<div class="acts"><button class="btn" id="wchka" type="button">Check with AI</button><button class="btn ghost" id="wmoda" type="button">Show model answers</button><button class="btn ghost" id="wcopya" type="button">Copy my report</button></div>
+<div id="wfba" aria-live="polite"></div>
+<div id="wmodsa" hidden>
+<p class="pen" style="font-size:24px;margin:12px 0 0">Model answers</p>
+<ul class="models">
+<li><b>Introduction</b><br>The maps illustrate how a seaside village has changed since 1990.</li>
+<li><b>Overview</b><br>Overall, the village has been developed for tourism, with six major changes that include new accommodation, new and larger amenities and a marina in place of the old harbour. The housing area and the road leading into the village, however, have remained unchanged.</li>
+<li><b>Body paragraph 1</b><br>In the top left corner, the farmland has been replaced by holiday cottages, and a car park has been constructed just below them. Two hotels have also been built behind the beach on the left, to the west of the houses, which are still situated in the centre of the village.</li>
+<li><b>Body paragraph 2</b><br>To the east of the houses, the small shop has been replaced by a much larger supermarket, while the three fishing huts on the coast have been knocked down to make way for a restaurant. Finally, the harbour in the bottom right corner has been expanded with a second jetty and converted into a marina, where sailing boats have taken the place of the fishing boats.</li>
+</ul>
+<p class="mute" style="font-size:15px">Plan A, by area: body 1 = the top and the left, body 2 = the east of the village and the coast. Present perfect passive, because the second map is today.</p>
+</div>
+<h3 style="margin:22px 0 4px">4.2 · Proposed changes</h3>
+<p>The plans below show the present layout of a community centre and the proposed changes to it. Write a <b>full report</b>: introduction, overview and two body paragraphs (at least 150 words). Look at the dates first: they decide the tense.</p>
+<img src="t4b.jpg" alt="Two floor plans of a community centre, now and proposed. Now: a large main hall with a stage takes up the whole left side; on the right, from top to bottom: kitchen, office, storage; toilets in the bottom left corner; a lobby along the bottom right; the entrance has steps. Proposed: a new wall divides the hall into a meeting room on the left and a smaller main hall with a smaller stage on the right; the kitchen is larger and takes the office space; the storage room becomes a computer room; a new office in the bottom right corner takes part of the lobby; the toilets are unchanged; the entrance has a ramp instead of steps." width="1140" style="display:block;width:100%;height:auto;margin:10px 0 4px">
+<label for="wtb" class="mute" style="font-size:15px">Your report (saved on this device)</label>
+<textarea id="wtb" autocomplete="off" autocapitalize="sentences" spellcheck="false" style="min-height:380px"></textarea>
+<p class="wc" id="wcb"></p>
+<div class="acts"><button class="btn" id="wchkb" type="button">Check with AI</button><button class="btn ghost" id="wmodb" type="button">Show model answers</button><button class="btn ghost" id="wcopyb" type="button">Copy my report</button></div>
+<div id="wfbb" aria-live="polite"></div>
+<div id="wmodsb" hidden>
+<p class="pen" style="font-size:24px;margin:12px 0 0">Model answers</p>
+<ul class="models">
+<li><b>Introduction</b><br>The plans illustrate the layout of a community centre at present and the alterations that are planned for it.</li>
+<li><b>Overview</b><br>Overall, the centre will be reorganised, with five main changes, including the division of the main hall, a larger kitchen and a new computer room. The toilets, however, will remain unchanged.</li>
+<li><b>Body paragraph 1</b><br>At present, a large main hall with a stage occupies the whole of the left side of the building. Under the proposed plan, a new wall will be constructed to divide this space into a meeting room on the left and a smaller main hall on the right, which will have a smaller stage. The toilets in the bottom left corner will stay as they are.</li>
+<li><b>Body paragraph 2</b><br>On the right side, the kitchen will be expanded into the space that is currently occupied by the office, and the storage room below it will be converted into a computer room. In addition, a new office will be built in the bottom right corner, taking up part of the lobby. Finally, the steps at the entrance will be replaced with a ramp.</li>
+</ul>
+<p class="mute" style="font-size:15px">Plan A, by area: body 1 = the left side, body 2 = the right side and the entrance. Future passive: will be constructed, will be converted into.</p>
+</div>
+</section>
+
+<section class="task" id="results">
+<style>
+.score{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px}
+.big{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(56px,12vw,84px);line-height:1}
+.score .pen{font-size:34px;display:inline-block;transform:rotate(-5deg)}
+#nm{width:100%;max-width:340px;height:48px;padding:0 14px;font-size:17px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);margin-top:6px}
+</style>
+<h2>Results</h2>
+<div class="score" style="margin-top:14px"><span class="big" id="rs"></span><span class="pen" id="rm"></span></div>
+<p id="rmsg"></p>
+<label for="nm" style="display:block;font-weight:700;margin-top:10px">Your name <span class="mute" style="font-weight:400">(optional, added to your result)</span></label>
+<input id="nm" type="text" autocomplete="name" maxlength="40">
+<div class="acts"><button class="btn" id="copy" type="button">Copy my result</button><button class="btn ghost" id="reset" type="button">Start again</button></div>
+<p id="res" class="mute" style="font-size:15px;margin:0 0 40px"></p>
+</section>
+
+</main>
+<footer class="foot">
+<style>.foot{background:var(--band);color:#f4f5f7;padding:clamp(28px,5vw,44px) 0;margin-top:24px}.foot .wm{color:inherit;text-decoration:none;display:inline-block;margin-bottom:12px}.foot p{margin:4px 0;color:#b6bdc6;font-size:15px}.foot p a{color:#f4f5f7;text-underline-offset:3px}</style>
+<div class="wrap">
+<a class="wm" href="https://www.multilevelmks.uz" target="_blank" rel="noopener">Multi Level <b>MKS</b></a>
+<p>IELTS and CEFR exam preparation by Mukhammeddiyar&nbsp;Maksetov</p>
+<p><a href="https://www.multilevelmks.uz" target="_blank" rel="noopener">www.multilevelmks.uz</a> · <a href="https://t.me/multilevelmks" target="_blank" rel="noopener">Telegram: @multilevelmks</a></p>
+</div>
+</footer>
+
+<script>
+{
+const ADVS={dramatically:"dramatic",significantly:"significant",considerably:"considerable",noticeably:"noticeable",markedly:"marked",slightly:"slight",minimally:"minimal",negligibly:"negligible",marginally:"marginal",gradually:"gradual",steadily:"steady",consistently:"consistent",wildly:"wild",mildly:"mild"};
+const ADV=Object.keys(ADVS).join("|"),ADJ=Object.values(ADVS).join("|");
+const BIGV="dramatically|significantly|considerably|noticeably|markedly|notably|sharply|substantially",SMALLV="slightly|minimally|negligibly|marginally",RATEV="gradually|steadily|consistently";
+const BIGA="dramatic|significant|considerable|noticeable|marked|sharp|substantial",SMALLA="slight|minimal|negligible|marginal";
+const NOUN="increase|rise|growth|improvement|decrease|fall|drop|decline|reduction|fluctuation|recovery";
+const SEE="(?:saw|witnessed|underwent|experienced|sees|witnesses|undergoes|experiences|has seen|has witnessed|has undergone|has experienced)";
+const A=(s,a,n,t="")=>`^${s} ${SEE} an? ${a} (?:${n})${t}$`;
+const B=(s,a,n,t="")=>`^there (?:was|is|has been) an? ${a} (?:${n}) in ${s}${t}$`;
+const C=(s,a,n,t="")=>`^an? ${a} (?:${n}) (?:was|is|has been) (?:seen|observed) in ${s}${t}$`;
+const W="(?:\\w+ly )?";
+const UP="(?:rose|increased|grew|climbed|saw an? (?:rise|increase))";
+const DN="(?:fell|dropped|declined|decreased|saw an? (?:slight )?(?:fall|drop|decline|decrease))";
+const GAP="(?:disparity|discrepancy|gap|difference)";
+const SLT="(?:slight|small|marginal|minimal)";
+const T=[
+{h:"Task 1 · Which tense?",d:"Look at the dates. Type the main tense: past simple, past perfect, present perfect, future or present simple.",items:[
+{"q": "Two plans of a hospital: 2000 and 2015.", "ans": "past simple", "x": "Two finished years: past simple, mostly passive: a new wing was built.", "acc": ["^(?:the )?past simple(?: passive)?(?: tense)?$", "^(?:the )?(?:simple past|past)(?: simple)?(?: passive)?(?: tense)?$"]},
+{"q": "Two maps of a village: 1985 and today.", "ans": "present perfect", "x": "From a past year up to now: present perfect: the farm has been replaced by houses.", "acc": ["^(?:the )?present perfect(?: simple)?(?: passive)?(?: tense)?$"]},
+{"q": "The plan of a school now and the changes planned for next year.", "ans": "future", "x": "A proposal: future passive: the library will be expanded.", "acc": ["^(?:the )?future(?: simple)?(?: passive)?(?: tense)?$", "^will(?: be)?(?: \\+ past participle)?$", "^(?:the )?future with will$"]},
+{"q": "A map of two possible sites for a new airport.", "ans": "present simple", "x": "What is there now: present simple (Site A is located …), and would for what the choice would mean (it would be easy to reach).", "acc": ["^(?:the )?present simple(?: tense)?(?: (?:and|with|\\+) would)?$", "^(?:the )?(?:simple present|present)(?: tense)?(?: (?:and|with|\\+) would)?$", "^would$"]},
+{"q": "Two maps of a town, 1950 and 2000. Your sentence begins: By 2000, the railway …", "ans": "past perfect", "x": "By + a past year: past perfect: By 2000, the railway had been removed.", "acc": ["^(?:the )?past perfect(?: simple)?(?: passive)?(?: tense)?$"]},
+{"q": "Two designs for a new library: Design A and Design B.", "ans": "present simple", "x": "Two designs that do not exist yet: present simple and would: the café would be situated on the ground floor.", "acc": ["^(?:the )?present simple(?: tense)?(?: (?:and|with|\\+) would)?$", "^(?:the )?(?:simple present|present)(?: tense)?(?: (?:and|with|\\+) would)?$", "^would$"]}
+]},
+{h:"Task 2 · Map vocabulary",d:"Type only the missing words, in the right tense. The words in brackets tell you the meaning and the tense.",items:[
+{"q": "A new footbridge ___ across the river in 2010. (built · past simple passive)", "ans": "was constructed", "x": "Also correct: was built, was erected. A finished year: past simple passive.", "acc": ["^was (?:constructed|built|erected|added|put up)$"]},
+{"q": "Since 1995, the old factory ___. (taken away · present perfect passive)", "ans": "has been demolished", "x": "Also correct: has been knocked down, taken down, removed. Not destroyed: that means damage, not a planned change.", "acc": ["^has been (?:demolished|knocked down|taken down|removed|pulled down|torn down)$"], "near": [["\\bdestroyed\\b", "Destroyed means damaged by a fire, a storm or a war. For a planned change: demolished, knocked down, taken down."]]},
+{"q": "The warehouses were knocked down to ___ a car park. (three words: so that there is room for)", "ans": "make way for", "x": "Also correct: make space for, make room for.", "acc": ["^make (?:way|space|room) for$"], "near": [["\\bmake (?:a )?place for\\b", "The phrase is to make way for or to make space for."]]},
+{"q": "The main road along the top of the map ___ a dual carriageway. (made into a better road · present perfect passive)", "ans": "has been upgraded to", "x": "Also correct: has been converted into, turned into. The preposition after upgraded is to.", "acc": ["^has been (?:upgraded to|converted into|converted to|turned into|widened into|widened to|transformed into|replaced by|replaced with)$"], "near": [["\\bupgraded? into\\b", "Upgraded to: the road has been upgraded to a dual carriageway."]]},
+{"q": "Under the proposed plan, the reception desk ___ to the left of the entrance. (moved · future passive)", "ans": "will be relocated", "x": "Also correct: will be moved, will be repositioned.", "acc": ["^will be (?:relocated|moved|repositioned|shifted)$"], "near": [["^will (?:relocated|moved|repositioned)$", "Future passive = will be + past participle: will be relocated."]]},
+{"q": "In Design A, the café ___ on the eastern shore of the lake. (position · would + passive)", "ans": "would be situated", "x": "Also correct: would be located, would be positioned. A design that does not exist yet: would.", "acc": ["^would be (?:situated|located|positioned|placed|built|sited)$", "^would (?:lie|sit|stand)$"]},
+{"q": "The playground is ___ of the park. (top + right)", "ans": "in the top right corner", "x": "Also correct: in the north-east corner. Corners take in.", "acc": ["^in the (?:top|upper) right(?:-hand)? corner$", "^in the (?:north-east|northeast|north east)(?:ern)?(?: corner)?$", "^at the top right$"], "near": [["^(?:on|at) the (?:top|upper) right(?:-hand)? corner$", "A corner of a map takes in: in the top right corner."]]},
+{"q": "The car park ___ to twice its original size. (made bigger · present perfect passive)", "ans": "has been expanded", "x": "Also correct: has been enlarged, extended.", "acc": ["^has been (?:expanded|enlarged|extended|doubled in size)$"], "near": [["\\b(?:increased|grown|risen|raised)\\b", "A number increases; a building or a car park is expanded, enlarged or extended."]]},
+{"q": "Since 1990, the fields on the left ___ a housing estate. (houses are there now instead · present perfect passive)", "ans": "have been replaced by", "x": "Also correct: have been converted into, turned into. Fields is plural: have been.", "acc": ["^have been (?:replaced by|replaced with|converted into|turned into|developed into|built over with)$"], "near": [["^(?:has|have) been replaced$", "Add the preposition: replaced by (or with) a housing estate."]]}
+]},
+{h:"Task 3 · Write the sentence",d:"One sentence each. Checked by AI: does it do the job, and is it accurate and grammatical?",items:[
+{"q": "Write the introduction (one sentence). Task: The maps below show the village of Stokeford in 2000 and today.", "ans": "The maps illustrate the changes that have taken place in the village of Stokeford since 2000.", "x": "Change the words (show → illustrate, in 2000 and today → since 2000) and give no details.", "acc": []},
+{"q": "Write the overview (no positions, no details). Plans of a school, 2010 and 2020: a new science block on the playing field; the library expanded; the car park moved from the front to the back; a new entrance; the canteen and the classrooms unchanged.", "ans": "Overall, the school underwent four main changes, including a new building, the expansion of the library and the relocation of the car park and the entrance, while the canteen and the classrooms remained unchanged.", "x": "The number of changes, their kinds and what stayed the same. The playing field, the front and the back go in the body.", "acc": []},
+{"q": "1990: a cinema in the town centre. Today: a shopping centre in the same place. Write one sentence with to make way for.", "ans": "The cinema in the town centre has been demolished to make way for a shopping centre.", "x": "A past year and today: present perfect passive.", "acc": []},
+{"q": "Now: a staff room next to the library. Proposed: the staff room becomes a classroom, and a new staff room is built next to the office. Write one sentence.", "ans": "Under the proposed plan, the staff room next to the library will be converted into a classroom, and a new staff room will be built next to the office.", "x": "A proposal: future passive, will be converted, will be built.", "acc": []},
+{"q": "Design A: the car park is at the front of the building. Design B: the car park is behind the building. Write one sentence comparing them.", "ans": "In Design A, the car park would be located at the front of the building, whereas in Design B it would be positioned behind it.", "x": "Designs: would + situated / located / positioned, joined with whereas or while.", "acc": []},
+{"q": "Site 1: outside the town, next to the motorway. Site 2: in the town centre, beside the bus station. Write the overview sentence (the main difference).", "ans": "Overall, the main difference between the two sites is that Site 1 lies outside the town beside the motorway, whereas Site 2 is situated in the town centre.", "x": "The overview of a two-sites map gives the main difference, not every detail.", "acc": []},
+{"q": "Two maps, 1980 and 2020: a forest in the north-west of the town was cut down and a golf course was built there. Write one sentence that begins with By 2020.", "ans": "By 2020, the forest in the north-west of the town had been cut down and replaced with a golf course.", "x": "By + a past year: past perfect passive. Keep the position: in the north-west of the town.", "acc": []},
+{"q": "A map shows eight changes: four on the north bank of a river and four on the south bank. How would you divide the two body paragraphs, and why?", "ans": "By area: body 1 covers the four changes on the north bank and body 2 the four on the south bank, so each paragraph describes one part of the map.", "x": "Group by area when the changes sit in clear parts of the map.", "acc": []}
+]}
+];
+
+const norm=s=>s.toLowerCase().replace(/[‘’`´]/g,"'").replace(/[“”]/g,'"').replace(/\$/g,"").replace(/\bdollars?\b/g,"").replace(/,/g,"").replace(/[.!?;:]+\s*$/,"").replace(/\s+/g," ").trim();
+const DET=[
+[new RegExp(`\\b(${ADV}) (${NOUN})\\b`),m=>`Before a noun, use the adjective: "${ADVS[m[1]]}", not "${m[1]}".`],
+[new RegExp(`\\b(?:saw|witnessed|underwent|experienced|sees|witnesses|undergoes|experiences|there was|there is) (?:${ADJ}) (?:${NOUN})\\b`),()=>"Add the article: a/an + adjective + noun."],
+[new RegExp(`(?:^|[.!?] )(?:${ADJ}) (?:${NOUN}) (?:was|is) (?:seen|observed)`),()=>"Start with the article: A/An + adjective + noun."],
+[new RegExp(`\\b(${NOUN}) (${ADJ})\\b`),m=>`Put the adjective before the noun: "a ${m[2]} ${m[1]}".`],
+[/\b(?:doubled|halved|doubles|halves|double|halve) (?:\w+ly)\b/,()=>"Don't use adverbs with double or halve."],
+[/\b(?:a|an) (remain stable|level off|levelling off|leveling off|go up|go down|going up|going down)\b/,m=>`"${m[1]}" isn't used as a noun. Say "a period of stability", or use it as a verb.`],
+[/\ba (increase|improvement)\b/,m=>`Use "an" before a vowel sound: "an ${m[1]}".`],
+[new RegExp(`\\ban (?:${ADJ}|rise|fall|drop|decline|growth|fluctuation|recovery|reduction|decrease|period)\\b`),()=>`Use "a" before a consonant sound.`]
+];
+const ING={visited:"visiting",studied:"studying",travelled:"travelling",traveled:"traveling",worked:"working",used:"using",lived:"living"};
+const cap=w=>w.replace(/\b\w/g,c=>c.toUpperCase());
+DET.unshift(
+[/(?<!\b(?:in|by|from|of|for|than|and) )\b(argentina|australia|thailand|city [abc])(?:'s)? (?:increased|rose|decreased|fell|declined|dropped|grew|went up|went down|doubled|halved|fluctuated)\b(?! (?:its|their|car|more|fewer))/,m=>`${cap(m[1])} didn't change by itself. Say what changed, for example: the number of cars made in ${cap(m[1])}.`],
+[/\bthe number of (water|oil|sugar|coffee|electricity|money|rice|food|meat|energy|gas)\b/,m=>`${cap(m[1])} is uncountable: the amount of ${m[1]}.`],
+[/\bthe amount of (cars|people|tourists|students|conferences|visitors|books|houses|workers|men|women)\b/,m=>`${cap(m[1])} are countable: the number of ${m[1]}.`],
+[/\b(people|students|tourists|visitors|workers|men|women|children) which\b/,m=>`Use who for people: ${m[1]} who.`],
+[/\b(?:which|that) (manufactured|produced|held|eaten|allocated|exported|imported|sold|built)\b/,m=>`This is passive, so it needs was/were: which were ${m[1]}.`],
+[/\bcars (?:which|that) was\b/,()=>"Cars are plural: which were."],
+[/\b(?:visited|visiting|in|at|to) museum\b/,()=>"Add an article: the museum (or a museum)."],
+[/\bbetween years\b/,()=>"Say between 2000 and 2001, or between the years 2000 and 2001."],
+[/\bwater (?:which|that) were\b/,()=>"Water is uncountable: which was."],
+[/\bthe number of (people|students|tourists|visitors|workers) (visited|studied|travelled|traveled|worked|used|lived)\b/,m=>`People do this action, so the short form uses -ing: ${m[1]} ${ING[m[2]]}.`],
+[/\bthe (?:number|amount) of (?:\w+ )?(?:women|men|students|people)? ?(?:\w+ )?(?:rose|fell|increased|decreased) from \d+% /,()=>"With percentages use the proportion of or the percentage of."]
+);
+DET.unshift(
+[/\bafter which (?:rose|fell|increased|decreased|dropped|improved|declined|grew|saw|was|reached)\b/,()=>"After which needs a full clause with its own subject: after which it…"],
+[/\b(?:after|before|despite) (?:rose|fell|increased|decreased|dropped|declined|grew|climbed|rise|fall|increase|decrease)\b/,()=>"After, before and despite need an -ing form or adjective + noun: after rising, after a rise."],
+[/\bthe figure that then\b/,()=>"Use a figure that then…, not the figure."],
+[/\bthis was followed by (?:rose|fell|increased|decreased|dropped|declined)\b/,()=>"After followed by you need a noun: this was followed by a rise."]
+);
+DET.unshift(
+[/\bshowed increases (?!in\b)/,()=>"Say showed increases in their …"],
+[/\bmore pronounce\b/,()=>"The word is pronounced."],
+[/\bit's (?:trajectory|peak)\b/,()=>"Its (no apostrophe) means belonging to it: its trajectory."],
+[/\d \d{3}\b/,()=>"No space inside a number: 245,264."],
+[/\bmore than (argentina|thailand|australia|portugal|spain|peru|kenya)\b/,m=>`Compare like with like: more than those produced in ${m[1].replace(/\b\w/,c=>c.toUpperCase())}, not more than the country.`],
+[/\bstaggering \d{1,3}(?: |$)(?!(?:million|billion|thousand))/,()=>"Staggering is only for very big numbers."]
+);
+DET.unshift(
+[/\bthe (?:city|cities) [a-c]\b/,()=>"Named places take no the: City A, Cities A and B."],
+[/\breversal changes?\b/,()=>"Reversal is a noun and can't describe changes. Say opposite trends."],
+[/\bnoticeably (?:small|low) (?:numbers|figures)\b/,()=>"You're comparing, so use the comparative: noticeably smaller."],
+[/\bbuck(?:ed|s)? a trend\b/,()=>"The phrase is bucked the trend."],
+[/\bincreases in figure\b/,()=>"Say increases in figures."],
+[/\bshowed increase in\b/,()=>"Say showed increases in figures."]
+);
+DET.unshift(
+[/\bwhat stands out\b/,()=>"Don't open with What stands out from the graph is that. Start with Overall."],
+[/\bvarious degrees?\b|\bvarying degree\b/,()=>"The phrase is of varying degrees."],
+[/\balbeit (?!at )/,()=>"The phrase is albeit at varying rates."],
+[/\bfollowed (?:a )?similar (?:upward|downward)(?! (?:patterns?|trends?))/,()=>"Finish the phrase: followed similar upward/downward patterns."],
+[/\bin books sales\b/,()=>"Say book sales, not books sales."],
+[/\binteresting\b/,()=>"An overview doesn't need interesting details, just the general trends."]
+);
+DET.unshift(
+[/\bmore (?:cheaper|higher|lower|bigger|smaller|larger|greater)\b/,()=>"Don't put more before a comparative that already ends in -er."],
+[/\btwice (?:more|much more) (\w+) than\b/,()=>"Use twice as \u2026 as: twice as expensive as."],
+[/\bnot as (\w+) than\b/,()=>"As \u2026 as, never as \u2026 than."],
+[/\bwith respectively\b/,()=>"Before figures, use the adjective: with respective figures of."],
+[/\bcompared (?!to\b|with\b)/,()=>"Say compared to or compared with."],
+[/\bas opposite to\b/,()=>"The phrase is as opposed to."],
+[/\bfollowed (?:close|distant) by\b/,()=>"Use the adverb: followed closely by / followed distantly by."],
+[/\b(\d+)% (men|women|students|people|commuters|households|workers)\b/,()=>"Say 25% of men, with of."],
+[/\b(\d+) ?(?:mln|millions)\b/,()=>"Write 2 million (or $2 million), never mln or millions after a number."],
+[/\bconsiderably (expensive|popular|cheap)\b/,()=>"Add the comparative: considerably more expensive, considerably cheaper."]
+);
+DET.unshift(
+[/\bover a half\b/,()=>"Say over half, without a."],
+[/\bthe number of\b(?=[^.]*%)/,()=>"With percentages, use the proportion of or the percentage of, not the number of."],
+[/\bamounted (?!to\b)/,()=>"The verb is amounted to."],
+[/\baged \d+ ?(?:-|–|to) ?\d+ years old\b/,()=>"Say aged 40\u201359, or 40\u201359 years old, not both."],
+[/\boutlay (?:of|for)\b/,()=>"The phrase is outlay on."],
+[/\d %/,()=>"No space before %: 42.2%."],
+[/%[^.]*\bwho completed the survey was\b/,()=>"X% of the students is plural: were."],
+[/\bthe number of (?:full-time|part-time) students\b/,()=>"The chart gives percentages: the proportion of full-time students."],
+[/\bthe majority of [^.]*\((?:[1-4]?\d)(?:\.\d)?%\)/,()=>"The majority means more than half. Under 50% is the largest share."]
+);
+DET.unshift(
+[/\bfigures? (?:was|were) (?:\w+ )?(?:less|more)\b/,()=>"A figure is higher or lower, not more or less."],
+[/\b(?<!compared )(?<!along )with \d+(?:\.\d+)?%(?! of)/,()=>"Before a figure, use at: at 9.3%."],
+[/\bthe oldest population\b/,()=>"Say the oldest age group."],
+[/\b(?:was|were) (?:slightly|considerably|much|far|significantly|a little|marginally) (?:less|more)\b(?! (?:common|popular|likely|frequent|important|significant|widespread|used|expensive)\b)/,()=>"A figure is higher or lower, not more or less."],
+[/\bthe number of\b(?=.*\d%)/,()=>"With percentages, use the proportion of or the percentage of, not the number of."],
+[/\b(?:5|12)(?:-|–| to )(?:11|17) age (?:group|bracket|category|range) \S+ of (?:women|men)\b/,()=>"For children, use girls and boys."],
+[/\b(?:bigger|smaller|higher|lower) numbers\b/,()=>"These are percentages: figures or proportions, not numbers."],
+[/\b(?:women|men) aged (?:5|12)\b/,()=>"For children, use girls and boys."],
+[/\b(?:girls|boys) aged (?:18|35|55)\b/,()=>"For adults, use women and men."],
+[/\bage (?:bracket|group|category|range) which \d/,()=>"Say in which (or where)."],
+[/\bthe youngest age groups\b/,()=>"The youngest is one group: the youngest age group, or the two youngest age groups."]
+);
+DET.unshift(
+[/\b(?:accounted|made) up for\b/,()=>"Account for, or make up, without for."],
+[/\baccounted (?!for\b)\d/,()=>"The verb is accounted for."]
+);
+DET.unshift(
+[/\b\d{1,3}\.\d{3}(?:\.\d{3})*\b(?![.%])/,()=>"Use commas in large numbers: 222,000, not 222.000."],
+[/\b\d+(?:\.\d+)? millions\b/,()=>"After a number: million, not millions."],
+[/\b\d+ thousands\b/,()=>"Write 820,000 or 820 thousand, not 820 thousands."],
+[/\breached to\b/,()=>"Reached, without to."],
+[/\b(?:consume|consumes|consumed|eat|eats|ate) 0\b/,()=>"For a zero, say: do not eat any \u2026 at all."],
+[/^(?:the uk|germany|canada|australia|france|italy|norway|the netherlands|vienna|lyon|oslo|porto|kraków|valencia)(?: also)? (?:grew|rose|increased|fell|dropped|decreased|declined|doubled)\b/,()=>"Give context: the number of \u2026 in Canada grew, not Canada grew."],
+[/\b(?:germany|canada|australia|the uk|france|italy|norway|the netherlands) saw (?:a|an|the) (?:\w+ )?(?:increase|rise|fall|drop|growth)(?! in)\b/,()=>"An increase in what? Name it: \u2026the smallest increase in student numbers."]
+);
+DET.unshift(
+[/\bdestroyed\b/,()=>"Destroyed means damaged by a fire, a storm or a war. For a planned change: demolished, knocked down, taken down."],
+[/\bupgraded? into\b/,()=>"Upgraded to: the road has been upgraded to a dual carriageway."],
+[/\bmake (?:a )?place for\b/,()=>"The phrase is to make way for or to make space for."],
+[/\b(?:on|at) the (?:top|bottom|upper|lower) (?:left|right)(?:-hand)? corner\b/,()=>"A corner of a map takes in: in the top left corner."],
+[/\bwill (?:relocated|moved|repositioned|converted|built|constructed|demolished|removed|expanded|replaced|added|situated|located)\b/,()=>"Future passive = will be + past participle: will be relocated."],
+[/\b(?:was|were|has been|have been|will be) (?:demolish|remove|relocate|convert|expand|construct|build|replace|move|reposition|enlarge|extend|widen)\b(?!ed|d|t)/,()=>"Passive = be + past participle: was demolished, has been converted."],
+[/^(?:in|by) (?:19|20)\d\d,? [a-z ]+ (?:has|have) been\b/,()=>"A finished year: past simple (was built), or past perfect after By 2020 (had been built)."],
+[/\b(?:has|have) been (?:built|constructed|demolished|converted|replaced|removed|added|expanded) in (?:19|20)\d\d\b/,()=>"A finished year: past simple (was built in 2010), not the present perfect."],
+[/\bit is important to note\b/,()=>"Cut it is important to note that: it adds nothing."],
+[/^the (?:factory|office|warehouses?|fields?|cinema|shop|road|car park|library|forest|reading room|reception desk) (?:demolished|removed|relocated|converted|expanded|replaced|moved|upgraded|cut down)\b/,()=>"Add the verb be: the factory was demolished. Without it, the factory did the demolishing."]
+);
+const detect=(n,all)=>{const out=[];for(const [re,f] of DET){const g=new RegExp(re.source,"g");let m;while((m=g.exec(n))){const s=f(m);if(!out.includes(s))out.push(s);if(!all)return out}}return out};
+
+const items=[];T.forEach((t,ti)=>t.items.forEach((it,ii)=>{it.id=`${ti+1}.${ii+1}`;it.re=it.acc.map(r=>new RegExp(r));it.nr=(it.near||[]).map(([r,m])=>[new RegExp(r),m]);items.push(it)}));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/\\"/g,'"').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+$("tot").textContent=items.length;
+$("tasks").insertAdjacentHTML("beforeend",T.map(t=>`<section class="task"><h2>${esc(t.h)}</h2><p>${esc(t.d)}</p>${t.items.map(it=>`<div class="it" data-id="${it.id}">${it.q?`<p class="q"><span class="n">${it.id}</span>${md(it.q)}</p>`:`<p class="q"><span class="n">${it.id}</span></p>`}${it.g?`<p class="g">${esc(it.g)}</p>`:""}<div class="row"><textarea class="ans" rows="1" aria-label="Answer ${it.id}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></textarea><button class="btn chk" type="button">Check</button></div><p class="fb" aria-live="polite"></p></div>`).join("")}</section>`).join(""));
+
+const KEY="mks-map-diagrams-v1";
+let st={v:{},s:{},f:{},h:{},w:"",n:""};
+try{const raw=localStorage.getItem(KEY);if(raw)st=Object.assign(st,JSON.parse(raw))}catch(e){}
+st.f=st.f||{};st.h=st.h||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const byId=id=>items.find(x=>x.id===id);
+const el=id=>document.querySelector(`.it[data-id="${id}"]`);
+
+function paint(id){
+  const it=byId(id),d=el(id),inp=d.querySelector(".ans"),b=d.querySelector(".chk"),fb=d.querySelector(".fb"),s=st.s[id];
+  d.classList.toggle("ok",s==="ok");d.classList.toggle("shown",s==="shown");
+  inp.readOnly=s==="ok"||s==="shown";b.hidden=inp.readOnly;
+  if(s==="ok"){const f=st.f[id],same=!it.g||norm(st.v[id]||"")===norm(it.ans);fb.innerHTML=`<span class="pen">✓</span>${f&&f[0]&&/^\W*(?:\w+\W+){0,4}?(?:correct|well done|right|good|great|yes|exactly)\b/i.test(f[0])?esc(f[0]):"Correct."+(f&&f[0]?" "+esc(f[0]):"")}${f&&f[1]?`<span class="mute">More natural: ${esc(f[1])}</span>`:same?"":`<span class="mute">Model answer: ${esc(it.ans)}</span>`}${it.x?`<span class="mute">${esc(it.x)}</span>`:""}`}
+  else if(s==="shown"){fb.innerHTML=`<span class="pen">✗</span>Answer: <b>${esc(it.ans)}</b>${it.x?`<span class="mute">${esc(it.x)}</span>`:""}`}
+}
+const API="https://sbrxhhtroqyzbyvmfkvo.supabase.co/functions/v1/check-answer",LESSON="map";
+async function ai(body){
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),25000);
+  try{const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(Object.assign({code:window.mksCode?window.mksCode():""},body)),signal:ctl.signal});
+    const j=await r.json().catch(()=>null);if(r.status===401&&window.mksGate)window.mksGate.lock();return r.ok&&j?j:{error:(j&&j.error)||"http"}}
+  catch(e){return {error:"network"}}finally{clearTimeout(t)}
+}
+const offNote=e=>e==="code"?"Enter the access code to use AI checking.":e==="limit"?"Today's AI checks are used up, so this was checked offline.":"The AI checker isn't available right now, so this was checked offline.";
+async function check(id){
+  const it=byId(id),d=el(id),inp=d.querySelector(".ans"),b=d.querySelector(".chk"),fb=d.querySelector(".fb"),raw=inp.value,n=norm(raw);
+  if(st.s[id]||d.dataset.busy)return;
+  st.v[id]=raw;
+  if(!n){fb.innerHTML=`<span class="mute">Type your answer first.</span>`;return}
+  if(it.re.some(r=>r.test(n))){st.s[id]="ok";delete st.f[id];paint(id);score();save();return}
+  d.dataset.busy="1";b.disabled=true;b.textContent="Checking…";fb.innerHTML=`<span class="mute">Checking your answer…</span>`;
+  const r=await ai({lesson:LESSON,id,answer:raw});
+  delete d.dataset.busy;b.disabled=false;b.textContent="Check";
+  if(r&&r.verdict){
+    if(r.verdict==="correct"){st.s[id]="ok";st.f[id]=[r.feedback||"",r.better||""];paint(id);score();save();return}
+    fb.innerHTML=`<span class="pen">${r.verdict==="almost"?"Almost":"✗"}</span>${esc(r.feedback||"Not quite. Try again.")} <button class="link show" type="button">Show the answer</button>`;
+    save();return}
+  let msg="";for(const [rr,m] of it.nr)if(rr.test(n)){msg=m;break}
+  if(!msg&&(it.g||it.s))msg=detect(n,false)[0]||"";
+  fb.innerHTML=`<span class="pen">${msg?"Almost":"✗"}</span>${msg?esc(msg):"Not quite. Try again, or show the answer."} <button class="link show" type="button">Show the answer</button><span class="mute">${esc(offNote(r&&r.error))}</span>`;
+  save();
+}
+/*retry*/
+const paintBase=paint;
+paint=function(id){paintBase(id);const s=st.s[id];if(s!=="ok"&&s!=="shown")return;const fb=el(id).querySelector(".fb");
+  if(s==="ok"&&st.h[id])fb.insertAdjacentHTML("beforeend",`<span class="mute">You saw the answer before, so this one doesn't count in your score.</span>`);
+  fb.insertAdjacentHTML("beforeend",`<span class="rt"><button class="btn ghost retry" type="button">Try again</button></span>`)};
+function retry(id){const d=el(id),inp=d.querySelector(".ans");if(st.s[id]==="shown")st.h[id]=1;delete st.s[id];delete st.f[id];paint(id);d.querySelector(".fb").innerHTML="";inp.readOnly=false;score();save();inp.focus();fit(inp)}
+function score(){
+  const ok=items.filter(it=>st.s[it.id]==="ok"&&!st.h[it.id]).length,done=items.filter(it=>st.s[it.id]).length;
+  $("sc").textContent=ok;$("mt").style.width=`${Math.round(ok/items.length*100)}%`;
+  $("rs").textContent=`${ok}/${items.length}`;
+  $("rm").textContent=done<items.length?"In progress":ok===items.length?"Full marks!":ok>=items.length*.8?"Well done":ok>=items.length*.5?"Good start":"Keep going";
+  $("rmsg").textContent=done<items.length?`${items.length-done} question${items.length-done===1?"":"s"} still to answer. Answers you reveal don't count.`:ok>=items.length*.8?"Strong result. Look again at the answers you revealed, then do the writing task.":"Open the rules at the top, then press Start again and try once more.";
+  setRes();
+}
+function setRes(){const n=($("nm").value||"").trim();$("res").textContent=`${n?n+": ":""}${$("sc").textContent}/${items.length} on Map diagrams - changes, two designs and two locations`}
+
+$("tasks").addEventListener("click",e=>{const d=e.target.closest(".it");if(!d)return;const id=d.dataset.id;
+  if(e.target.closest(".retry"))retry(id);
+  else if(e.target.closest(".chk"))check(id);
+  else if(e.target.closest(".show")){st.v[id]=d.querySelector(".ans").value;st.s[id]="shown";paint(id);score();save()}});
+$("tasks").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList.contains("ans")){e.preventDefault();check(e.target.closest(".it").dataset.id)}});
+$("tasks").addEventListener("input",e=>{if(e.target.classList.contains("ans")){const t=e.target;if(/\n/.test(t.value))t.value=t.value.replace(/\s*\n\s*/g," ");fit(t);const id=t.closest(".it").dataset.id;if(!st.s[id]){st.v[id]=e.target.value;save()}}});
+
+const WS=["a","b"],WN={a:"4.1",b:"4.2"};
+if(!st.w||typeof st.w!=="object")st.w={};
+// answer boxes grow with the text instead of scrolling sideways
+const fit=t=>{if(!t)return;t.style.height="auto";t.style.height=(t.scrollHeight+3)+"px"};
+const fitAll=()=>{document.querySelectorAll(".ans").forEach(fit);WS.forEach(k=>fit($("wt"+k)))};
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(fitAll,120)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
+const wc=k=>{const w=($("wt"+k).value.trim().match(/\S+/g)||[]).length;$("wc"+k).textContent=`${w} word${w===1?"":"s"}`};
+async function copyText(t,b,label){try{await navigator.clipboard.writeText(t);b.textContent="Copied"}catch(e){b.textContent="Copy blocked: select it by hand"}setTimeout(()=>{b.textContent=label},2200)}
+WS.forEach(k=>{const wt=$("wt"+k),fb=$("wfb"+k),btn=$("wchk"+k);
+  wt.addEventListener("input",()=>{st.w[k]=wt.value;save();wc(k);fit(wt)});
+  btn.addEventListener("click",async()=>{const raw=wt.value.trim(),n=norm(raw.replace(/\n/g," "));
+    if(!n){fb.innerHTML=`<p class="mute">Write your report first.</p>`;return}
+    if(btn.disabled)return;btn.disabled=true;btn.textContent="Checking…";fb.innerHTML=`<p class="mute">Checking your report…</p>`;
+    const r=await ai({lesson:LESSON,kind:"writing",id:k,text:raw});
+    btn.disabled=false;btn.textContent="Check with AI";
+    if(r&&Array.isArray(r.sentences)){
+      fb.innerHTML=`<ul class="flags" style="list-style:none;padding:0">${r.sentences.map(x=>`<li style="margin-bottom:12px"><span class="pen" style="font-size:24px;margin-right:6px">${x.verdict==="good"?"✓":"✗"}</span><i>${esc(x.text||"")}</i><br>${esc(x.comment||"")}</li>`).join("")}</ul>${r.task?`<p style="margin:6px 0">${esc(r.task)}</p>`:""}${r.overall?`<p class="pen" style="font-size:24px;margin:6px 0">${esc(r.overall)}</p>`:""}`;return}
+    const f=detect(n,true);
+    fb.innerHTML=(f.length?`<p class="pen" style="font-size:24px;margin:8px 0 0">Check these</p><ul class="flags">${f.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<p><span class="pen" style="font-size:24px">✓</span>No common mistakes found. Now compare with the model answers.</p>`)+`<p class="mute" style="font-size:15px">${esc(offNote(r&&r.error))}</p>`});
+  $("wmod"+k).addEventListener("click",()=>{const m=$("wmods"+k);m.hidden=!m.hidden;$("wmod"+k).textContent=m.hidden?"Show model answers":"Hide model answers"});
+  $("wcopy"+k).addEventListener("click",()=>{const n=($("nm").value||"").trim();copyText(`${n?n+", ":""}Map diagrams - changes, two designs and two locations - Task ${WN[k]}:\n${wt.value.trim()}`,$("wcopy"+k),"Copy my report")});
+});
+$("copy").addEventListener("click",()=>copyText($("res").textContent,$("copy"),"Copy my result"));
+$("nm").addEventListener("input",()=>{st.n=$("nm").value;save();setRes()});
+$("reset").addEventListener("click",()=>{st={v:{},s:{},f:{},h:{},w:st.w,n:st.n};save();load();scrollTo(0,0)});
+
+function load(){
+  for(const it of items){const d=el(it.id);d.querySelector(".ans").value=st.v[it.id]||"";d.querySelector(".fb").innerHTML="";paint(it.id)}
+  WS.forEach(k=>{$("wt"+k).value=st.w[k]||"";wc(k)});fitAll();$("nm").value=st.n||"";score();
+}
+load();
+}
+</script>
+</body>
+</html>
